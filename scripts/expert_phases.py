@@ -18,12 +18,14 @@ class PhaseSampler(GraspSampler):
             raise ValueError("Phase manifest or bucket counts changed")
 
     def schedule(self, steps, seed, batch_size, step_offset=0):
-        if batch_size != 8:
-            raise ValueError("Expected two samples for each of four phases")
-        schedule = np.empty((steps, 8), dtype="<i8")
+        if batch_size != 14:
+            raise ValueError("Expected a seven-rank global batch of 14")
+        schedule = np.empty((steps, batch_size), dtype="<i8")
+        weights = json.loads((ROOT / "ckpt/decision.json").read_text())["phase_counts"]
+        assert len(weights)==len(self.pools) and sum(weights)==batch_size
         for step in range(steps):
             rng = np.random.default_rng([seed, step_offset + step + 1])
-            picks = [rng.choice(pool, 2, replace=False) for pool in self.pools]
+            picks = [rng.choice(pool, count, replace=False) for pool,count in zip(self.pools, weights)]
             schedule[step] = rng.permutation(np.concatenate(picks))
         return schedule
 

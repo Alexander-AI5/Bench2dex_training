@@ -152,7 +152,7 @@ def make_model(base, cosmos, category, full=False):
             parent, child = name.rsplit(".", 1)
             originals[name] = module
             setattr(model.get_submodule(parent), child, ActiveLinear(module, category))
-    for module in (model.action_head.model.transformer_blocks[-1],
+    for module in (*model.action_head.model.transformer_blocks[-3:],
                    model.action_head.model.proj_out_1, model.action_head.model.proj_out_2):
         module.float().requires_grad_(True)
     model.cuda().eval()
@@ -245,7 +245,7 @@ def run(args):
     spec = dict(max_steps=STEPS, effective_batch=args.batch_size * world, world_size=world, local_batch_size=args.batch_size, learning_rate=args.learning_rate, seed=SEED,
                 warmup_steps=1000, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
                 input="four RGB views + qpos + instruction", action_horizon=profile["action_horizon"],
-                trainable="active state/action projections plus final DiT block and output projections",
+                trainable="active state/action projections plus final three DiT blocks and output projections",
                 preprocessing="official deterministic eval RGB transforms", optimizer="AdamW",
                 data_manifest_sha256=hashlib.sha256((MANIFESTS / "train.json").read_bytes()).hexdigest(),
                 stats_sha256=hashlib.sha256(statistics.read_bytes()).hexdigest())
@@ -343,11 +343,11 @@ def run(args):
         saved = torch.load(parent_state, map_location="cpu", weights_only=True, mmap=True)
         if saved["step"] != archive["checkpoint_step"] or saved["spec"] != parent_spec:
             raise ValueError("Parent resume and archive metadata disagree")
-        if set(saved["parameters"]) != set(params):
+        if not set(saved["parameters"]).issubset(params):
             raise ValueError("Parent has a different trainable parameter set")
         with torch.no_grad():
-            for name, parameter in params.items():
-                parameter.copy_(saved["parameters"][name])
+            for name, value in saved["parameters"].items():
+                params[name].copy_(value)
         if main:
             print(f"Warm start from {parent} at {parent_steps} updates. New optimizer state.", flush=True)
         del saved
