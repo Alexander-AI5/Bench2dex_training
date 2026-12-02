@@ -1,0 +1,2429 @@
+{
+  "version": 1,
+  "train_sha256": "93c44e0ffcada562ce83218b3e6b9ab18f8331403b2c5e48fe2a742f9d4e6e2d",
+  "horizon": 16,
+  "total_windows": 37378,
+  "object_hdf5_keys": {
+    "chef": "obj_002_master_chef_can_2",
+    "msg": "obj_171_msg_3",
+    "milk": "obj_151_milk_box_4",
+    "meat": "obj_010_potted_meat_can_5"
+  },
+  "lift_threshold_m": 0.02,
+  "sustained_frames": 3,
+  "start_offsets_inclusive": [
+    -12,
+    8
+  ],
+  "training_replays": 60,
+  "training_demos": 30,
+  "events": [
+    {
+      "path": "data/raw/replay-generalization/episode_000000.hdf5",
+      "demo_id": 0,
+      "object": "chef",
+      "lift_frame": 105,
+      "first_start_frame": 93,
+      "last_start_frame": 113,
+      "first_global_index": 92,
+      "last_global_index": 112
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000.hdf5",
+      "demo_id": 0,
+      "object": "msg",
+      "lift_frame": 280,
+      "first_start_frame": 268,
+      "last_start_frame": 288,
+      "first_global_index": 267,
+      "last_global_index": 287
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000.hdf5",
+      "demo_id": 0,
+      "object": "milk",
+      "lift_frame": 448,
+      "first_start_frame": 436,
+      "last_start_frame": 456,
+      "first_global_index": 435,
+      "last_global_index": 455
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000.hdf5",
+      "demo_id": 0,
+      "object": "meat",
+      "lift_frame": 625,
+      "first_start_frame": 613,
+      "last_start_frame": 633,
+      "first_global_index": 612,
+      "last_global_index": 632
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000_1.hdf5",
+      "demo_id": 0,
+      "object": "chef",
+      "lift_frame": 105,
+      "first_start_frame": 93,
+      "last_start_frame": 113,
+      "first_global_index": 819,
+      "last_global_index": 839
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000_1.hdf5",
+      "demo_id": 0,
+      "object": "msg",
+      "lift_frame": 280,
+      "first_start_frame": 268,
+      "last_start_frame": 288,
+      "first_global_index": 994,
+      "last_global_index": 1014
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000_1.hdf5",
+      "demo_id": 0,
+      "object": "milk",
+      "lift_frame": 448,
+      "first_start_frame": 436,
+      "last_start_frame": 456,
+      "first_global_index": 1162,
+      "last_global_index": 1182
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000000_1.hdf5",
+      "demo_id": 0,
+      "object": "meat",
+      "lift_frame": 625,
+      "first_start_frame": 613,
+      "last_start_frame": 633,
+      "first_global_index": 1339,
+      "last_global_index": 1359
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005.hdf5",
+      "demo_id": 5,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 1536,
+      "last_global_index": 1556
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005.hdf5",
+      "demo_id": 5,
+      "object": "msg",
+      "lift_frame": 255,
+      "first_start_frame": 243,
+      "last_start_frame": 263,
+      "first_global_index": 1696,
+      "last_global_index": 1716
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005.hdf5",
+      "demo_id": 5,
+      "object": "milk",
+      "lift_frame": 410,
+      "first_start_frame": 398,
+      "last_start_frame": 418,
+      "first_global_index": 1851,
+      "last_global_index": 1871
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005.hdf5",
+      "demo_id": 5,
+      "object": "meat",
+      "lift_frame": 568,
+      "first_start_frame": 556,
+      "last_start_frame": 576,
+      "first_global_index": 2009,
+      "last_global_index": 2029
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005_1.hdf5",
+      "demo_id": 5,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 2187,
+      "last_global_index": 2207
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005_1.hdf5",
+      "demo_id": 5,
+      "object": "msg",
+      "lift_frame": 255,
+      "first_start_frame": 243,
+      "last_start_frame": 263,
+      "first_global_index": 2347,
+      "last_global_index": 2367
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005_1.hdf5",
+      "demo_id": 5,
+      "object": "milk",
+      "lift_frame": 410,
+      "first_start_frame": 398,
+      "last_start_frame": 418,
+      "first_global_index": 2502,
+      "last_global_index": 2522
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000005_1.hdf5",
+      "demo_id": 5,
+      "object": "meat",
+      "lift_frame": 568,
+      "first_start_frame": 556,
+      "last_start_frame": 576,
+      "first_global_index": 2660,
+      "last_global_index": 2680
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006.hdf5",
+      "demo_id": 6,
+      "object": "chef",
+      "lift_frame": 83,
+      "first_start_frame": 71,
+      "last_start_frame": 91,
+      "first_global_index": 2826,
+      "last_global_index": 2846
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006.hdf5",
+      "demo_id": 6,
+      "object": "msg",
+      "lift_frame": 252,
+      "first_start_frame": 240,
+      "last_start_frame": 260,
+      "first_global_index": 2995,
+      "last_global_index": 3015
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006.hdf5",
+      "demo_id": 6,
+      "object": "milk",
+      "lift_frame": 418,
+      "first_start_frame": 406,
+      "last_start_frame": 426,
+      "first_global_index": 3161,
+      "last_global_index": 3181
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006.hdf5",
+      "demo_id": 6,
+      "object": "meat",
+      "lift_frame": 586,
+      "first_start_frame": 574,
+      "last_start_frame": 594,
+      "first_global_index": 3329,
+      "last_global_index": 3349
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006_1.hdf5",
+      "demo_id": 6,
+      "object": "chef",
+      "lift_frame": 83,
+      "first_start_frame": 71,
+      "last_start_frame": 91,
+      "first_global_index": 3500,
+      "last_global_index": 3520
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006_1.hdf5",
+      "demo_id": 6,
+      "object": "msg",
+      "lift_frame": 252,
+      "first_start_frame": 240,
+      "last_start_frame": 260,
+      "first_global_index": 3669,
+      "last_global_index": 3689
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006_1.hdf5",
+      "demo_id": 6,
+      "object": "milk",
+      "lift_frame": 418,
+      "first_start_frame": 406,
+      "last_start_frame": 426,
+      "first_global_index": 3835,
+      "last_global_index": 3855
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000006_1.hdf5",
+      "demo_id": 6,
+      "object": "meat",
+      "lift_frame": 586,
+      "first_start_frame": 574,
+      "last_start_frame": 594,
+      "first_global_index": 4003,
+      "last_global_index": 4023
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007.hdf5",
+      "demo_id": 7,
+      "object": "chef",
+      "lift_frame": 84,
+      "first_start_frame": 72,
+      "last_start_frame": 92,
+      "first_global_index": 4175,
+      "last_global_index": 4195
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007.hdf5",
+      "demo_id": 7,
+      "object": "msg",
+      "lift_frame": 235,
+      "first_start_frame": 223,
+      "last_start_frame": 243,
+      "first_global_index": 4326,
+      "last_global_index": 4346
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007.hdf5",
+      "demo_id": 7,
+      "object": "milk",
+      "lift_frame": 377,
+      "first_start_frame": 365,
+      "last_start_frame": 385,
+      "first_global_index": 4468,
+      "last_global_index": 4488
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007.hdf5",
+      "demo_id": 7,
+      "object": "meat",
+      "lift_frame": 509,
+      "first_start_frame": 497,
+      "last_start_frame": 517,
+      "first_global_index": 4600,
+      "last_global_index": 4620
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007_1.hdf5",
+      "demo_id": 7,
+      "object": "chef",
+      "lift_frame": 84,
+      "first_start_frame": 72,
+      "last_start_frame": 92,
+      "first_global_index": 4775,
+      "last_global_index": 4795
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007_1.hdf5",
+      "demo_id": 7,
+      "object": "msg",
+      "lift_frame": 235,
+      "first_start_frame": 223,
+      "last_start_frame": 243,
+      "first_global_index": 4926,
+      "last_global_index": 4946
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007_1.hdf5",
+      "demo_id": 7,
+      "object": "milk",
+      "lift_frame": 377,
+      "first_start_frame": 365,
+      "last_start_frame": 385,
+      "first_global_index": 5068,
+      "last_global_index": 5088
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000007_1.hdf5",
+      "demo_id": 7,
+      "object": "meat",
+      "lift_frame": 509,
+      "first_start_frame": 497,
+      "last_start_frame": 517,
+      "first_global_index": 5200,
+      "last_global_index": 5220
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009.hdf5",
+      "demo_id": 9,
+      "object": "chef",
+      "lift_frame": 91,
+      "first_start_frame": 79,
+      "last_start_frame": 99,
+      "first_global_index": 5382,
+      "last_global_index": 5402
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009.hdf5",
+      "demo_id": 9,
+      "object": "msg",
+      "lift_frame": 255,
+      "first_start_frame": 243,
+      "last_start_frame": 263,
+      "first_global_index": 5546,
+      "last_global_index": 5566
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009.hdf5",
+      "demo_id": 9,
+      "object": "milk",
+      "lift_frame": 405,
+      "first_start_frame": 393,
+      "last_start_frame": 413,
+      "first_global_index": 5696,
+      "last_global_index": 5716
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009.hdf5",
+      "demo_id": 9,
+      "object": "meat",
+      "lift_frame": 559,
+      "first_start_frame": 547,
+      "last_start_frame": 567,
+      "first_global_index": 5850,
+      "last_global_index": 5870
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009_1.hdf5",
+      "demo_id": 9,
+      "object": "chef",
+      "lift_frame": 91,
+      "first_start_frame": 79,
+      "last_start_frame": 99,
+      "first_global_index": 6016,
+      "last_global_index": 6036
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009_1.hdf5",
+      "demo_id": 9,
+      "object": "msg",
+      "lift_frame": 255,
+      "first_start_frame": 243,
+      "last_start_frame": 263,
+      "first_global_index": 6180,
+      "last_global_index": 6200
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009_1.hdf5",
+      "demo_id": 9,
+      "object": "milk",
+      "lift_frame": 405,
+      "first_start_frame": 393,
+      "last_start_frame": 413,
+      "first_global_index": 6330,
+      "last_global_index": 6350
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000009_1.hdf5",
+      "demo_id": 9,
+      "object": "meat",
+      "lift_frame": 559,
+      "first_start_frame": 547,
+      "last_start_frame": 567,
+      "first_global_index": 6484,
+      "last_global_index": 6504
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011.hdf5",
+      "demo_id": 11,
+      "object": "chef",
+      "lift_frame": 85,
+      "first_start_frame": 73,
+      "last_start_frame": 93,
+      "first_global_index": 6644,
+      "last_global_index": 6664
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011.hdf5",
+      "demo_id": 11,
+      "object": "msg",
+      "lift_frame": 256,
+      "first_start_frame": 244,
+      "last_start_frame": 264,
+      "first_global_index": 6815,
+      "last_global_index": 6835
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011.hdf5",
+      "demo_id": 11,
+      "object": "milk",
+      "lift_frame": 394,
+      "first_start_frame": 382,
+      "last_start_frame": 402,
+      "first_global_index": 6953,
+      "last_global_index": 6973
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011.hdf5",
+      "demo_id": 11,
+      "object": "meat",
+      "lift_frame": 550,
+      "first_start_frame": 538,
+      "last_start_frame": 558,
+      "first_global_index": 7109,
+      "last_global_index": 7129
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011_1.hdf5",
+      "demo_id": 11,
+      "object": "chef",
+      "lift_frame": 85,
+      "first_start_frame": 73,
+      "last_start_frame": 93,
+      "first_global_index": 7298,
+      "last_global_index": 7318
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011_1.hdf5",
+      "demo_id": 11,
+      "object": "msg",
+      "lift_frame": 256,
+      "first_start_frame": 244,
+      "last_start_frame": 264,
+      "first_global_index": 7469,
+      "last_global_index": 7489
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011_1.hdf5",
+      "demo_id": 11,
+      "object": "milk",
+      "lift_frame": 394,
+      "first_start_frame": 382,
+      "last_start_frame": 402,
+      "first_global_index": 7607,
+      "last_global_index": 7627
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000011_1.hdf5",
+      "demo_id": 11,
+      "object": "meat",
+      "lift_frame": 550,
+      "first_start_frame": 538,
+      "last_start_frame": 558,
+      "first_global_index": 7763,
+      "last_global_index": 7783
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016.hdf5",
+      "demo_id": 16,
+      "object": "chef",
+      "lift_frame": 102,
+      "first_start_frame": 90,
+      "last_start_frame": 110,
+      "first_global_index": 7969,
+      "last_global_index": 7989
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016.hdf5",
+      "demo_id": 16,
+      "object": "msg",
+      "lift_frame": 271,
+      "first_start_frame": 259,
+      "last_start_frame": 279,
+      "first_global_index": 8138,
+      "last_global_index": 8158
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016.hdf5",
+      "demo_id": 16,
+      "object": "milk",
+      "lift_frame": 404,
+      "first_start_frame": 392,
+      "last_start_frame": 412,
+      "first_global_index": 8271,
+      "last_global_index": 8291
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016.hdf5",
+      "demo_id": 16,
+      "object": "meat",
+      "lift_frame": 563,
+      "first_start_frame": 551,
+      "last_start_frame": 571,
+      "first_global_index": 8430,
+      "last_global_index": 8450
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016_1.hdf5",
+      "demo_id": 16,
+      "object": "chef",
+      "lift_frame": 102,
+      "first_start_frame": 90,
+      "last_start_frame": 110,
+      "first_global_index": 8610,
+      "last_global_index": 8630
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016_1.hdf5",
+      "demo_id": 16,
+      "object": "msg",
+      "lift_frame": 271,
+      "first_start_frame": 259,
+      "last_start_frame": 279,
+      "first_global_index": 8779,
+      "last_global_index": 8799
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016_1.hdf5",
+      "demo_id": 16,
+      "object": "milk",
+      "lift_frame": 404,
+      "first_start_frame": 392,
+      "last_start_frame": 412,
+      "first_global_index": 8912,
+      "last_global_index": 8932
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000016_1.hdf5",
+      "demo_id": 16,
+      "object": "meat",
+      "lift_frame": 563,
+      "first_start_frame": 551,
+      "last_start_frame": 571,
+      "first_global_index": 9071,
+      "last_global_index": 9091
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017.hdf5",
+      "demo_id": 17,
+      "object": "chef",
+      "lift_frame": 96,
+      "first_start_frame": 84,
+      "last_start_frame": 104,
+      "first_global_index": 9245,
+      "last_global_index": 9265
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017.hdf5",
+      "demo_id": 17,
+      "object": "msg",
+      "lift_frame": 237,
+      "first_start_frame": 225,
+      "last_start_frame": 245,
+      "first_global_index": 9386,
+      "last_global_index": 9406
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017.hdf5",
+      "demo_id": 17,
+      "object": "milk",
+      "lift_frame": 364,
+      "first_start_frame": 352,
+      "last_start_frame": 372,
+      "first_global_index": 9513,
+      "last_global_index": 9533
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017.hdf5",
+      "demo_id": 17,
+      "object": "meat",
+      "lift_frame": 512,
+      "first_start_frame": 500,
+      "last_start_frame": 520,
+      "first_global_index": 9661,
+      "last_global_index": 9681
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017_1.hdf5",
+      "demo_id": 17,
+      "object": "chef",
+      "lift_frame": 96,
+      "first_start_frame": 84,
+      "last_start_frame": 104,
+      "first_global_index": 9823,
+      "last_global_index": 9843
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017_1.hdf5",
+      "demo_id": 17,
+      "object": "msg",
+      "lift_frame": 237,
+      "first_start_frame": 225,
+      "last_start_frame": 245,
+      "first_global_index": 9964,
+      "last_global_index": 9984
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017_1.hdf5",
+      "demo_id": 17,
+      "object": "milk",
+      "lift_frame": 364,
+      "first_start_frame": 352,
+      "last_start_frame": 372,
+      "first_global_index": 10091,
+      "last_global_index": 10111
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000017_1.hdf5",
+      "demo_id": 17,
+      "object": "meat",
+      "lift_frame": 512,
+      "first_start_frame": 500,
+      "last_start_frame": 520,
+      "first_global_index": 10239,
+      "last_global_index": 10259
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018.hdf5",
+      "demo_id": 18,
+      "object": "chef",
+      "lift_frame": 82,
+      "first_start_frame": 70,
+      "last_start_frame": 90,
+      "first_global_index": 10387,
+      "last_global_index": 10407
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018.hdf5",
+      "demo_id": 18,
+      "object": "msg",
+      "lift_frame": 237,
+      "first_start_frame": 225,
+      "last_start_frame": 245,
+      "first_global_index": 10542,
+      "last_global_index": 10562
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018.hdf5",
+      "demo_id": 18,
+      "object": "milk",
+      "lift_frame": 378,
+      "first_start_frame": 366,
+      "last_start_frame": 386,
+      "first_global_index": 10683,
+      "last_global_index": 10703
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018.hdf5",
+      "demo_id": 18,
+      "object": "meat",
+      "lift_frame": 535,
+      "first_start_frame": 523,
+      "last_start_frame": 543,
+      "first_global_index": 10840,
+      "last_global_index": 10860
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018_1.hdf5",
+      "demo_id": 18,
+      "object": "chef",
+      "lift_frame": 82,
+      "first_start_frame": 70,
+      "last_start_frame": 90,
+      "first_global_index": 10992,
+      "last_global_index": 11012
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018_1.hdf5",
+      "demo_id": 18,
+      "object": "msg",
+      "lift_frame": 237,
+      "first_start_frame": 225,
+      "last_start_frame": 245,
+      "first_global_index": 11147,
+      "last_global_index": 11167
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018_1.hdf5",
+      "demo_id": 18,
+      "object": "milk",
+      "lift_frame": 378,
+      "first_start_frame": 366,
+      "last_start_frame": 386,
+      "first_global_index": 11288,
+      "last_global_index": 11308
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000018_1.hdf5",
+      "demo_id": 18,
+      "object": "meat",
+      "lift_frame": 535,
+      "first_start_frame": 523,
+      "last_start_frame": 543,
+      "first_global_index": 11445,
+      "last_global_index": 11465
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019.hdf5",
+      "demo_id": 19,
+      "object": "chef",
+      "lift_frame": 108,
+      "first_start_frame": 96,
+      "last_start_frame": 116,
+      "first_global_index": 11623,
+      "last_global_index": 11643
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019.hdf5",
+      "demo_id": 19,
+      "object": "msg",
+      "lift_frame": 261,
+      "first_start_frame": 249,
+      "last_start_frame": 269,
+      "first_global_index": 11776,
+      "last_global_index": 11796
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019.hdf5",
+      "demo_id": 19,
+      "object": "milk",
+      "lift_frame": 418,
+      "first_start_frame": 406,
+      "last_start_frame": 426,
+      "first_global_index": 11933,
+      "last_global_index": 11953
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019.hdf5",
+      "demo_id": 19,
+      "object": "meat",
+      "lift_frame": 593,
+      "first_start_frame": 581,
+      "last_start_frame": 601,
+      "first_global_index": 12108,
+      "last_global_index": 12128
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019_1.hdf5",
+      "demo_id": 19,
+      "object": "chef",
+      "lift_frame": 108,
+      "first_start_frame": 96,
+      "last_start_frame": 116,
+      "first_global_index": 12301,
+      "last_global_index": 12321
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019_1.hdf5",
+      "demo_id": 19,
+      "object": "msg",
+      "lift_frame": 261,
+      "first_start_frame": 249,
+      "last_start_frame": 269,
+      "first_global_index": 12454,
+      "last_global_index": 12474
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019_1.hdf5",
+      "demo_id": 19,
+      "object": "milk",
+      "lift_frame": 418,
+      "first_start_frame": 406,
+      "last_start_frame": 426,
+      "first_global_index": 12611,
+      "last_global_index": 12631
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000019_1.hdf5",
+      "demo_id": 19,
+      "object": "meat",
+      "lift_frame": 593,
+      "first_start_frame": 581,
+      "last_start_frame": 601,
+      "first_global_index": 12786,
+      "last_global_index": 12806
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020.hdf5",
+      "demo_id": 20,
+      "object": "chef",
+      "lift_frame": 101,
+      "first_start_frame": 89,
+      "last_start_frame": 109,
+      "first_global_index": 12972,
+      "last_global_index": 12992
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020.hdf5",
+      "demo_id": 20,
+      "object": "msg",
+      "lift_frame": 255,
+      "first_start_frame": 243,
+      "last_start_frame": 263,
+      "first_global_index": 13126,
+      "last_global_index": 13146
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020.hdf5",
+      "demo_id": 20,
+      "object": "milk",
+      "lift_frame": 385,
+      "first_start_frame": 373,
+      "last_start_frame": 393,
+      "first_global_index": 13256,
+      "last_global_index": 13276
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020.hdf5",
+      "demo_id": 20,
+      "object": "meat",
+      "lift_frame": 536,
+      "first_start_frame": 524,
+      "last_start_frame": 544,
+      "first_global_index": 13407,
+      "last_global_index": 13427
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020_1.hdf5",
+      "demo_id": 20,
+      "object": "chef",
+      "lift_frame": 101,
+      "first_start_frame": 89,
+      "last_start_frame": 109,
+      "first_global_index": 13583,
+      "last_global_index": 13603
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020_1.hdf5",
+      "demo_id": 20,
+      "object": "msg",
+      "lift_frame": 255,
+      "first_start_frame": 243,
+      "last_start_frame": 263,
+      "first_global_index": 13737,
+      "last_global_index": 13757
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020_1.hdf5",
+      "demo_id": 20,
+      "object": "milk",
+      "lift_frame": 385,
+      "first_start_frame": 373,
+      "last_start_frame": 393,
+      "first_global_index": 13867,
+      "last_global_index": 13887
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000020_1.hdf5",
+      "demo_id": 20,
+      "object": "meat",
+      "lift_frame": 536,
+      "first_start_frame": 524,
+      "last_start_frame": 544,
+      "first_global_index": 14018,
+      "last_global_index": 14038
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021.hdf5",
+      "demo_id": 21,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 14188,
+      "last_global_index": 14208
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021.hdf5",
+      "demo_id": 21,
+      "object": "msg",
+      "lift_frame": 253,
+      "first_start_frame": 241,
+      "last_start_frame": 261,
+      "first_global_index": 14346,
+      "last_global_index": 14366
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021.hdf5",
+      "demo_id": 21,
+      "object": "milk",
+      "lift_frame": 402,
+      "first_start_frame": 390,
+      "last_start_frame": 410,
+      "first_global_index": 14495,
+      "last_global_index": 14515
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021.hdf5",
+      "demo_id": 21,
+      "object": "meat",
+      "lift_frame": 547,
+      "first_start_frame": 535,
+      "last_start_frame": 555,
+      "first_global_index": 14640,
+      "last_global_index": 14660
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021_1.hdf5",
+      "demo_id": 21,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 14809,
+      "last_global_index": 14829
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021_1.hdf5",
+      "demo_id": 21,
+      "object": "msg",
+      "lift_frame": 253,
+      "first_start_frame": 241,
+      "last_start_frame": 261,
+      "first_global_index": 14967,
+      "last_global_index": 14987
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021_1.hdf5",
+      "demo_id": 21,
+      "object": "milk",
+      "lift_frame": 402,
+      "first_start_frame": 390,
+      "last_start_frame": 410,
+      "first_global_index": 15116,
+      "last_global_index": 15136
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000021_1.hdf5",
+      "demo_id": 21,
+      "object": "meat",
+      "lift_frame": 547,
+      "first_start_frame": 535,
+      "last_start_frame": 555,
+      "first_global_index": 15261,
+      "last_global_index": 15281
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022.hdf5",
+      "demo_id": 22,
+      "object": "chef",
+      "lift_frame": 98,
+      "first_start_frame": 86,
+      "last_start_frame": 106,
+      "first_global_index": 15433,
+      "last_global_index": 15453
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022.hdf5",
+      "demo_id": 22,
+      "object": "msg",
+      "lift_frame": 246,
+      "first_start_frame": 234,
+      "last_start_frame": 254,
+      "first_global_index": 15581,
+      "last_global_index": 15601
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022.hdf5",
+      "demo_id": 22,
+      "object": "milk",
+      "lift_frame": 384,
+      "first_start_frame": 372,
+      "last_start_frame": 392,
+      "first_global_index": 15719,
+      "last_global_index": 15739
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022.hdf5",
+      "demo_id": 22,
+      "object": "meat",
+      "lift_frame": 535,
+      "first_start_frame": 523,
+      "last_start_frame": 543,
+      "first_global_index": 15870,
+      "last_global_index": 15890
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022_1.hdf5",
+      "demo_id": 22,
+      "object": "chef",
+      "lift_frame": 98,
+      "first_start_frame": 86,
+      "last_start_frame": 106,
+      "first_global_index": 16035,
+      "last_global_index": 16055
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022_1.hdf5",
+      "demo_id": 22,
+      "object": "msg",
+      "lift_frame": 246,
+      "first_start_frame": 234,
+      "last_start_frame": 254,
+      "first_global_index": 16183,
+      "last_global_index": 16203
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022_1.hdf5",
+      "demo_id": 22,
+      "object": "milk",
+      "lift_frame": 384,
+      "first_start_frame": 372,
+      "last_start_frame": 392,
+      "first_global_index": 16321,
+      "last_global_index": 16341
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000022_1.hdf5",
+      "demo_id": 22,
+      "object": "meat",
+      "lift_frame": 535,
+      "first_start_frame": 523,
+      "last_start_frame": 543,
+      "first_global_index": 16472,
+      "last_global_index": 16492
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023.hdf5",
+      "demo_id": 23,
+      "object": "chef",
+      "lift_frame": 93,
+      "first_start_frame": 81,
+      "last_start_frame": 101,
+      "first_global_index": 16632,
+      "last_global_index": 16652
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023.hdf5",
+      "demo_id": 23,
+      "object": "msg",
+      "lift_frame": 268,
+      "first_start_frame": 256,
+      "last_start_frame": 276,
+      "first_global_index": 16807,
+      "last_global_index": 16827
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023.hdf5",
+      "demo_id": 23,
+      "object": "milk",
+      "lift_frame": 422,
+      "first_start_frame": 410,
+      "last_start_frame": 430,
+      "first_global_index": 16961,
+      "last_global_index": 16981
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023.hdf5",
+      "demo_id": 23,
+      "object": "meat",
+      "lift_frame": 562,
+      "first_start_frame": 550,
+      "last_start_frame": 570,
+      "first_global_index": 17101,
+      "last_global_index": 17121
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023_1.hdf5",
+      "demo_id": 23,
+      "object": "chef",
+      "lift_frame": 93,
+      "first_start_frame": 81,
+      "last_start_frame": 101,
+      "first_global_index": 17258,
+      "last_global_index": 17278
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023_1.hdf5",
+      "demo_id": 23,
+      "object": "msg",
+      "lift_frame": 268,
+      "first_start_frame": 256,
+      "last_start_frame": 276,
+      "first_global_index": 17433,
+      "last_global_index": 17453
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023_1.hdf5",
+      "demo_id": 23,
+      "object": "milk",
+      "lift_frame": 422,
+      "first_start_frame": 410,
+      "last_start_frame": 430,
+      "first_global_index": 17587,
+      "last_global_index": 17607
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000023_1.hdf5",
+      "demo_id": 23,
+      "object": "meat",
+      "lift_frame": 562,
+      "first_start_frame": 550,
+      "last_start_frame": 570,
+      "first_global_index": 17727,
+      "last_global_index": 17747
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024.hdf5",
+      "demo_id": 24,
+      "object": "chef",
+      "lift_frame": 92,
+      "first_start_frame": 80,
+      "last_start_frame": 100,
+      "first_global_index": 17883,
+      "last_global_index": 17903
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024.hdf5",
+      "demo_id": 24,
+      "object": "msg",
+      "lift_frame": 227,
+      "first_start_frame": 215,
+      "last_start_frame": 235,
+      "first_global_index": 18018,
+      "last_global_index": 18038
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024.hdf5",
+      "demo_id": 24,
+      "object": "milk",
+      "lift_frame": 365,
+      "first_start_frame": 353,
+      "last_start_frame": 373,
+      "first_global_index": 18156,
+      "last_global_index": 18176
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024.hdf5",
+      "demo_id": 24,
+      "object": "meat",
+      "lift_frame": 514,
+      "first_start_frame": 502,
+      "last_start_frame": 522,
+      "first_global_index": 18305,
+      "last_global_index": 18325
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024_1.hdf5",
+      "demo_id": 24,
+      "object": "chef",
+      "lift_frame": 92,
+      "first_start_frame": 80,
+      "last_start_frame": 100,
+      "first_global_index": 18465,
+      "last_global_index": 18485
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024_1.hdf5",
+      "demo_id": 24,
+      "object": "msg",
+      "lift_frame": 227,
+      "first_start_frame": 215,
+      "last_start_frame": 235,
+      "first_global_index": 18600,
+      "last_global_index": 18620
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024_1.hdf5",
+      "demo_id": 24,
+      "object": "milk",
+      "lift_frame": 365,
+      "first_start_frame": 353,
+      "last_start_frame": 373,
+      "first_global_index": 18738,
+      "last_global_index": 18758
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000024_1.hdf5",
+      "demo_id": 24,
+      "object": "meat",
+      "lift_frame": 514,
+      "first_start_frame": 502,
+      "last_start_frame": 522,
+      "first_global_index": 18887,
+      "last_global_index": 18907
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025.hdf5",
+      "demo_id": 25,
+      "object": "chef",
+      "lift_frame": 107,
+      "first_start_frame": 95,
+      "last_start_frame": 115,
+      "first_global_index": 19062,
+      "last_global_index": 19082
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025.hdf5",
+      "demo_id": 25,
+      "object": "msg",
+      "lift_frame": 270,
+      "first_start_frame": 258,
+      "last_start_frame": 278,
+      "first_global_index": 19225,
+      "last_global_index": 19245
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025.hdf5",
+      "demo_id": 25,
+      "object": "milk",
+      "lift_frame": 412,
+      "first_start_frame": 400,
+      "last_start_frame": 420,
+      "first_global_index": 19367,
+      "last_global_index": 19387
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025.hdf5",
+      "demo_id": 25,
+      "object": "meat",
+      "lift_frame": 572,
+      "first_start_frame": 560,
+      "last_start_frame": 580,
+      "first_global_index": 19527,
+      "last_global_index": 19547
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025_1.hdf5",
+      "demo_id": 25,
+      "object": "chef",
+      "lift_frame": 107,
+      "first_start_frame": 95,
+      "last_start_frame": 115,
+      "first_global_index": 19702,
+      "last_global_index": 19722
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025_1.hdf5",
+      "demo_id": 25,
+      "object": "msg",
+      "lift_frame": 270,
+      "first_start_frame": 258,
+      "last_start_frame": 278,
+      "first_global_index": 19865,
+      "last_global_index": 19885
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025_1.hdf5",
+      "demo_id": 25,
+      "object": "milk",
+      "lift_frame": 412,
+      "first_start_frame": 400,
+      "last_start_frame": 420,
+      "first_global_index": 20007,
+      "last_global_index": 20027
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000025_1.hdf5",
+      "demo_id": 25,
+      "object": "meat",
+      "lift_frame": 572,
+      "first_start_frame": 560,
+      "last_start_frame": 580,
+      "first_global_index": 20167,
+      "last_global_index": 20187
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028.hdf5",
+      "demo_id": 28,
+      "object": "chef",
+      "lift_frame": 94,
+      "first_start_frame": 82,
+      "last_start_frame": 102,
+      "first_global_index": 20329,
+      "last_global_index": 20349
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028.hdf5",
+      "demo_id": 28,
+      "object": "msg",
+      "lift_frame": 235,
+      "first_start_frame": 223,
+      "last_start_frame": 243,
+      "first_global_index": 20470,
+      "last_global_index": 20490
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028.hdf5",
+      "demo_id": 28,
+      "object": "milk",
+      "lift_frame": 370,
+      "first_start_frame": 358,
+      "last_start_frame": 378,
+      "first_global_index": 20605,
+      "last_global_index": 20625
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028.hdf5",
+      "demo_id": 28,
+      "object": "meat",
+      "lift_frame": 517,
+      "first_start_frame": 505,
+      "last_start_frame": 525,
+      "first_global_index": 20752,
+      "last_global_index": 20772
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028_1.hdf5",
+      "demo_id": 28,
+      "object": "chef",
+      "lift_frame": 94,
+      "first_start_frame": 82,
+      "last_start_frame": 102,
+      "first_global_index": 20922,
+      "last_global_index": 20942
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028_1.hdf5",
+      "demo_id": 28,
+      "object": "msg",
+      "lift_frame": 235,
+      "first_start_frame": 223,
+      "last_start_frame": 243,
+      "first_global_index": 21063,
+      "last_global_index": 21083
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028_1.hdf5",
+      "demo_id": 28,
+      "object": "milk",
+      "lift_frame": 370,
+      "first_start_frame": 358,
+      "last_start_frame": 378,
+      "first_global_index": 21198,
+      "last_global_index": 21218
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000028_1.hdf5",
+      "demo_id": 28,
+      "object": "meat",
+      "lift_frame": 517,
+      "first_start_frame": 505,
+      "last_start_frame": 525,
+      "first_global_index": 21345,
+      "last_global_index": 21365
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029.hdf5",
+      "demo_id": 29,
+      "object": "chef",
+      "lift_frame": 90,
+      "first_start_frame": 78,
+      "last_start_frame": 98,
+      "first_global_index": 21511,
+      "last_global_index": 21531
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029.hdf5",
+      "demo_id": 29,
+      "object": "msg",
+      "lift_frame": 239,
+      "first_start_frame": 227,
+      "last_start_frame": 247,
+      "first_global_index": 21660,
+      "last_global_index": 21680
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029.hdf5",
+      "demo_id": 29,
+      "object": "milk",
+      "lift_frame": 386,
+      "first_start_frame": 374,
+      "last_start_frame": 394,
+      "first_global_index": 21807,
+      "last_global_index": 21827
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029.hdf5",
+      "demo_id": 29,
+      "object": "meat",
+      "lift_frame": 558,
+      "first_start_frame": 546,
+      "last_start_frame": 566,
+      "first_global_index": 21979,
+      "last_global_index": 21999
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029_1.hdf5",
+      "demo_id": 29,
+      "object": "chef",
+      "lift_frame": 90,
+      "first_start_frame": 78,
+      "last_start_frame": 98,
+      "first_global_index": 22152,
+      "last_global_index": 22172
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029_1.hdf5",
+      "demo_id": 29,
+      "object": "msg",
+      "lift_frame": 239,
+      "first_start_frame": 227,
+      "last_start_frame": 247,
+      "first_global_index": 22301,
+      "last_global_index": 22321
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029_1.hdf5",
+      "demo_id": 29,
+      "object": "milk",
+      "lift_frame": 386,
+      "first_start_frame": 374,
+      "last_start_frame": 394,
+      "first_global_index": 22448,
+      "last_global_index": 22468
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000029_1.hdf5",
+      "demo_id": 29,
+      "object": "meat",
+      "lift_frame": 558,
+      "first_start_frame": 546,
+      "last_start_frame": 566,
+      "first_global_index": 22620,
+      "last_global_index": 22640
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031.hdf5",
+      "demo_id": 31,
+      "object": "chef",
+      "lift_frame": 87,
+      "first_start_frame": 75,
+      "last_start_frame": 95,
+      "first_global_index": 22790,
+      "last_global_index": 22810
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031.hdf5",
+      "demo_id": 31,
+      "object": "msg",
+      "lift_frame": 230,
+      "first_start_frame": 218,
+      "last_start_frame": 238,
+      "first_global_index": 22933,
+      "last_global_index": 22953
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031.hdf5",
+      "demo_id": 31,
+      "object": "milk",
+      "lift_frame": 367,
+      "first_start_frame": 355,
+      "last_start_frame": 375,
+      "first_global_index": 23070,
+      "last_global_index": 23090
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031.hdf5",
+      "demo_id": 31,
+      "object": "meat",
+      "lift_frame": 510,
+      "first_start_frame": 498,
+      "last_start_frame": 518,
+      "first_global_index": 23213,
+      "last_global_index": 23233
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031_1.hdf5",
+      "demo_id": 31,
+      "object": "chef",
+      "lift_frame": 87,
+      "first_start_frame": 75,
+      "last_start_frame": 95,
+      "first_global_index": 23351,
+      "last_global_index": 23371
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031_1.hdf5",
+      "demo_id": 31,
+      "object": "msg",
+      "lift_frame": 230,
+      "first_start_frame": 218,
+      "last_start_frame": 238,
+      "first_global_index": 23494,
+      "last_global_index": 23514
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031_1.hdf5",
+      "demo_id": 31,
+      "object": "milk",
+      "lift_frame": 367,
+      "first_start_frame": 355,
+      "last_start_frame": 375,
+      "first_global_index": 23631,
+      "last_global_index": 23651
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000031_1.hdf5",
+      "demo_id": 31,
+      "object": "meat",
+      "lift_frame": 510,
+      "first_start_frame": 498,
+      "last_start_frame": 518,
+      "first_global_index": 23774,
+      "last_global_index": 23794
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033.hdf5",
+      "demo_id": 33,
+      "object": "chef",
+      "lift_frame": 85,
+      "first_start_frame": 73,
+      "last_start_frame": 93,
+      "first_global_index": 23910,
+      "last_global_index": 23930
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033.hdf5",
+      "demo_id": 33,
+      "object": "msg",
+      "lift_frame": 231,
+      "first_start_frame": 219,
+      "last_start_frame": 239,
+      "first_global_index": 24056,
+      "last_global_index": 24076
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033.hdf5",
+      "demo_id": 33,
+      "object": "milk",
+      "lift_frame": 364,
+      "first_start_frame": 352,
+      "last_start_frame": 372,
+      "first_global_index": 24189,
+      "last_global_index": 24209
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033.hdf5",
+      "demo_id": 33,
+      "object": "meat",
+      "lift_frame": 511,
+      "first_start_frame": 499,
+      "last_start_frame": 519,
+      "first_global_index": 24336,
+      "last_global_index": 24356
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033_1.hdf5",
+      "demo_id": 33,
+      "object": "chef",
+      "lift_frame": 85,
+      "first_start_frame": 73,
+      "last_start_frame": 93,
+      "first_global_index": 24490,
+      "last_global_index": 24510
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033_1.hdf5",
+      "demo_id": 33,
+      "object": "msg",
+      "lift_frame": 231,
+      "first_start_frame": 219,
+      "last_start_frame": 239,
+      "first_global_index": 24636,
+      "last_global_index": 24656
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033_1.hdf5",
+      "demo_id": 33,
+      "object": "milk",
+      "lift_frame": 364,
+      "first_start_frame": 352,
+      "last_start_frame": 372,
+      "first_global_index": 24769,
+      "last_global_index": 24789
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000033_1.hdf5",
+      "demo_id": 33,
+      "object": "meat",
+      "lift_frame": 511,
+      "first_start_frame": 499,
+      "last_start_frame": 519,
+      "first_global_index": 24916,
+      "last_global_index": 24936
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035.hdf5",
+      "demo_id": 35,
+      "object": "chef",
+      "lift_frame": 88,
+      "first_start_frame": 76,
+      "last_start_frame": 96,
+      "first_global_index": 25073,
+      "last_global_index": 25093
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035.hdf5",
+      "demo_id": 35,
+      "object": "msg",
+      "lift_frame": 220,
+      "first_start_frame": 208,
+      "last_start_frame": 228,
+      "first_global_index": 25205,
+      "last_global_index": 25225
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035.hdf5",
+      "demo_id": 35,
+      "object": "milk",
+      "lift_frame": 345,
+      "first_start_frame": 333,
+      "last_start_frame": 353,
+      "first_global_index": 25330,
+      "last_global_index": 25350
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035.hdf5",
+      "demo_id": 35,
+      "object": "meat",
+      "lift_frame": 478,
+      "first_start_frame": 466,
+      "last_start_frame": 486,
+      "first_global_index": 25463,
+      "last_global_index": 25483
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035_1.hdf5",
+      "demo_id": 35,
+      "object": "chef",
+      "lift_frame": 88,
+      "first_start_frame": 76,
+      "last_start_frame": 96,
+      "first_global_index": 25606,
+      "last_global_index": 25626
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035_1.hdf5",
+      "demo_id": 35,
+      "object": "msg",
+      "lift_frame": 220,
+      "first_start_frame": 208,
+      "last_start_frame": 228,
+      "first_global_index": 25738,
+      "last_global_index": 25758
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035_1.hdf5",
+      "demo_id": 35,
+      "object": "milk",
+      "lift_frame": 345,
+      "first_start_frame": 333,
+      "last_start_frame": 353,
+      "first_global_index": 25863,
+      "last_global_index": 25883
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000035_1.hdf5",
+      "demo_id": 35,
+      "object": "meat",
+      "lift_frame": 478,
+      "first_start_frame": 466,
+      "last_start_frame": 486,
+      "first_global_index": 25996,
+      "last_global_index": 26016
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036.hdf5",
+      "demo_id": 36,
+      "object": "chef",
+      "lift_frame": 104,
+      "first_start_frame": 92,
+      "last_start_frame": 112,
+      "first_global_index": 26155,
+      "last_global_index": 26175
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036.hdf5",
+      "demo_id": 36,
+      "object": "msg",
+      "lift_frame": 271,
+      "first_start_frame": 259,
+      "last_start_frame": 279,
+      "first_global_index": 26322,
+      "last_global_index": 26342
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036.hdf5",
+      "demo_id": 36,
+      "object": "milk",
+      "lift_frame": 411,
+      "first_start_frame": 399,
+      "last_start_frame": 419,
+      "first_global_index": 26462,
+      "last_global_index": 26482
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036.hdf5",
+      "demo_id": 36,
+      "object": "meat",
+      "lift_frame": 569,
+      "first_start_frame": 557,
+      "last_start_frame": 577,
+      "first_global_index": 26620,
+      "last_global_index": 26640
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036_1.hdf5",
+      "demo_id": 36,
+      "object": "chef",
+      "lift_frame": 104,
+      "first_start_frame": 92,
+      "last_start_frame": 112,
+      "first_global_index": 26789,
+      "last_global_index": 26809
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036_1.hdf5",
+      "demo_id": 36,
+      "object": "msg",
+      "lift_frame": 271,
+      "first_start_frame": 259,
+      "last_start_frame": 279,
+      "first_global_index": 26956,
+      "last_global_index": 26976
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036_1.hdf5",
+      "demo_id": 36,
+      "object": "milk",
+      "lift_frame": 411,
+      "first_start_frame": 399,
+      "last_start_frame": 419,
+      "first_global_index": 27096,
+      "last_global_index": 27116
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000036_1.hdf5",
+      "demo_id": 36,
+      "object": "meat",
+      "lift_frame": 569,
+      "first_start_frame": 557,
+      "last_start_frame": 577,
+      "first_global_index": 27254,
+      "last_global_index": 27274
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037.hdf5",
+      "demo_id": 37,
+      "object": "chef",
+      "lift_frame": 91,
+      "first_start_frame": 79,
+      "last_start_frame": 99,
+      "first_global_index": 27410,
+      "last_global_index": 27430
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037.hdf5",
+      "demo_id": 37,
+      "object": "msg",
+      "lift_frame": 262,
+      "first_start_frame": 250,
+      "last_start_frame": 270,
+      "first_global_index": 27581,
+      "last_global_index": 27601
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037.hdf5",
+      "demo_id": 37,
+      "object": "milk",
+      "lift_frame": 391,
+      "first_start_frame": 379,
+      "last_start_frame": 399,
+      "first_global_index": 27710,
+      "last_global_index": 27730
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037.hdf5",
+      "demo_id": 37,
+      "object": "meat",
+      "lift_frame": 560,
+      "first_start_frame": 548,
+      "last_start_frame": 568,
+      "first_global_index": 27879,
+      "last_global_index": 27899
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037_1.hdf5",
+      "demo_id": 37,
+      "object": "chef",
+      "lift_frame": 91,
+      "first_start_frame": 79,
+      "last_start_frame": 99,
+      "first_global_index": 28031,
+      "last_global_index": 28051
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037_1.hdf5",
+      "demo_id": 37,
+      "object": "msg",
+      "lift_frame": 262,
+      "first_start_frame": 250,
+      "last_start_frame": 270,
+      "first_global_index": 28202,
+      "last_global_index": 28222
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037_1.hdf5",
+      "demo_id": 37,
+      "object": "milk",
+      "lift_frame": 391,
+      "first_start_frame": 379,
+      "last_start_frame": 399,
+      "first_global_index": 28331,
+      "last_global_index": 28351
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000037_1.hdf5",
+      "demo_id": 37,
+      "object": "meat",
+      "lift_frame": 560,
+      "first_start_frame": 548,
+      "last_start_frame": 568,
+      "first_global_index": 28500,
+      "last_global_index": 28520
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039.hdf5",
+      "demo_id": 39,
+      "object": "chef",
+      "lift_frame": 81,
+      "first_start_frame": 69,
+      "last_start_frame": 89,
+      "first_global_index": 28642,
+      "last_global_index": 28662
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039.hdf5",
+      "demo_id": 39,
+      "object": "msg",
+      "lift_frame": 230,
+      "first_start_frame": 218,
+      "last_start_frame": 238,
+      "first_global_index": 28791,
+      "last_global_index": 28811
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039.hdf5",
+      "demo_id": 39,
+      "object": "milk",
+      "lift_frame": 372,
+      "first_start_frame": 360,
+      "last_start_frame": 380,
+      "first_global_index": 28933,
+      "last_global_index": 28953
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039.hdf5",
+      "demo_id": 39,
+      "object": "meat",
+      "lift_frame": 519,
+      "first_start_frame": 507,
+      "last_start_frame": 527,
+      "first_global_index": 29080,
+      "last_global_index": 29100
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039_1.hdf5",
+      "demo_id": 39,
+      "object": "chef",
+      "lift_frame": 81,
+      "first_start_frame": 69,
+      "last_start_frame": 89,
+      "first_global_index": 29232,
+      "last_global_index": 29252
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039_1.hdf5",
+      "demo_id": 39,
+      "object": "msg",
+      "lift_frame": 230,
+      "first_start_frame": 218,
+      "last_start_frame": 238,
+      "first_global_index": 29381,
+      "last_global_index": 29401
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039_1.hdf5",
+      "demo_id": 39,
+      "object": "milk",
+      "lift_frame": 372,
+      "first_start_frame": 360,
+      "last_start_frame": 380,
+      "first_global_index": 29523,
+      "last_global_index": 29543
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000039_1.hdf5",
+      "demo_id": 39,
+      "object": "meat",
+      "lift_frame": 519,
+      "first_start_frame": 507,
+      "last_start_frame": 527,
+      "first_global_index": 29670,
+      "last_global_index": 29690
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040.hdf5",
+      "demo_id": 40,
+      "object": "chef",
+      "lift_frame": 84,
+      "first_start_frame": 72,
+      "last_start_frame": 92,
+      "first_global_index": 29825,
+      "last_global_index": 29845
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040.hdf5",
+      "demo_id": 40,
+      "object": "msg",
+      "lift_frame": 227,
+      "first_start_frame": 215,
+      "last_start_frame": 235,
+      "first_global_index": 29968,
+      "last_global_index": 29988
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040.hdf5",
+      "demo_id": 40,
+      "object": "milk",
+      "lift_frame": 366,
+      "first_start_frame": 354,
+      "last_start_frame": 374,
+      "first_global_index": 30107,
+      "last_global_index": 30127
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040.hdf5",
+      "demo_id": 40,
+      "object": "meat",
+      "lift_frame": 511,
+      "first_start_frame": 499,
+      "last_start_frame": 519,
+      "first_global_index": 30252,
+      "last_global_index": 30272
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040_1.hdf5",
+      "demo_id": 40,
+      "object": "chef",
+      "lift_frame": 84,
+      "first_start_frame": 72,
+      "last_start_frame": 92,
+      "first_global_index": 30398,
+      "last_global_index": 30418
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040_1.hdf5",
+      "demo_id": 40,
+      "object": "msg",
+      "lift_frame": 227,
+      "first_start_frame": 215,
+      "last_start_frame": 235,
+      "first_global_index": 30541,
+      "last_global_index": 30561
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040_1.hdf5",
+      "demo_id": 40,
+      "object": "milk",
+      "lift_frame": 366,
+      "first_start_frame": 354,
+      "last_start_frame": 374,
+      "first_global_index": 30680,
+      "last_global_index": 30700
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000040_1.hdf5",
+      "demo_id": 40,
+      "object": "meat",
+      "lift_frame": 511,
+      "first_start_frame": 499,
+      "last_start_frame": 519,
+      "first_global_index": 30825,
+      "last_global_index": 30845
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041.hdf5",
+      "demo_id": 41,
+      "object": "chef",
+      "lift_frame": 93,
+      "first_start_frame": 81,
+      "last_start_frame": 101,
+      "first_global_index": 30980,
+      "last_global_index": 31000
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041.hdf5",
+      "demo_id": 41,
+      "object": "msg",
+      "lift_frame": 248,
+      "first_start_frame": 236,
+      "last_start_frame": 256,
+      "first_global_index": 31135,
+      "last_global_index": 31155
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041.hdf5",
+      "demo_id": 41,
+      "object": "milk",
+      "lift_frame": 441,
+      "first_start_frame": 429,
+      "last_start_frame": 449,
+      "first_global_index": 31328,
+      "last_global_index": 31348
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041.hdf5",
+      "demo_id": 41,
+      "object": "meat",
+      "lift_frame": 615,
+      "first_start_frame": 603,
+      "last_start_frame": 623,
+      "first_global_index": 31502,
+      "last_global_index": 31522
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041_1.hdf5",
+      "demo_id": 41,
+      "object": "chef",
+      "lift_frame": 93,
+      "first_start_frame": 81,
+      "last_start_frame": 101,
+      "first_global_index": 31684,
+      "last_global_index": 31704
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041_1.hdf5",
+      "demo_id": 41,
+      "object": "msg",
+      "lift_frame": 248,
+      "first_start_frame": 236,
+      "last_start_frame": 256,
+      "first_global_index": 31839,
+      "last_global_index": 31859
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041_1.hdf5",
+      "demo_id": 41,
+      "object": "milk",
+      "lift_frame": 441,
+      "first_start_frame": 429,
+      "last_start_frame": 449,
+      "first_global_index": 32032,
+      "last_global_index": 32052
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000041_1.hdf5",
+      "demo_id": 41,
+      "object": "meat",
+      "lift_frame": 615,
+      "first_start_frame": 603,
+      "last_start_frame": 623,
+      "first_global_index": 32206,
+      "last_global_index": 32226
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043.hdf5",
+      "demo_id": 43,
+      "object": "chef",
+      "lift_frame": 93,
+      "first_start_frame": 81,
+      "last_start_frame": 101,
+      "first_global_index": 32388,
+      "last_global_index": 32408
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043.hdf5",
+      "demo_id": 43,
+      "object": "msg",
+      "lift_frame": 232,
+      "first_start_frame": 220,
+      "last_start_frame": 240,
+      "first_global_index": 32527,
+      "last_global_index": 32547
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043.hdf5",
+      "demo_id": 43,
+      "object": "milk",
+      "lift_frame": 395,
+      "first_start_frame": 383,
+      "last_start_frame": 403,
+      "first_global_index": 32690,
+      "last_global_index": 32710
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043.hdf5",
+      "demo_id": 43,
+      "object": "meat",
+      "lift_frame": 561,
+      "first_start_frame": 549,
+      "last_start_frame": 569,
+      "first_global_index": 32856,
+      "last_global_index": 32876
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043_1.hdf5",
+      "demo_id": 43,
+      "object": "chef",
+      "lift_frame": 93,
+      "first_start_frame": 81,
+      "last_start_frame": 101,
+      "first_global_index": 33013,
+      "last_global_index": 33033
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043_1.hdf5",
+      "demo_id": 43,
+      "object": "msg",
+      "lift_frame": 232,
+      "first_start_frame": 220,
+      "last_start_frame": 240,
+      "first_global_index": 33152,
+      "last_global_index": 33172
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043_1.hdf5",
+      "demo_id": 43,
+      "object": "milk",
+      "lift_frame": 395,
+      "first_start_frame": 383,
+      "last_start_frame": 403,
+      "first_global_index": 33315,
+      "last_global_index": 33335
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000043_1.hdf5",
+      "demo_id": 43,
+      "object": "meat",
+      "lift_frame": 561,
+      "first_start_frame": 549,
+      "last_start_frame": 569,
+      "first_global_index": 33481,
+      "last_global_index": 33501
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044.hdf5",
+      "demo_id": 44,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 33640,
+      "last_global_index": 33660
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044.hdf5",
+      "demo_id": 44,
+      "object": "msg",
+      "lift_frame": 232,
+      "first_start_frame": 220,
+      "last_start_frame": 240,
+      "first_global_index": 33777,
+      "last_global_index": 33797
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044.hdf5",
+      "demo_id": 44,
+      "object": "milk",
+      "lift_frame": 365,
+      "first_start_frame": 353,
+      "last_start_frame": 373,
+      "first_global_index": 33910,
+      "last_global_index": 33930
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044.hdf5",
+      "demo_id": 44,
+      "object": "meat",
+      "lift_frame": 523,
+      "first_start_frame": 511,
+      "last_start_frame": 531,
+      "first_global_index": 34068,
+      "last_global_index": 34088
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044_1.hdf5",
+      "demo_id": 44,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 34241,
+      "last_global_index": 34261
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044_1.hdf5",
+      "demo_id": 44,
+      "object": "msg",
+      "lift_frame": 232,
+      "first_start_frame": 220,
+      "last_start_frame": 240,
+      "first_global_index": 34378,
+      "last_global_index": 34398
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044_1.hdf5",
+      "demo_id": 44,
+      "object": "milk",
+      "lift_frame": 365,
+      "first_start_frame": 353,
+      "last_start_frame": 373,
+      "first_global_index": 34511,
+      "last_global_index": 34531
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000044_1.hdf5",
+      "demo_id": 44,
+      "object": "meat",
+      "lift_frame": 523,
+      "first_start_frame": 511,
+      "last_start_frame": 531,
+      "first_global_index": 34669,
+      "last_global_index": 34689
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046.hdf5",
+      "demo_id": 46,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 34842,
+      "last_global_index": 34862
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046.hdf5",
+      "demo_id": 46,
+      "object": "msg",
+      "lift_frame": 270,
+      "first_start_frame": 258,
+      "last_start_frame": 278,
+      "first_global_index": 35017,
+      "last_global_index": 35037
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046.hdf5",
+      "demo_id": 46,
+      "object": "milk",
+      "lift_frame": 420,
+      "first_start_frame": 408,
+      "last_start_frame": 428,
+      "first_global_index": 35167,
+      "last_global_index": 35187
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046.hdf5",
+      "demo_id": 46,
+      "object": "meat",
+      "lift_frame": 573,
+      "first_start_frame": 561,
+      "last_start_frame": 581,
+      "first_global_index": 35320,
+      "last_global_index": 35340
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046_1.hdf5",
+      "demo_id": 46,
+      "object": "chef",
+      "lift_frame": 95,
+      "first_start_frame": 83,
+      "last_start_frame": 103,
+      "first_global_index": 35524,
+      "last_global_index": 35544
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046_1.hdf5",
+      "demo_id": 46,
+      "object": "msg",
+      "lift_frame": 270,
+      "first_start_frame": 258,
+      "last_start_frame": 278,
+      "first_global_index": 35699,
+      "last_global_index": 35719
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046_1.hdf5",
+      "demo_id": 46,
+      "object": "milk",
+      "lift_frame": 420,
+      "first_start_frame": 408,
+      "last_start_frame": 428,
+      "first_global_index": 35849,
+      "last_global_index": 35869
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000046_1.hdf5",
+      "demo_id": 46,
+      "object": "meat",
+      "lift_frame": 573,
+      "first_start_frame": 561,
+      "last_start_frame": 581,
+      "first_global_index": 36002,
+      "last_global_index": 36022
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049.hdf5",
+      "demo_id": 49,
+      "object": "chef",
+      "lift_frame": 96,
+      "first_start_frame": 84,
+      "last_start_frame": 104,
+      "first_global_index": 36207,
+      "last_global_index": 36227
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049.hdf5",
+      "demo_id": 49,
+      "object": "msg",
+      "lift_frame": 261,
+      "first_start_frame": 249,
+      "last_start_frame": 269,
+      "first_global_index": 36372,
+      "last_global_index": 36392
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049.hdf5",
+      "demo_id": 49,
+      "object": "milk",
+      "lift_frame": 396,
+      "first_start_frame": 384,
+      "last_start_frame": 404,
+      "first_global_index": 36507,
+      "last_global_index": 36527
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049.hdf5",
+      "demo_id": 49,
+      "object": "meat",
+      "lift_frame": 552,
+      "first_start_frame": 540,
+      "last_start_frame": 560,
+      "first_global_index": 36663,
+      "last_global_index": 36683
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049_1.hdf5",
+      "demo_id": 49,
+      "object": "chef",
+      "lift_frame": 96,
+      "first_start_frame": 84,
+      "last_start_frame": 104,
+      "first_global_index": 36834,
+      "last_global_index": 36854
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049_1.hdf5",
+      "demo_id": 49,
+      "object": "msg",
+      "lift_frame": 261,
+      "first_start_frame": 249,
+      "last_start_frame": 269,
+      "first_global_index": 36999,
+      "last_global_index": 37019
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049_1.hdf5",
+      "demo_id": 49,
+      "object": "milk",
+      "lift_frame": 396,
+      "first_start_frame": 384,
+      "last_start_frame": 404,
+      "first_global_index": 37134,
+      "last_global_index": 37154
+    },
+    {
+      "path": "data/raw/replay-generalization/episode_000049_1.hdf5",
+      "demo_id": 49,
+      "object": "meat",
+      "lift_frame": 552,
+      "first_start_frame": 540,
+      "last_start_frame": 560,
+      "first_global_index": 37290,
+      "last_global_index": 37310
+    }
+  ],
+  "bucket_sizes": {
+    "chef": 1260,
+    "msg": 1260,
+    "milk": 1260,
+    "meat": 1260,
+    "complement": 32338
+  }
+}

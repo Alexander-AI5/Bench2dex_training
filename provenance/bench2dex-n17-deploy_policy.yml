@@ -1,0 +1,5 @@
+policy_name: GR00T_n17
+host: 127.0.0.1
+port: 9000
+device: cuda:0
+model_path: ../policy_ckpt/06/multi_ur5_rh56dfx_with_flange/gr00t_n17

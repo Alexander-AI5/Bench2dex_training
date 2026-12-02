@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>实验观测台</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell bar">
+        <div class="brand">
+          <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>实验观测台
+        </div>
+        <div class="topright">
+          <span id="linkState" role="status">连接中</span
+          ><button id="refresh" class="inverse" type="button">刷新</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="crumb">
+        <a href="#overview">工作空间</a><span>/</span><label for="run">训练任务</label
+        ><select id="run" aria-label="切换训练任务"></select>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <section id="overview" class="heading">
+        <div>
+          <h1 id="name">任务监控</h1>
+          <p id="subtitle"></p>
+        </div>
+        <span class="pill" id="stage">加载中</span>
+      </section>
+      <section class="stats" aria-label="训练与评估概览">
+        <div class="stat">
+          <div class="label">训练进度</div>
+          <div class="large"><strong id="step">—</strong><small id="stepMax"></small></div>
+          <div class="meter"><i id="stepBar"></i></div>
+        </div>
+        <div class="stat">
+          <div class="label">最新训练 Loss</div>
+          <div class="large"><strong id="loss">—</strong></div>
+          <span class="statfoot" id="eta">等待训练记录</span>
+        </div>
+        <div class="stat">
+          <div class="label">已完成推理</div>
+          <div class="large"><strong id="trial">—</strong><small id="trialMax"></small></div>
+          <span class="statfoot" id="evalState">等待评估记录</span>
+        </div>
+        <div class="stat">
+          <div class="label">累计成功率</div>
+          <div class="large"><strong id="rate">—</strong></div>
+          <span class="statfoot" id="wins">尚无已完成尝试</span>
+        </div>
+      </section>
+      <div class="grid">
+        <section class="panel media">
+          <div class="panelhead">
+            <h2>推理画面</h2>
+            <select id="cameraMode" aria-label="选择推理画面"></select>
+          </div>
+          <div class="screen" id="screen">
+            <img id="frame" alt="当前任务的相机画面" hidden /><video
+              id="video"
+              controls
+              playsinline
+              preload="metadata"
+              hidden
+            ></video>
+            <div id="noFrame">等待相机画面</div>
+          </div>
+          <div class="caption">
+            <span id="frameDesc">等待仿真启动</span
+            ><button id="full" type="button" class="textbtn">全屏查看 ↗</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panelhead">
+            <h2>训练 Loss</h2>
+            <div class="switch" id="smoothing">
+              <button type="button" data-mode="smooth" aria-pressed="true">平滑</button
+              ><button type="button" data-mode="raw" aria-pressed="false">原始</button>
+            </div>
+          </div>
+          <div class="chart">
+            <canvas id="lossChart" aria-label="每次训练更新的 loss"></canvas
+            ><span class="tip" hidden></span>
+          </div>
+          <div class="caption">
+            <span id="lossLegend" class="legend loss">最近 100 步均值</span
+            ><span>优化器更新步数</span>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panelhead">
+            <h2>累计成功率</h2>
+            <span class="panelnote">闭环评估</span>
+          </div>
+          <div class="chart">
+            <canvas id="successChart" aria-label="随推理尝试次数变化的累计成功率"></canvas
+            ><span class="tip" hidden></span>
+          </div>
+          <div class="caption">
+            <span class="legend success">成功次数 / 已完成尝试</span><span>推理尝试次数</span>
+          </div>
+        </section>
+        <section class="panel records">
+          <div class="panelhead">
+            <h2>推理记录</h2>
+            <span class="panelnote" id="recordCount"></span>
+          </div>
+          <div class="tablebox">
+            <table>
+              <thead>
+                <tr>
+                  <th>尝试</th>
+                  <th>结果</th>
+                  <th>仿真步数</th>
+                  <th>画面</th>
+                </tr>
+              </thead>
+              <tbody id="records"></tbody>
+            </table>
+            <div id="noRecords">首次闭环尝试完成后显示结果</div>
+          </div>
+          <div class="caption"><span id="trialInfo">等待评估</span><span id="sync"></span></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

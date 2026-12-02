@@ -1,0 +1,53 @@
+{
+  "id": "task26",
+  "name": "罐头食品托盘布置",
+  "subtitle": "IIWA7 + Sharpa · GR00T N1.7 · RGB",
+  "root": "../..",
+  "meta": {"model": "GR00T N1.7", "robot": "IIWA7 + Sharpa", "input": "四路 RGB + 关节状态 + 指令", "task": "26", "dataset": "Bench2Dex", "protocol": "reach_and_stop"},
+  "training": {
+    "target": 5000,
+    "metrics": "ckpt/loss.csv",
+    "plot_image": "ckpt/loss.png",
+    "runtime": "ckpt/training-runtime.json",
+    "step_column": "step",
+    "loss_column": "loss",
+    "process_script": "scripts/train.py",
+    "queue_tmux": "task26-train",
+    "log": "logs/train.log",
+    "complete_file": "ckpt/checkpoint-5000/archive_info.json",
+    "stale_seconds": 900
+  },
+  "evaluation": {
+    "target": 20,
+    "metrics": "ckpt/success.csv",
+    "plot_image": "ckpt/success.png",
+    "attempt_column": "attempt",
+    "success_column": "success",
+    "process_script": "scripts/evaluate.py",
+    "queue_script": "scripts/wait_evaluate.sh",
+    "log": "logs/evaluation-driver.log",
+    "preview_image": "ckpt/evaluation/scene-preview.jpg",
+    "primary_name": "仿真器 1",
+    "evidence_identity": {"file": "ckpt/evaluation/checkpoint.json", "key": "model.safetensors"},
+    "streams": [{
+      "id": "worker2",
+      "name": "仿真器 2",
+      "process_script": "scripts/evaluate_tail.py",
+      "live_image": "ckpt/evaluation/worker2/live.jpg",
+      "live_info": "ckpt/evaluation/worker2/live.json",
+      "evidence_pattern": "ckpt/evaluation/worker2/attempt-{trial:02d}.json",
+      "first": 13,
+      "last": 20
+    }],
+    "live_image": "ckpt/evaluation/live.jpg",
+    "live_info": "ckpt/evaluation/live.json",
+    "diagnostic_videos": [
+      {"id": "01-chef-can", "label": "对照 1 · 左手主厨罐头", "caption": "对照 1 · 左手主厨罐头 · 第 1 次 · 0–7.8 秒 · 左列策略，右列示范", "file": "diagnostics/clips/01-chef-can.mp4"},
+      {"id": "02-msg", "label": "对照 2 · 左手味精瓶", "caption": "对照 2 · 左手味精瓶 · 第 1 次 · 7.8–16.2 秒 · 左列策略，右列示范", "file": "diagnostics/clips/02-msg.mp4"},
+      {"id": "03-milk", "label": "对照 3 · 右手牛奶盒", "caption": "对照 3 · 右手牛奶盒 · 第 1 次 · 16.2–23 秒 · 左列策略，右列示范", "file": "diagnostics/clips/03-milk.mp4"},
+      {"id": "04-meat-can", "label": "对照 4 · 右手午餐肉罐头", "caption": "对照 4 · 右手午餐肉罐头 · 第 1 次 · 23–36 秒 · 左列策略，右列示范", "file": "diagnostics/clips/04-meat-can.mp4"}
+    ],
+    "video_pattern": "ckpt/evaluation/attempt-{trial:02d}.mp4",
+    "stale_seconds": 1800
+  }
+}

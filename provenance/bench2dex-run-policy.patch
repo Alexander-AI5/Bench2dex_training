@@ -1,0 +1,47 @@
+diff --git a/run_policy.py b/run_policy.py
+index 50f5774..89a4fb2 100644
+--- a/run_policy.py
++++ b/run_policy.py
+@@ -868,11 +868,25 @@ def _build_remote_policy_obs(
+     instruction: str | None = None,
+     robot_state: dict | None = None,
+     robot_key: str | None = None,
++    n17_robot_key: str | None = None,
+ ) -> dict | None:
+     qpos = _policy_qpos(robot_art, robot_state)
+     if robot_key:
+         qpos = _remote_qpos_reindex(qpos, robot_key, robot_art)
+ 
++    if n17_robot_key:
++        if _active_dof_info is None:
++            raise ValueError("GR00T N1.7 expects --active-dof")
++        # The archive needs the actual views and the joint order of this articulation.
++        cameras = ("cam_stereo_left", "cam_stereo_right", "cam_wrist_right", "cam_wrist_left")
++        return {
++            "robot_key": n17_robot_key,
++            "joint_names": list(_active_dof_info.active_joint_names),
++            "joint_action": {"vector": qpos},
++            "observation": {key: {"rgb": frames[key].rgb[..., :3]} for key in cameras},
++            "language": instruction or "",
++        }
++
+     def _frame_rgb(camera_id: str, fallback_camera_id: str | None = None) -> np.ndarray:
+         for candidate in (camera_id, fallback_camera_id):
+             if not candidate:
+@@ -1306,6 +1320,7 @@ def _run_episode(
+                             instruction=task_instruction,
+                             robot_state=_latest_metric_robot_state,
+                             robot_key=_remote_reindex_robot_key(policy, args, robot_key),
++                            n17_robot_key=robot_key if args.policy_name == "GR00T_n17" else None,
+                         )
+                     else:
+                         obs = _build_policy_obs(
+@@ -1335,7 +1350,7 @@ def _run_episode(
+                 if uses_chunks:
+                     if should_query_policy(step, stride=POLICY_STRIDE):
+                         if _queued_actions:
+-                            if hasattr(policy, "update_obs"):
++                            if args.policy_name != "GR00T_n17" and hasattr(policy, "update_obs"):
+                                 policy.update_obs(_last_obs)
+                         else:
+                             actions = policy.get_action(_last_obs)

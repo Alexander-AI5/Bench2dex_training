@@ -1,0 +1,1030 @@
+{
+  "format_version": 1,
+  "job": {
+    "task": "26",
+    "robot": "multi_iiwa7_with_sharpa",
+    "task_name": "26_canned_food_tray_line_arrangement",
+    "dataset": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization",
+    "n15_checkpoint": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/policy_ckpt/26/multi_iiwa7_with_sharpa/gr00t_n15",
+    "prompt": "Use left hand to place the master chef can and MSG onto the tray, use right hand to place the milk box and potted meat can onto the tray.",
+    "action_dim": 54,
+    "learning_rate": 0.0001,
+    "max_steps": 20000,
+    "seed": 42,
+    "reference_samples": 62438,
+    "reference_episodes": 100
+  },
+  "profile": {
+    "robot_key": "multi_iiwa7_with_sharpa",
+    "joint_names": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "left_thumb_CMC_FE",
+      "left_thumb_CMC_AA",
+      "left_thumb_MCP_FE",
+      "left_thumb_IP",
+      "left_index_MCP_FE",
+      "left_index_MCP_AA",
+      "left_index_PIP",
+      "left_index_DIP",
+      "left_middle_MCP_FE",
+      "left_middle_MCP_AA",
+      "left_middle_PIP",
+      "left_middle_DIP",
+      "left_ring_MCP_FE",
+      "left_ring_MCP_AA",
+      "left_ring_PIP",
+      "left_ring_DIP",
+      "left_pinky_MCP_FE",
+      "left_pinky_MCP_AA",
+      "left_pinky_PIP",
+      "left_pinky_DIP",
+      "multi_A1",
+      "multi_A2",
+      "multi_A3",
+      "multi_A4",
+      "multi_A5",
+      "multi_A6",
+      "multi_A7",
+      "multi_right_thumb_CMC_FE",
+      "multi_right_thumb_CMC_AA",
+      "multi_right_thumb_MCP_FE",
+      "multi_right_thumb_IP",
+      "multi_right_index_MCP_FE",
+      "multi_right_index_MCP_AA",
+      "multi_right_index_PIP",
+      "multi_right_index_DIP",
+      "multi_right_middle_MCP_FE",
+      "multi_right_middle_MCP_AA",
+      "multi_right_middle_PIP",
+      "multi_right_middle_DIP",
+      "multi_right_ring_MCP_FE",
+      "multi_right_ring_MCP_AA",
+      "multi_right_ring_PIP",
+      "multi_right_ring_DIP",
+      "multi_right_pinky_MCP_FE",
+      "multi_right_pinky_MCP_AA",
+      "multi_right_pinky_PIP",
+      "multi_right_pinky_DIP"
+    ],
+    "camera_map": {
+      "stereo_left": "cam_stereo_left",
+      "stereo_right": "cam_stereo_right",
+      "right_wrist": "cam_wrist_right",
+      "left_wrist": "cam_wrist_left"
+    },
+    "action_semantics": "absolute",
+    "action_horizon": 16,
+    "state_offsets": [
+      0
+    ],
+    "video_offsets": [
+      0
+    ],
+    "state_dim": 54,
+    "action_dim": 54,
+    "fps": [
+      20.0
+    ],
+    "embodiment_id": 10,
+    "embodiment_tag": "new_embodiment",
+    "prompt": "Use left hand to place the master chef can and MSG onto the tray, use right hand to place the milk box and potted meat can onto the tray.",
+    "dataset_path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization",
+    "episode_count": 100,
+    "training_windows": 62438,
+    "training_split": "all_files_like_n15",
+    "validation_episode_count": 0,
+    "homing_excluded": true,
+    "window_rule": "N1.5 filtered valid-frame sequence, complete 16-step chunks"
+  },
+  "episodes": [
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000000.hdf5",
+      "size": 234327214,
+      "mtime_ns": 1787553406456602142,
+      "frames": 761,
+      "task_frames": 743,
+      "valid_frames": 742,
+      "windows": 727
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000000_1.hdf5",
+      "size": 187123195,
+      "mtime_ns": 1787553406737630093,
+      "frames": 761,
+      "task_frames": 743,
+      "valid_frames": 742,
+      "windows": 727
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000001.hdf5",
+      "size": 161800064,
+      "mtime_ns": 1787553407139963085,
+      "frames": 734,
+      "task_frames": 717,
+      "valid_frames": 716,
+      "windows": 701
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000001_1.hdf5",
+      "size": 221104218,
+      "mtime_ns": 1787553407309259195,
+      "frames": 734,
+      "task_frames": 717,
+      "valid_frames": 716,
+      "windows": 701
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000002.hdf5",
+      "size": 208677069,
+      "mtime_ns": 1787553407808098673,
+      "frames": 732,
+      "task_frames": 707,
+      "valid_frames": 706,
+      "windows": 691
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000002_1.hdf5",
+      "size": 176606797,
+      "mtime_ns": 1787553407901333064,
+      "frames": 732,
+      "task_frames": 707,
+      "valid_frames": 706,
+      "windows": 691
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000003.hdf5",
+      "size": 178825324,
+      "mtime_ns": 1787553407991016376,
+      "frames": 716,
+      "task_frames": 700,
+      "valid_frames": 699,
+      "windows": 684
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000003_1.hdf5",
+      "size": 153180188,
+      "mtime_ns": 1787553408165341916,
+      "frames": 716,
+      "task_frames": 700,
+      "valid_frames": 699,
+      "windows": 684
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000004.hdf5",
+      "size": 155902377,
+      "mtime_ns": 1787553408473494179,
+      "frames": 680,
+      "task_frames": 662,
+      "valid_frames": 661,
+      "windows": 646
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000004_1.hdf5",
+      "size": 144960549,
+      "mtime_ns": 1787553408543642073,
+      "frames": 680,
+      "task_frames": 662,
+      "valid_frames": 661,
+      "windows": 646
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000005.hdf5",
+      "size": 143935714,
+      "mtime_ns": 1787553408700175876,
+      "frames": 683,
+      "task_frames": 667,
+      "valid_frames": 666,
+      "windows": 651
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000005_1.hdf5",
+      "size": 163390409,
+      "mtime_ns": 1787553408819118877,
+      "frames": 683,
+      "task_frames": 667,
+      "valid_frames": 666,
+      "windows": 651
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000006.hdf5",
+      "size": 171319559,
+      "mtime_ns": 1787553408923729831,
+      "frames": 708,
+      "task_frames": 690,
+      "valid_frames": 689,
+      "windows": 674
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000006_1.hdf5",
+      "size": 156527759,
+      "mtime_ns": 1787553409095612278,
+      "frames": 708,
+      "task_frames": 690,
+      "valid_frames": 689,
+      "windows": 674
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000007.hdf5",
+      "size": 179750923,
+      "mtime_ns": 1787553409404403793,
+      "frames": 632,
+      "task_frames": 616,
+      "valid_frames": 615,
+      "windows": 600
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000007_1.hdf5",
+      "size": 142315223,
+      "mtime_ns": 1787553409797251780,
+      "frames": 632,
+      "task_frames": 616,
+      "valid_frames": 615,
+      "windows": 600
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000008.hdf5",
+      "size": 164883598,
+      "mtime_ns": 1787553409926309649,
+      "frames": 661,
+      "task_frames": 642,
+      "valid_frames": 641,
+      "windows": 626
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000008_1.hdf5",
+      "size": 174983031,
+      "mtime_ns": 1787553410092737127,
+      "frames": 661,
+      "task_frames": 642,
+      "valid_frames": 641,
+      "windows": 626
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000009.hdf5",
+      "size": 181822542,
+      "mtime_ns": 1787553410469834938,
+      "frames": 666,
+      "task_frames": 650,
+      "valid_frames": 649,
+      "windows": 634
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000009_1.hdf5",
+      "size": 179629652,
+      "mtime_ns": 1787553410589784663,
+      "frames": 666,
+      "task_frames": 650,
+      "valid_frames": 649,
+      "windows": 634
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000010.hdf5",
+      "size": 162887697,
+      "mtime_ns": 1787553410699441334,
+      "frames": 675,
+      "task_frames": 657,
+      "valid_frames": 656,
+      "windows": 641
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000010_1.hdf5",
+      "size": 176952824,
+      "mtime_ns": 1787553410815036356,
+      "frames": 675,
+      "task_frames": 657,
+      "valid_frames": 656,
+      "windows": 641
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000011.hdf5",
+      "size": 155895994,
+      "mtime_ns": 1787553411035992766,
+      "frames": 686,
+      "task_frames": 670,
+      "valid_frames": 669,
+      "windows": 654
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000011_1.hdf5",
+      "size": 168914572,
+      "mtime_ns": 1787553411197806218,
+      "frames": 686,
+      "task_frames": 670,
+      "valid_frames": 669,
+      "windows": 654
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000012.hdf5",
+      "size": 167041690,
+      "mtime_ns": 1787553411324118612,
+      "frames": 648,
+      "task_frames": 627,
+      "valid_frames": 626,
+      "windows": 611
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000012_1.hdf5",
+      "size": 171335574,
+      "mtime_ns": 1787553411436651482,
+      "frames": 648,
+      "task_frames": 627,
+      "valid_frames": 626,
+      "windows": 611
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000013.hdf5",
+      "size": 158353607,
+      "mtime_ns": 1787553411579297766,
+      "frames": 640,
+      "task_frames": 622,
+      "valid_frames": 621,
+      "windows": 606
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000013_1.hdf5",
+      "size": 160582283,
+      "mtime_ns": 1787553411788732978,
+      "frames": 640,
+      "task_frames": 622,
+      "valid_frames": 621,
+      "windows": 606
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000014.hdf5",
+      "size": 168919414,
+      "mtime_ns": 1787553411900449577,
+      "frames": 653,
+      "task_frames": 637,
+      "valid_frames": 636,
+      "windows": 621
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000014_1.hdf5",
+      "size": 189197039,
+      "mtime_ns": 1787553412309291562,
+      "frames": 653,
+      "task_frames": 637,
+      "valid_frames": 636,
+      "windows": 621
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000015.hdf5",
+      "size": 179056290,
+      "mtime_ns": 1787553412437023408,
+      "frames": 688,
+      "task_frames": 671,
+      "valid_frames": 670,
+      "windows": 655
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000015_1.hdf5",
+      "size": 170061278,
+      "mtime_ns": 1787553412543648426,
+      "frames": 688,
+      "task_frames": 671,
+      "valid_frames": 670,
+      "windows": 655
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000016.hdf5",
+      "size": 192438234,
+      "mtime_ns": 1787553412738532184,
+      "frames": 675,
+      "task_frames": 657,
+      "valid_frames": 656,
+      "windows": 641
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000016_1.hdf5",
+      "size": 160507425,
+      "mtime_ns": 1787553412893198125,
+      "frames": 675,
+      "task_frames": 657,
+      "valid_frames": 656,
+      "windows": 641
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000017.hdf5",
+      "size": 162870926,
+      "mtime_ns": 1787553413016202367,
+      "frames": 612,
+      "task_frames": 594,
+      "valid_frames": 593,
+      "windows": 578
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000017_1.hdf5",
+      "size": 158330878,
+      "mtime_ns": 1787553413128310450,
+      "frames": 612,
+      "task_frames": 594,
+      "valid_frames": 593,
+      "windows": 578
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000018.hdf5",
+      "size": 164363123,
+      "mtime_ns": 1787553413292089650,
+      "frames": 639,
+      "task_frames": 621,
+      "valid_frames": 620,
+      "windows": 605
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000018_1.hdf5",
+      "size": 141909558,
+      "mtime_ns": 1787553413401243076,
+      "frames": 639,
+      "task_frames": 621,
+      "valid_frames": 620,
+      "windows": 605
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000019.hdf5",
+      "size": 177701426,
+      "mtime_ns": 1787553413589740720,
+      "frames": 711,
+      "task_frames": 694,
+      "valid_frames": 693,
+      "windows": 678
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000019_1.hdf5",
+      "size": 169626973,
+      "mtime_ns": 1787553413684799433,
+      "frames": 711,
+      "task_frames": 694,
+      "valid_frames": 693,
+      "windows": 678
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000020.hdf5",
+      "size": 168687685,
+      "mtime_ns": 1787553413802491105,
+      "frames": 643,
+      "task_frames": 627,
+      "valid_frames": 626,
+      "windows": 611
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000020_1.hdf5",
+      "size": 163724276,
+      "mtime_ns": 1787553413914578438,
+      "frames": 643,
+      "task_frames": 627,
+      "valid_frames": 626,
+      "windows": 611
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000021.hdf5",
+      "size": 172617480,
+      "mtime_ns": 1787553414029390873,
+      "frames": 655,
+      "task_frames": 637,
+      "valid_frames": 636,
+      "windows": 621
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000021_1.hdf5",
+      "size": 191880947,
+      "mtime_ns": 1787553414428771638,
+      "frames": 655,
+      "task_frames": 637,
+      "valid_frames": 636,
+      "windows": 621
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000022.hdf5",
+      "size": 151339336,
+      "mtime_ns": 1787553414541700126,
+      "frames": 637,
+      "task_frames": 618,
+      "valid_frames": 617,
+      "windows": 602
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000022_1.hdf5",
+      "size": 184812521,
+      "mtime_ns": 1787553414694557687,
+      "frames": 637,
+      "task_frames": 618,
+      "valid_frames": 617,
+      "windows": 602
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000023.hdf5",
+      "size": 165603764,
+      "mtime_ns": 1787553414864821458,
+      "frames": 659,
+      "task_frames": 642,
+      "valid_frames": 641,
+      "windows": 626
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000023_1.hdf5",
+      "size": 178465387,
+      "mtime_ns": 1787553415007418961,
+      "frames": 659,
+      "task_frames": 642,
+      "valid_frames": 641,
+      "windows": 626
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000024.hdf5",
+      "size": 168498102,
+      "mtime_ns": 1787553415120340721,
+      "frames": 618,
+      "task_frames": 598,
+      "valid_frames": 597,
+      "windows": 582
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000024_1.hdf5",
+      "size": 197599868,
+      "mtime_ns": 1787553415239836689,
+      "frames": 618,
+      "task_frames": 598,
+      "valid_frames": 597,
+      "windows": 582
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000025.hdf5",
+      "size": 164656463,
+      "mtime_ns": 1787553415355190977,
+      "frames": 672,
+      "task_frames": 656,
+      "valid_frames": 655,
+      "windows": 640
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000025_1.hdf5",
+      "size": 156238699,
+      "mtime_ns": 1787553415495486326,
+      "frames": 672,
+      "task_frames": 656,
+      "valid_frames": 655,
+      "windows": 640
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000026.hdf5",
+      "size": 142882490,
+      "mtime_ns": 1787553415590737801,
+      "frames": 639,
+      "task_frames": 623,
+      "valid_frames": 622,
+      "windows": 607
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000026_1.hdf5",
+      "size": 138407053,
+      "mtime_ns": 1787553415677651968,
+      "frames": 639,
+      "task_frames": 623,
+      "valid_frames": 622,
+      "windows": 607
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000027.hdf5",
+      "size": 147630340,
+      "mtime_ns": 1787553415799548228,
+      "frames": 621,
+      "task_frames": 607,
+      "valid_frames": 606,
+      "windows": 591
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000027_1.hdf5",
+      "size": 157114005,
+      "mtime_ns": 1787553415890940043,
+      "frames": 621,
+      "task_frames": 607,
+      "valid_frames": 606,
+      "windows": 591
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000028.hdf5",
+      "size": 148529958,
+      "mtime_ns": 1787553415993259993,
+      "frames": 627,
+      "task_frames": 609,
+      "valid_frames": 608,
+      "windows": 593
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000028_1.hdf5",
+      "size": 185118733,
+      "mtime_ns": 1787553416135878103,
+      "frames": 627,
+      "task_frames": 609,
+      "valid_frames": 608,
+      "windows": 593
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000029.hdf5",
+      "size": 179109752,
+      "mtime_ns": 1787553416329107343,
+      "frames": 673,
+      "task_frames": 657,
+      "valid_frames": 656,
+      "windows": 641
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000029_1.hdf5",
+      "size": 179455029,
+      "mtime_ns": 1787553416505208372,
+      "frames": 673,
+      "task_frames": 657,
+      "valid_frames": 656,
+      "windows": 641
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000030.hdf5",
+      "size": 191615890,
+      "mtime_ns": 1787553416623980672,
+      "frames": 655,
+      "task_frames": 642,
+      "valid_frames": 641,
+      "windows": 626
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000030_1.hdf5",
+      "size": 158709509,
+      "mtime_ns": 1787553416704285469,
+      "frames": 655,
+      "task_frames": 642,
+      "valid_frames": 641,
+      "windows": 626
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000031.hdf5",
+      "size": 191472315,
+      "mtime_ns": 1787553416819290424,
+      "frames": 592,
+      "task_frames": 577,
+      "valid_frames": 576,
+      "windows": 561
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000031_1.hdf5",
+      "size": 142852455,
+      "mtime_ns": 1787553416969092553,
+      "frames": 592,
+      "task_frames": 577,
+      "valid_frames": 576,
+      "windows": 561
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000032.hdf5",
+      "size": 162127150,
+      "mtime_ns": 1787553417035964999,
+      "frames": 644,
+      "task_frames": 626,
+      "valid_frames": 625,
+      "windows": 610
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000032_1.hdf5",
+      "size": 213056382,
+      "mtime_ns": 1787553417127847913,
+      "frames": 644,
+      "task_frames": 626,
+      "valid_frames": 625,
+      "windows": 610
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000033.hdf5",
+      "size": 143289389,
+      "mtime_ns": 1787553417203345459,
+      "frames": 612,
+      "task_frames": 596,
+      "valid_frames": 595,
+      "windows": 580
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000033_1.hdf5",
+      "size": 184112125,
+      "mtime_ns": 1787553417321053882,
+      "frames": 612,
+      "task_frames": 596,
+      "valid_frames": 595,
+      "windows": 580
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000034.hdf5",
+      "size": 173830578,
+      "mtime_ns": 1787553417460125579,
+      "frames": 646,
+      "task_frames": 624,
+      "valid_frames": 623,
+      "windows": 608
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000034_1.hdf5",
+      "size": 165859100,
+      "mtime_ns": 1787553417544808259,
+      "frames": 646,
+      "task_frames": 624,
+      "valid_frames": 623,
+      "windows": 608
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000035.hdf5",
+      "size": 150685057,
+      "mtime_ns": 1787553417709586172,
+      "frames": 562,
+      "task_frames": 549,
+      "valid_frames": 548,
+      "windows": 533
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000035_1.hdf5",
+      "size": 162639367,
+      "mtime_ns": 1787553417832163920,
+      "frames": 562,
+      "task_frames": 549,
+      "valid_frames": 548,
+      "windows": 533
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000036.hdf5",
+      "size": 195045336,
+      "mtime_ns": 1787553418030250366,
+      "frames": 665,
+      "task_frames": 650,
+      "valid_frames": 649,
+      "windows": 634
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000036_1.hdf5",
+      "size": 220407645,
+      "mtime_ns": 1787553418200708662,
+      "frames": 665,
+      "task_frames": 650,
+      "valid_frames": 649,
+      "windows": 634
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000037.hdf5",
+      "size": 196749617,
+      "mtime_ns": 1787553418394517278,
+      "frames": 653,
+      "task_frames": 637,
+      "valid_frames": 636,
+      "windows": 621
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000037_1.hdf5",
+      "size": 180470722,
+      "mtime_ns": 1787553418552470828,
+      "frames": 653,
+      "task_frames": 637,
+      "valid_frames": 636,
+      "windows": 621
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000038.hdf5",
+      "size": 165288675,
+      "mtime_ns": 1787553418708091695,
+      "frames": 668,
+      "task_frames": 653,
+      "valid_frames": 652,
+      "windows": 637
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000038_1.hdf5",
+      "size": 150678795,
+      "mtime_ns": 1787553418823330699,
+      "frames": 668,
+      "task_frames": 653,
+      "valid_frames": 652,
+      "windows": 637
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000039.hdf5",
+      "size": 161594007,
+      "mtime_ns": 1787553419006514400,
+      "frames": 627,
+      "task_frames": 606,
+      "valid_frames": 605,
+      "windows": 590
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000039_1.hdf5",
+      "size": 171306510,
+      "mtime_ns": 1787553419197686661,
+      "frames": 627,
+      "task_frames": 606,
+      "valid_frames": 605,
+      "windows": 590
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000040.hdf5",
+      "size": 160119607,
+      "mtime_ns": 1787553419306538181,
+      "frames": 606,
+      "task_frames": 589,
+      "valid_frames": 588,
+      "windows": 573
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000040_1.hdf5",
+      "size": 195076641,
+      "mtime_ns": 1787553419438251498,
+      "frames": 606,
+      "task_frames": 589,
+      "valid_frames": 588,
+      "windows": 573
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000041.hdf5",
+      "size": 165583188,
+      "mtime_ns": 1787553419626320968,
+      "frames": 736,
+      "task_frames": 720,
+      "valid_frames": 719,
+      "windows": 704
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000041_1.hdf5",
+      "size": 222732808,
+      "mtime_ns": 1787553419901311543,
+      "frames": 736,
+      "task_frames": 720,
+      "valid_frames": 719,
+      "windows": 704
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000042.hdf5",
+      "size": 165398240,
+      "mtime_ns": 1787553420196836678,
+      "frames": 608,
+      "task_frames": 589,
+      "valid_frames": 588,
+      "windows": 573
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000042_1.hdf5",
+      "size": 188812988,
+      "mtime_ns": 1787553420543846186,
+      "frames": 608,
+      "task_frames": 589,
+      "valid_frames": 588,
+      "windows": 573
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000043.hdf5",
+      "size": 160424124,
+      "mtime_ns": 1787553420684771048,
+      "frames": 656,
+      "task_frames": 641,
+      "valid_frames": 640,
+      "windows": 625
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000043_1.hdf5",
+      "size": 201851552,
+      "mtime_ns": 1787553421192095711,
+      "frames": 656,
+      "task_frames": 641,
+      "valid_frames": 640,
+      "windows": 625
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000044.hdf5",
+      "size": 153852880,
+      "mtime_ns": 1787553421500955604,
+      "frames": 635,
+      "task_frames": 617,
+      "valid_frames": 616,
+      "windows": 601
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000044_1.hdf5",
+      "size": 155425119,
+      "mtime_ns": 1787553421734730180,
+      "frames": 635,
+      "task_frames": 617,
+      "valid_frames": 616,
+      "windows": 601
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000045.hdf5",
+      "size": 170733908,
+      "mtime_ns": 1787553422215782443,
+      "frames": 659,
+      "task_frames": 643,
+      "valid_frames": 642,
+      "windows": 627
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000045_1.hdf5",
+      "size": 172230747,
+      "mtime_ns": 1787553422403594734,
+      "frames": 659,
+      "task_frames": 643,
+      "valid_frames": 642,
+      "windows": 627
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000046.hdf5",
+      "size": 201473191,
+      "mtime_ns": 1787553422612478054,
+      "frames": 721,
+      "task_frames": 698,
+      "valid_frames": 697,
+      "windows": 682
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000046_1.hdf5",
+      "size": 179694380,
+      "mtime_ns": 1787553423711832485,
+      "frames": 721,
+      "task_frames": 698,
+      "valid_frames": 697,
+      "windows": 682
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000047.hdf5",
+      "size": 174974462,
+      "mtime_ns": 1787553424413243240,
+      "frames": 634,
+      "task_frames": 620,
+      "valid_frames": 619,
+      "windows": 604
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000047_1.hdf5",
+      "size": 149406972,
+      "mtime_ns": 1787553424698021340,
+      "frames": 634,
+      "task_frames": 620,
+      "valid_frames": 619,
+      "windows": 604
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000048.hdf5",
+      "size": 158435957,
+      "mtime_ns": 1787553425119917890,
+      "frames": 594,
+      "task_frames": 581,
+      "valid_frames": 580,
+      "windows": 565
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000048_1.hdf5",
+      "size": 156556451,
+      "mtime_ns": 1787553425294189904,
+      "frames": 594,
+      "task_frames": 581,
+      "valid_frames": 580,
+      "windows": 565
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000049.hdf5",
+      "size": 190032664,
+      "mtime_ns": 1787553425488625508,
+      "frames": 655,
+      "task_frames": 643,
+      "valid_frames": 642,
+      "windows": 627
+    },
+    {
+      "path": "/inspire/hdd2/project/roboticsystem2/public/DEX2BENCH/zdj/teleopdata/dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000049_1.hdf5",
+      "size": 163106115,
+      "mtime_ns": 1787553425592333470,
+      "frames": 655,
+      "task_frames": 643,
+      "valid_frames": 642,
+      "windows": 627
+    }
+  ],
+  "training": {
+    "max_steps": 20000,
+    "effective_batch": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 1e-05,
+    "warmup_ratio": 0.05,
+    "lr_scheduler_type": "cosine",
+    "seed": 42,
+    "bf16": true,
+    "backbone_frozen": true,
+    "action_parameters_fp32": true,
+    "save_steps": 1000,
+    "save_total_limit": 2,
+    "evaluation": "no",
+    "all_files_used": true
+  },
+  "software": {
+    "repo_commit": "23ace64f17aa5015259b8609d371eb61a357c776",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.57.3"
+  },
+  "base_model": "/inspire/hdd2/project/roboticsystem2/ky26063/bench2dex_stuff/yk/models/GR00T-N1.7-3B",
+  "model_cache": "/inspire/hdd2/project/roboticsystem2/ky26063/bench2dex_stuff/yk/hf_cache"
+}

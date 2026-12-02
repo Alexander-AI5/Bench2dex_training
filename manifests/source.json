@@ -1,0 +1,669 @@
+{
+  "dataset": "Bench2Dex/teleopdata",
+  "modelscope_revision": "391aa2e06267733dab9585fc496be3fe7a2548ce",
+  "split_seed": 26,
+  "heldout_original_ids": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    10,
+    12,
+    13,
+    14,
+    15,
+    26,
+    27,
+    30,
+    32,
+    34,
+    38,
+    42,
+    45,
+    47,
+    48
+  ],
+  "files": [
+    {
+      "demo_id": 0,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000000.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000000.hdf5",
+      "size": 234327214,
+      "sha256": "fcea76c2a58e5e400aa5195229f52850b321479fef768673749551bf008f5f52"
+    },
+    {
+      "demo_id": 0,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000000_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000000_1.hdf5",
+      "size": 187123195,
+      "sha256": "691533d8f57c6071ea0722eb82d7b02e894b67acd2aa0ab61b82dc7863621d08"
+    },
+    {
+      "demo_id": 1,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000001.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000001.hdf5",
+      "size": 161800064,
+      "sha256": "d79b5515d28832759ba7c07199c6ef35de030848214fa1de29003fa66a63007a"
+    },
+    {
+      "demo_id": 2,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000002.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000002.hdf5",
+      "size": 208677069,
+      "sha256": "dcd3851f7a67e42518005e1e8e065c56ac4dd5e7170dababa6d64b4c01f73ec8"
+    },
+    {
+      "demo_id": 3,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000003.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000003.hdf5",
+      "size": 178825324,
+      "sha256": "ff42118d2af2cb2441d7bcce6699f8b81769e2a7bcd17e291475f5059ee4161c"
+    },
+    {
+      "demo_id": 4,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000004.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000004.hdf5",
+      "size": 155902377,
+      "sha256": "621aefe3b537fcadf2bfc7f5ed9fc0a339ac8be8ada7b623e9a766b4d3c2c092"
+    },
+    {
+      "demo_id": 5,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000005.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000005.hdf5",
+      "size": 143935714,
+      "sha256": "8fa82934bf0802d5820f203bbaf674ab0d8b9f17e213894dbd59a218c4fa425d"
+    },
+    {
+      "demo_id": 5,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000005_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000005_1.hdf5",
+      "size": 163390409,
+      "sha256": "dcc69dd34d7cb3108cca63ba443beb8e38b5630a8f7367b9faf1fd0d1d107e94"
+    },
+    {
+      "demo_id": 6,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000006.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000006.hdf5",
+      "size": 171319559,
+      "sha256": "3c33ed3bc4ce5734500922c3d9868f185dc124e4e2872f4dff467e0955af0ba9"
+    },
+    {
+      "demo_id": 6,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000006_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000006_1.hdf5",
+      "size": 156527759,
+      "sha256": "b68de28926b207467d7c0f210aea927c2cdbfc8237c44e71e2b2a5efcefd2ff3"
+    },
+    {
+      "demo_id": 7,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000007.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000007.hdf5",
+      "size": 179750923,
+      "sha256": "e8c81c37b89cad9350401f047bea8a4f65a7af736fdb6d426b6910cf8cd61cf6"
+    },
+    {
+      "demo_id": 7,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000007_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000007_1.hdf5",
+      "size": 142315223,
+      "sha256": "24a722dbfde2708cda162439109b84c37f8154b343d3d41c9ee4cc4acb25db33"
+    },
+    {
+      "demo_id": 8,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000008.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000008.hdf5",
+      "size": 164883598,
+      "sha256": "b6ff9a3ef27d2dbc45b4f456a26fe0bb90958505f8a8fa591caadff7061ad8a8"
+    },
+    {
+      "demo_id": 9,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000009.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000009.hdf5",
+      "size": 181822542,
+      "sha256": "bfac90472a9d964cb45ad1c977354cc549f1400bd06988827724d11f67054865"
+    },
+    {
+      "demo_id": 9,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000009_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000009_1.hdf5",
+      "size": 179629652,
+      "sha256": "c53f78949413768d81e22fdd23752fd1a13684ae5e2eeb79b796bc6d5e824fdc"
+    },
+    {
+      "demo_id": 10,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000010.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000010.hdf5",
+      "size": 162887697,
+      "sha256": "2a8f6d39100c4b236899cfc9acf6a7b7962910591bb849a0537e593b6eef3111"
+    },
+    {
+      "demo_id": 11,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000011.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000011.hdf5",
+      "size": 155895994,
+      "sha256": "7c22d1d62448fd24400071dcf22cab4e8e86351d0ed33e0a07d0825c7db32425"
+    },
+    {
+      "demo_id": 11,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000011_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000011_1.hdf5",
+      "size": 168914572,
+      "sha256": "a45145df53fd07496ba4ec62d8567e41edb1304a9e6b6532bb80626faed191af"
+    },
+    {
+      "demo_id": 12,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000012.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000012.hdf5",
+      "size": 167041690,
+      "sha256": "18a1006edfb8f265fe78ee7a0681a29be77ded399c8fdff07a46fe9cb5f6d717"
+    },
+    {
+      "demo_id": 13,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000013.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000013.hdf5",
+      "size": 158353607,
+      "sha256": "98ae1b4675a3d1e077630004439caa5853b84aab81294fb97d7a8951c1485234"
+    },
+    {
+      "demo_id": 14,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000014.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000014.hdf5",
+      "size": 168919414,
+      "sha256": "25df8825bb5ff30b30e58f584013899b482ba207df05919bd491bef34a349eb5"
+    },
+    {
+      "demo_id": 15,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000015.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000015.hdf5",
+      "size": 179056290,
+      "sha256": "0201aacf886f37e983bbef13eb2e6337cfa99082ba8578948b50812e4afe8f84"
+    },
+    {
+      "demo_id": 16,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000016.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000016.hdf5",
+      "size": 192438234,
+      "sha256": "ecd94955f3e328415988cb60fe8fc66b0a661f19deaccf9ad88152e82b745277"
+    },
+    {
+      "demo_id": 16,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000016_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000016_1.hdf5",
+      "size": 160507425,
+      "sha256": "56af371faba5079a69131763165657bbf74f096e438da4bc61e439edd9996227"
+    },
+    {
+      "demo_id": 17,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000017.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000017.hdf5",
+      "size": 162870926,
+      "sha256": "9d8da567c2c144687f04796b373dccf9659c67c16eb550ffc6920056b219df7d"
+    },
+    {
+      "demo_id": 17,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000017_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000017_1.hdf5",
+      "size": 158330878,
+      "sha256": "975ee0685c573da70b64bda5493d9bd2b3f51bf2420bdb729808e6fc394b2918"
+    },
+    {
+      "demo_id": 18,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000018.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000018.hdf5",
+      "size": 164363123,
+      "sha256": "1ddc20b1636a6980fb04e79ae56363748cf4721de98f51eb526e26f464f83ae9"
+    },
+    {
+      "demo_id": 18,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000018_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000018_1.hdf5",
+      "size": 141909558,
+      "sha256": "de74677aa59caf0a4e1955a001fa72068e98d00c0b4e6e9184236ad5d2b7b326"
+    },
+    {
+      "demo_id": 19,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000019.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000019.hdf5",
+      "size": 177701426,
+      "sha256": "757b8bcef076d11f03a415e4746546ac885258685d4c3a140a5e08e324be2ceb"
+    },
+    {
+      "demo_id": 19,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000019_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000019_1.hdf5",
+      "size": 169626973,
+      "sha256": "e723a8ce20a3886ec4f9c4a0c7e37d20c965d5a413c64613a551c7a54d66548a"
+    },
+    {
+      "demo_id": 20,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000020.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000020.hdf5",
+      "size": 168687685,
+      "sha256": "403803928d59ec600b207796dada4796edaf128dc3f30d92eb9ad6f69760996d"
+    },
+    {
+      "demo_id": 20,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000020_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000020_1.hdf5",
+      "size": 163724276,
+      "sha256": "2f3e53a7ee945dba5295d69f760bcdb923a1c305f6e29d6a7657d7c357663f78"
+    },
+    {
+      "demo_id": 21,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000021.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000021.hdf5",
+      "size": 172617480,
+      "sha256": "e67d8022a715957124d9585fbf1df520563758d394d6357dff9edbdd3faed01a"
+    },
+    {
+      "demo_id": 21,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000021_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000021_1.hdf5",
+      "size": 191880947,
+      "sha256": "c5b737805e9b76bfb013726c0e03b93fa790747ec69380efe224871a66a12e2b"
+    },
+    {
+      "demo_id": 22,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000022.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000022.hdf5",
+      "size": 151339336,
+      "sha256": "e6b57e1765bda1f16c9ee1640a092b59b2adb95ad0a55cf64b1c72148e7da9b6"
+    },
+    {
+      "demo_id": 22,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000022_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000022_1.hdf5",
+      "size": 184812521,
+      "sha256": "c33aeff10800d15c29d827dff7140525b022b5b6ac5f2353ca149698a1426b8f"
+    },
+    {
+      "demo_id": 23,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000023.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000023.hdf5",
+      "size": 165603764,
+      "sha256": "8773f2e377b0fc9235a109ba39db32a76ef2df965e8a9706f737b01516e21395"
+    },
+    {
+      "demo_id": 23,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000023_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000023_1.hdf5",
+      "size": 178465387,
+      "sha256": "277818a4a5f1ac5225c9fa3a104465813e1c9f4e6d1ec885d71b75ba92ab71a6"
+    },
+    {
+      "demo_id": 24,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000024.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000024.hdf5",
+      "size": 168498102,
+      "sha256": "0b92058a7b75eac01bc1530ecb7964a8299f88c82175f64ec187b2164a5327d2"
+    },
+    {
+      "demo_id": 24,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000024_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000024_1.hdf5",
+      "size": 197599868,
+      "sha256": "03cd6817910dd88d7d2ca886bd1b0c5d38f3d383d93dd18af92f981ce808eb0b"
+    },
+    {
+      "demo_id": 25,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000025.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000025.hdf5",
+      "size": 164656463,
+      "sha256": "804580b46c8ff840b5d447e8c702cf6756fdf59c0443efb486d35752c8da56de"
+    },
+    {
+      "demo_id": 25,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000025_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000025_1.hdf5",
+      "size": 156238699,
+      "sha256": "6a76e137277d5013f168602c125d145637e0d481d041e993b21f745dbd555ee7"
+    },
+    {
+      "demo_id": 26,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000026.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000026.hdf5",
+      "size": 142882490,
+      "sha256": "505737e1374e92309c96560d36f91821304b63937998f6825907758766fc971e"
+    },
+    {
+      "demo_id": 27,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000027.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000027.hdf5",
+      "size": 147630340,
+      "sha256": "bf75abc88ceb3671df804de19190cb1bddaf4686ac5b47787a55aa38283621bb"
+    },
+    {
+      "demo_id": 28,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000028.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000028.hdf5",
+      "size": 148529958,
+      "sha256": "369e8940c72a345cdfb40feff8ba6c6261c50dcf436c27ae216097dcffe9807a"
+    },
+    {
+      "demo_id": 28,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000028_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000028_1.hdf5",
+      "size": 185118733,
+      "sha256": "ecfad13b35c73bc96bc3366a9feec099f66791acdb879d44e4b54294b9cbdbf5"
+    },
+    {
+      "demo_id": 29,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000029.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000029.hdf5",
+      "size": 179109752,
+      "sha256": "01b2c429a585c10f2a59311423f7c5de30cc23623a94a1592e715b2c4c719e2a"
+    },
+    {
+      "demo_id": 29,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000029_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000029_1.hdf5",
+      "size": 179455029,
+      "sha256": "bcc9df042d6a43d98dcc79a6f70ca5a6453864e8c1536d0e2f247a7382ba42a1"
+    },
+    {
+      "demo_id": 30,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000030.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000030.hdf5",
+      "size": 191615890,
+      "sha256": "148b852648818ceead93bfdfdfd307295d6799f07db264e7829594216c0ca5e5"
+    },
+    {
+      "demo_id": 31,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000031.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000031.hdf5",
+      "size": 191472315,
+      "sha256": "599cfbf356bf8632b538054126672962fd508076dc3ed303914f9b2620ec6a55"
+    },
+    {
+      "demo_id": 31,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000031_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000031_1.hdf5",
+      "size": 142852455,
+      "sha256": "05d52cff9a0210dfb5b042d6d7cc17673aff47586817460bd93c8374b1399d1c"
+    },
+    {
+      "demo_id": 32,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000032.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000032.hdf5",
+      "size": 162127150,
+      "sha256": "f582e5a7a89b3cac2ad3d543b88afa59765b605f87fb7dbebd7f726539affd43"
+    },
+    {
+      "demo_id": 33,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000033.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000033.hdf5",
+      "size": 143289389,
+      "sha256": "5cac8bd02ba15821005035e64c89d63871f202f7878cf1df5ba96b03a11bb12e"
+    },
+    {
+      "demo_id": 33,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000033_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000033_1.hdf5",
+      "size": 184112125,
+      "sha256": "55ff007951e3bfb1d948c0e57db396ec68d92e398d4793477ffaff0d8d2bb4c9"
+    },
+    {
+      "demo_id": 34,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000034.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000034.hdf5",
+      "size": 173830578,
+      "sha256": "f1fac409c4585fb31b69a0195b8bcac73b22576e41e92154e5eb9064ec48a831"
+    },
+    {
+      "demo_id": 35,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000035.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000035.hdf5",
+      "size": 150685057,
+      "sha256": "dc4c37ed6454dd78e501e714c72a8e4499d19852a9d099d3a491f20c634599e4"
+    },
+    {
+      "demo_id": 35,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000035_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000035_1.hdf5",
+      "size": 162639367,
+      "sha256": "59389d50be90473a6fa29a121a450283aab5a08a53fafba3e89d8f6349dbb700"
+    },
+    {
+      "demo_id": 36,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000036.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000036.hdf5",
+      "size": 195045336,
+      "sha256": "70b7a1b99cf2a7b98bb6d3b246874282b68f38bc7afee78e3303fbe0b6bb06ff"
+    },
+    {
+      "demo_id": 36,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000036_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000036_1.hdf5",
+      "size": 220407645,
+      "sha256": "546b26b81a45bdb892e851e9d81e3813a5d635adcf07ca5c73ae50bc1a0c1d47"
+    },
+    {
+      "demo_id": 37,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000037.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000037.hdf5",
+      "size": 196749617,
+      "sha256": "d0945e10bca2e28e8141dfa15daf8aafe1e8d67db9f84bc8345efb3d9a7cedab"
+    },
+    {
+      "demo_id": 37,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000037_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000037_1.hdf5",
+      "size": 180470722,
+      "sha256": "6cfd70dc004e305c5df84a9435f146b4b3ae1c0ea44c2654bf0f39aae6383935"
+    },
+    {
+      "demo_id": 38,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000038.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000038.hdf5",
+      "size": 165288675,
+      "sha256": "66b73512a0dd1fba7b92ed5b9d64d354a3f186970912ac869e7b84db74269da3"
+    },
+    {
+      "demo_id": 39,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000039.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000039.hdf5",
+      "size": 161594007,
+      "sha256": "3e5edfa97297ca87bbd4e2d842f868ab6ce76294428b0b2eb6f76cd0ed06a7a7"
+    },
+    {
+      "demo_id": 39,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000039_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000039_1.hdf5",
+      "size": 171306510,
+      "sha256": "e2fe3dd9e912abee888c230bacf981fbb471c4dacb6cfd5681ce8fb9b4b2a187"
+    },
+    {
+      "demo_id": 40,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000040.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000040.hdf5",
+      "size": 160119607,
+      "sha256": "1aa0ca427f0f2788098a9eebe7515f6ad4872c9071f9e568b3d41a97ed2d689d"
+    },
+    {
+      "demo_id": 40,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000040_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000040_1.hdf5",
+      "size": 195076641,
+      "sha256": "e34b154dd6c8ec99d62150c1c6109cde364400efcb56742fa11f31dc923d6217"
+    },
+    {
+      "demo_id": 41,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000041.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000041.hdf5",
+      "size": 165583188,
+      "sha256": "ff792ad1eaa6ea64e2fd8b54989c2c592cbe430e40b0c8961b5fd668704c6f10"
+    },
+    {
+      "demo_id": 41,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000041_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000041_1.hdf5",
+      "size": 222732808,
+      "sha256": "43d8a605e5a678973290c43b4f36db6ce42e9b582762580955c836b5e8de46c7"
+    },
+    {
+      "demo_id": 42,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000042.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000042.hdf5",
+      "size": 165398240,
+      "sha256": "cc3341a3818d953c94a03c867f86e58896f88bfa15e61c60d0d8d9c889bdc6bc"
+    },
+    {
+      "demo_id": 43,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000043.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000043.hdf5",
+      "size": 160424124,
+      "sha256": "53e248d55d22a1e70526de3e68c27e6c98d670a6eba64fde4089843413167c3a"
+    },
+    {
+      "demo_id": 43,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000043_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000043_1.hdf5",
+      "size": 201851552,
+      "sha256": "ef89f4f56848cb458d275f37f2b69680a1347c9b11f4b47b4a0d887c293ef97c"
+    },
+    {
+      "demo_id": 44,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000044.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000044.hdf5",
+      "size": 153852880,
+      "sha256": "310f0d4cd4028645cf748d4c73465c8014cf6d1242a777cedf839e657d7b3a13"
+    },
+    {
+      "demo_id": 44,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000044_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000044_1.hdf5",
+      "size": 155425119,
+      "sha256": "d4d5a2a360d320534c5371b589312a19637c45ae04d53f711afb20242d7724ab"
+    },
+    {
+      "demo_id": 45,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000045.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000045.hdf5",
+      "size": 170733908,
+      "sha256": "10411d08a254b21810597e1b0c6c371f46126c4ba478c000be1e0ec2cd307c7f"
+    },
+    {
+      "demo_id": 46,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000046.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000046.hdf5",
+      "size": 201473191,
+      "sha256": "17b3f97fb6e96b8b03b78df275fcb2bc2304e3f5e91d1fa90a538c285b04a2bb"
+    },
+    {
+      "demo_id": 46,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000046_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000046_1.hdf5",
+      "size": 179694380,
+      "sha256": "88be3597375c54e2b27e33fb1264d2e572915bd5f3fcfad827ebf7b706dff958"
+    },
+    {
+      "demo_id": 47,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000047.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000047.hdf5",
+      "size": 174974462,
+      "sha256": "ef56a033ae746476466f46e0a830915178a0bf4ecf4361a87325be27efa36b62"
+    },
+    {
+      "demo_id": 48,
+      "split": "eval",
+      "path": "data/raw/replay-generalization/episode_000048.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000048.hdf5",
+      "size": 158435957,
+      "sha256": "585fd889c0fdae2b74718da5e8ece1e91a63592e59f5df7a07444a44784b2f43"
+    },
+    {
+      "demo_id": 49,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000049.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000049.hdf5",
+      "size": 190032664,
+      "sha256": "f18dc17f59a807740b627a1a86526a9964b7d34a032d72c8e0a9f970772d099b"
+    },
+    {
+      "demo_id": 49,
+      "split": "train",
+      "path": "data/raw/replay-generalization/episode_000049_1.hdf5",
+      "source_path": "dataset/26_canned_food_tray_line_arrangement/replay-generalization/episode_000049_1.hdf5",
+      "size": 163106115,
+      "sha256": "21209f683679ca4af569d73ae0b74f5625b2a2ac2ed5d3e1918ad67d5f1ccbf5"
+    }
+  ]
+}
