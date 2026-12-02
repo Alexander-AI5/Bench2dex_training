@@ -1,0 +1,72 @@
+{
+  "id": "task26-head-20k",
+  "name": "罐头摆盘 · N1.7 局部微调",
+  "subtitle": "任务 26 · 7 卡 · 单仿真环境",
+  "root": "../../../task26-groot",
+  "meta": {
+    "model": "GR00T N1.7",
+    "robot": "IIWA7 + Sharpa",
+    "input": "四路 RGB + 关节状态 + 指令",
+    "task": "26",
+    "dataset": "Bench2Dex",
+    "protocol": "reach_and_stop"
+  },
+  "training": {
+    "target": 20000,
+    "metrics": "ckpt/head-20k/loss.csv",
+    "plot_image": "ckpt/head-20k/loss.png",
+    "runtime": "ckpt/head-20k/training-runtime.json",
+    "step_column": "step",
+    "loss_column": "loss",
+    "process_script": "scripts/train.py",
+    "queue_tmux": "task26-head-20k",
+    "log": "logs/train.log",
+    "complete_file": "ckpt/head-20k/checkpoint-20000/archive_info.json",
+    "stale_seconds": 900
+  },
+  "evaluation": {
+    "placement_progress": {
+      "physics_hz": 60,
+      "evidence": "ckpt/head-20k/evaluation/attempt-{trial:02d}.json",
+      "geometry": "ckpt/head-20k/evaluation/grasp-{trial:02d}.json",
+      "stages": {
+        "place_can_1": {
+          "label": "主厨罐头",
+          "object": "obj_002_master_chef_can_2"
+        },
+        "place_can_2": {
+          "label": "味精瓶",
+          "object": "obj_171_msg_3"
+        },
+        "place_can_3": {
+          "label": "牛奶盒",
+          "object": "obj_151_milk_box_4"
+        },
+        "place_can_4": {
+          "label": "午餐肉罐头",
+          "object": "obj_010_potted_meat_can_5"
+        }
+      }
+    },
+    "target": 30,
+    "metrics": "ckpt/head-20k/success.csv",
+    "plot_image": "ckpt/head-20k/success.png",
+    "attempt_column": "attempt",
+    "success_column": "success",
+    "process_script": "scripts/evaluate.py",
+    "queue_script": "scripts/single_env_run.sh",
+    "log": "logs/evaluation.log",
+    "preview_image": "ckpt/head-20k/evaluation/scene-preview.jpg",
+    "primary_name": "任务 26 仿真",
+    "evidence_identity": {
+      "file": "ckpt/head-20k/evaluation/checkpoint.json",
+      "key": "model.safetensors"
+    },
+    "streams": [],
+    "live_image": "ckpt/head-20k/evaluation/live.jpg",
+    "live_info": "ckpt/head-20k/evaluation/live.json",
+    "video_pattern": "ckpt/head-20k/evaluation/attempt-{trial:02d}.mp4",
+    "stale_seconds": 1800
+  },
+  "process_root": "../../../task26-head-20k"
+}

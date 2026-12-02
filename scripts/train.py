@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "manifests"
 RUNTIME_DEFAULT = "/data/gxy/policy_ckpt/_n17_runtime/Isaac-GR00T-N1.7"
 MODEL_ROOT = Path("/data/gxy/policy_ckpt/pretrained")
-STEPS = 5000
+STEPS = 20000
 RATE = 1e-4
 SEED = 42
 
@@ -208,8 +208,8 @@ def run(args):
     torch.cuda.set_device(local_rank)
     dist.init_process_group("nccl", device_id=torch.device("cuda", local_rank))
     world = dist.get_world_size()
-    if world != 4:
-        raise ValueError("Task 26 requires four synchronous training ranks")
+    if world != len(os.environ["CUDA_VISIBLE_DEVICES"].split(",")):
+        raise ValueError("Use one training process for each selected physical GPU")
     main = rank == 0
     sys.path.insert(0, str(args.runtime.resolve()))
     torch.set_num_threads(3)
@@ -243,7 +243,7 @@ def run(args):
                    training_split="30 original demos, two RGB replays each", validation_episode_count=0)
     statistics = MANIFESTS / ("statistics-relative.json" if args.relative_actions else "statistics.json")
     spec = dict(max_steps=STEPS, effective_batch=args.batch_size * world, world_size=world, local_batch_size=args.batch_size, learning_rate=args.learning_rate, seed=SEED,
-                warmup_steps=250, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
+                warmup_steps=1000, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
                 input="four RGB views + qpos + instruction", action_horizon=profile["action_horizon"],
                 trainable="active state/action projections plus final DiT block and output projections",
                 preprocessing="official deterministic eval RGB transforms", optimizer="AdamW",
@@ -420,7 +420,7 @@ def run(args):
     dist.destroy_process_group()
     if main:
         export(model, originals, profile, args.base, args.cosmos, stage, ckpt, STEPS, spec)
-        print("Exported checkpoint-5000", flush=True)
+        print("Exported checkpoint-20000", flush=True)
 
 
 if __name__ == "__main__":
