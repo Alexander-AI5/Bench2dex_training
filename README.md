@@ -13,6 +13,15 @@
 - [grasp-relative](https://github.com/Alexander-AI5/Bench2dex_training/blob/ckpt/grasp-relative-5k/CHECKPOINT.md)
 - [expert-phases](https://github.com/Alexander-AI5/Bench2dex_training/blob/ckpt/expert-phases-5k/CHECKPOINT.md)
 
+### 20,000 步单任务微调
+
+| 版本 | 训练策略 | 推理与曲线 |
+| --- | --- | --- |
+| 第一轮 | 四路 RGB，冻结主干，训练投影和最后一个动作层 | [30 次推理](https://github.com/Alexander-AI5/Bench2dex_training/tree/ckpt/head-20k/inference) |
+| 追加轮 | 从第一轮续训，开放最后三个动作层，提高放置阶段的采样比例 | [30 次推理与 N1.5 对照](https://github.com/Alexander-AI5/Bench2dex_training/tree/ckpt/head-retry-20k/inference) |
+
+每个版本的 `inference/evaluation` 包含逐回合录像及判定记录。`inference` 中的 `loss.png` 和 `success.png` 展示训练损失和累计成功率。权重位于各版本 `CHECKPOINT.md` 标出的 G1 路径。
+
 ## 实验版本
 
 | Git 标签 | 训练策略 | G1 权重位置（相对 /data/gxy/task26-groot/ckpt） |
@@ -23,9 +32,9 @@
 
 训练和评估代码来自对应标签提交说明中标注的 G1 Git SHA。main 同时包含实验看板及权重归档入口。权重、仿真录像和 HDF5 数据位于 G1。manifests 下记录训练切分与窗口。
 
-## 本轮启动配置
+## expert-phases 版本启动配置
 
-G1 上本轮运行目录为 /data/gxy/task26-expert-phases。下面是复现该轮的训练命令，依赖 G1 上的 N1.7 运行环境、官方数据链接、基础模型和父权重。每卡 batch 为 2，每次同步更新使用 8 个窗口。
+G1 上 expert-phases 运行目录为 /data/gxy/task26-expert-phases。下面是复现该轮的训练命令，依赖 G1 上的 N1.7 运行环境、官方数据链接、基础模型和父权重。每卡 batch 为 2，每次同步更新使用 8 个窗口。
 
 ```shell
 cd /data/gxy/task26-expert-phases
