@@ -1,0 +1,62 @@
+{
+  "world_size": 7,
+  "local_batch_size": 2,
+  "global_batch_size": 14,
+  "gpu_ids": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "members": [
+    {
+      "rank": 0,
+      "physical_gpu": 0,
+      "pid": 3464380,
+      "uuid": "ff7eafab-dfa7-1e41-f2d9-d9c8c173c697"
+    },
+    {
+      "rank": 1,
+      "physical_gpu": 2,
+      "pid": 3464381,
+      "uuid": "5f0d8eed-d41e-0e07-607e-8f233f7b83a2"
+    },
+    {
+      "rank": 2,
+      "physical_gpu": 3,
+      "pid": 3464382,
+      "uuid": "46e77c51-511d-e03c-3c98-b60183f619c2"
+    },
+    {
+      "rank": 3,
+      "physical_gpu": 4,
+      "pid": 3464383,
+      "uuid": "dce16c7a-8a4d-1900-faae-14bd367a82d8"
+    },
+    {
+      "rank": 4,
+      "physical_gpu": 5,
+      "pid": 3464384,
+      "uuid": "0312288b-79dc-0297-cec3-da69ebc9c681"
+    },
+    {
+      "rank": 5,
+      "physical_gpu": 6,
+      "pid": 3464385,
+      "uuid": "8121bc66-cdd2-9b2c-c052-8eb23731d04e"
+    },
+    {
+      "rank": 6,
+      "physical_gpu": 7,
+      "pid": 3464387,
+      "uuid": "25f4d954-7b09-628e-1834-188a71f2caec"
+    }
+  ],
+  "device_name": "NVIDIA GeForce RTX 3090",
+  "backend": "nccl",
+  "step": 20000,
+  "seconds_per_step": 0.353991113573953
+}
