@@ -2,8 +2,8 @@
 # Expose exactly one physical GPU to Vulkan and CUDA for the second Isaac Sim process.
 set -euo pipefail
 gpu=$1
-output=$(realpath "$2")
-media=$(realpath "$3")
+output=$2
+media=$3
 cache=$4
 shift 4
 root=$(cd "$(dirname "$0")/.." && pwd)

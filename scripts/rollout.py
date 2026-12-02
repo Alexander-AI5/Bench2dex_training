@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import sys
 
-from evaluate import BENCH, EVAL, ROOT, atomic_write
+from evaluate import BENCH, EVAL, atomic_write
 
 sys.path.insert(0, str(BENCH))
 
@@ -18,14 +18,6 @@ def main():
         from evaluate_tail import adopt_if_reserved
         if adopt_if_reserved(sys.argv):
             return
-    if not os.getenv("TASK26_SIM_SUPERVISOR_PID"):
-        device_idx = sys.argv.index("--device") + 1
-        physical_gpu = sys.argv[device_idx].split(":")[1]
-        sys.argv[device_idx] = "cuda:0"
-        output = sys.argv[sys.argv.index("--output-dir") + 1]
-        os.execv("/bin/bash", ["bash", str(ROOT / "scripts/gpu_namespace.sh"), physical_gpu,
-                              output, str(EVAL), str(ROOT / "cache/worker1"),
-                              sys.executable, *sys.argv])
     import run_policy
     import cv2
     import numpy as np
@@ -68,8 +60,6 @@ def main():
         return observation
 
     run_policy._build_remote_policy_obs = observe
-    from grasp_observations import install
-    install(run_policy)
     run_policy.main()
 
 

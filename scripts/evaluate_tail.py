@@ -30,8 +30,6 @@ def adopt_if_reserved(argv):
         return False
     evidence = MEDIA / f"attempt-{attempt:02}.json"
     while not evidence.exists():
-        if (MEDIA / "driver-failed").is_file():
-            raise RuntimeError(f"Parallel worker exhausted its retries on reserved episode {attempt}")
         if not PLAN.exists():
             return False
         time.sleep(1)
@@ -47,9 +45,6 @@ def adopt_if_reserved(argv):
     check_result(saved["result"], attempt, saved["result"]["max_episode_steps"])
     (raw / "frames").symlink_to(source / "frames", target_is_directory=True)
     (raw / "per_episode.jsonl").symlink_to(result_file)
-    if (source / "grasp.json").is_file():
-        (raw / "grasp.json").symlink_to(source / "grasp.json")
-    atomic_write(raw / "device-placement.json", (source / "device-placement.json").read_text())
     (raw / "source.json").write_text(json.dumps({"parallel_run": saved["benchmark_output"]}) + "\n")
     final_frame = sorted((source / "frames").glob("*.jpg"))[-1]
     tmp = EVAL / ".live.jpg"
@@ -97,7 +92,7 @@ def run(args):
                 continue
             a = selected[attempt-1]
             print(f"Running independent attempt {attempt} on demo {a['demo_id']}", flush=True)
-            result, raw = run_episode(attempt, a, policy_steps, args.sim_gpu, port, log_dir, model_gpu=args.model_gpu, isolated=True)
+            result, raw = run_episode(attempt, a, policy_steps, args.sim_gpu, port, log_dir, isolated=True)
             check_result(result, attempt, max_steps)
             n_frames = len(list((ROOT / raw / "frames").glob("*.jpg")))
             if n_frames != (result["steps"] + 11) // 12:

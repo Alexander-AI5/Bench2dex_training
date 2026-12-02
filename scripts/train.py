@@ -241,24 +241,6 @@ def run(args):
                 preprocessing="official deterministic eval RGB transforms", optimizer="AdamW",
                 data_manifest_sha256=hashlib.sha256((MANIFESTS / "train.json").read_bytes()).hexdigest(),
                 stats_sha256=hashlib.sha256((MANIFESTS / "statistics.json").read_bytes()).hexdigest())
-    sampler = None
-    if args.sampling == "grasp50":
-        from grasp_sampling import GraspSampler, sha256
-        sampling_path = MANIFESTS / "grasp50.json"
-        manifest = read(sampling_path)
-        if manifest["train_sha256"] != spec["data_manifest_sha256"]:
-            raise ValueError("The grasp manifest was built from a different training split")
-        sampler = GraspSampler(manifest)
-        schedule = sampler.schedule(STEPS, SEED, spec["effective_batch"])
-        schedule_hash = sampler.audit(schedule, STEPS)["global_index_sha256_le_int64"]
-        all_hashes = [None] * world
-        dist.all_gather_object(all_hashes, schedule_hash)
-        if len(set(all_hashes)) != 1:
-            raise RuntimeError("Sampler schedules differ across DDP ranks")
-        spec.update(sampling=args.sampling, sampling_manifest_sha256=sha256(sampling_path),
-                    sampling_schedule_sha256=schedule_hash)
-        if main:
-            print(f"Sampling {args.sampling}: {manifest['bucket_sizes']}, schedule {schedule_hash}", flush=True)
     cosmos_alias = stage / "nvidia/Cosmos-Reason2-2B"
     if main:
         write(stage / "task_config.json", {"format_version":1, "profile":profile, "training":spec,
@@ -316,11 +298,8 @@ def run(args):
     with (loss_file.open("a", buffering=1) if main else nullcontext()) as log:
         writer = csv.writer(log) if main else None
         for step in range(last + 1, STEPS + 1):
-            if sampler is None:
-                rng = np.random.default_rng([SEED, step])
-                global_indices = rng.choice(samples.ends[-1], size=world*args.batch_size, replace=False)
-            else:
-                global_indices = schedule[step - 1]
+            rng = np.random.default_rng([SEED, step])
+            global_indices = rng.choice(samples.ends[-1], size=world*args.batch_size, replace=False)
             indices = global_indices.reshape(world, args.batch_size)[rank]
             features = [processor(samples.sample(int(i))) for i in indices]
             batch = processor.collator(features)
@@ -357,8 +336,6 @@ def run(args):
                     elapsed = (time.monotonic()-t0) / (step-last)
                     runtime.update(step=step, seconds_per_step=elapsed)
                     write_atomic(ckpt / "training-runtime.json", runtime)
-                    if sampler is not None:
-                        write_atomic(ckpt / "sampling-audit.json", sampler.audit(schedule, step))
                     print(f"step={step} mean_loss={value:.5f} seconds/update={elapsed:.3f}", flush=True)
             if step % 100 == 0 or step == 1:
                 rank_rng = [None] * world
@@ -382,6 +359,5 @@ if __name__ == "__main__":
     cli.add_argument("--cosmos", type=Path, default=MODEL_ROOT / "Cosmos-Reason2-2B")
     cli.add_argument("--runtime", type=Path, default=Path(RUNTIME_DEFAULT))
     cli.add_argument("--output", type=Path, default=ROOT / "ckpt")
-    cli.add_argument("--sampling", choices=("uniform", "grasp50"), default="uniform")
     cli.add_argument("--batch-size", type=int, default=2)
     run(cli.parse_args())

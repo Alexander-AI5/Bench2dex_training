@@ -109,9 +109,8 @@ def policy_server(gpu, log_dir):
                         proc.wait()
 
 
-def run_episode(attempt, anchor, budget, sim_gpu, port, log_dir, *, model_gpu, isolated=False):
+def run_episode(attempt, anchor, budget, sim_gpu, port, log_dir, *, isolated=False):
     raw = Path(tempfile.mkdtemp(prefix=f"attempt-{attempt:02d}-", dir=log_dir))
-    (raw / "device-placement.json").write_text(json.dumps({"model_gpu": model_gpu, "sim_gpu": sim_gpu}) + "\n")
     command = [str(SIM_ENV / "bin/python"), "-u", str(ROOT / "scripts/rollout.py"), "--headless", "--device",
                f"cuda:{sim_gpu}", "--kit_args=--/renderer/multiGpu/enabled=false",
                "--task", SCENE, "--robot-key", ROBOT, "--policy-type", "REMOTE",
@@ -240,7 +239,7 @@ def run(args):
             print(f"Running attempt {i} on official demo {anchor['demo_id']}.", flush=True)
             # Recover a finished physics episode even if MP4 encoding or the driver was interrupted.
             result, raw = None, None
-            for existing in sorted(log_root.glob(f"rollouts-*/attempt-{i:02d}-*/per_episode.jsonl"), key=lambda p: p.stat().st_mtime):
+            for existing in sorted(log_root.glob(f"rollouts-*/attempt-{i:02d}-*/per_episode.jsonl")):
                 try:
                     previous = json.loads(existing.read_text())
                     check_result(previous, i, max_steps)
@@ -250,25 +249,12 @@ def run(args):
                 except (ValueError, KeyError):
                     continue
             if result is None:
-                result, raw = run_episode(i, anchor, policy_steps, args.sim_gpu, port, log_dir, model_gpu=args.model_gpu)
+                result, raw = run_episode(i, anchor, policy_steps, args.sim_gpu, port, log_dir)
             check_result(result, i, max_steps)
             replay = publish_replay(ROOT / raw, i, result, anchor["demo_id"])
             saved = dict(anchor=anchor["path"], anchor_sha256=anchor["sha256"],
                          demo_id=anchor["demo_id"], checkpoint_sha256=identity["model.safetensors"],
-                         benchmark_output=raw, replay=replay, result=result,
-                         devices=json.loads((ROOT / raw / "device-placement.json").read_text()))
-            source = ROOT / raw / "grasp.json"
-            if source.is_file():
-                phases = json.loads(source.read_text())
-                if ((phases["attempt"], phases["demo_id"]) != (i, anchor["demo_id"])
-                        or phases["samples"] != (result["steps"] + 2) // 3):
-                    raise ValueError(f"Geometric observations do not cover episode {i}")
-                phases["checkpoint_sha256"] = identity["model.safetensors"]
-                phases["anchor_sha256"] = anchor["sha256"]
-                atomic_write(EVAL / f"grasp-{i:02}.json", json.dumps(phases, indent=2) + "\n")
-                saved["geometry_status"] = "available"
-            else:
-                saved["geometry_status"] = "unavailable"
+                         benchmark_output=raw, replay=replay, result=result)
             atomic_write(EVAL / f"attempt-{i:02}.json", json.dumps(saved, indent=2) + "\n")
             completed.append(saved)
             export_csv(completed)
