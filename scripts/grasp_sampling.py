@@ -82,12 +82,12 @@ class GraspSampler:
         if len(manifest["events"]) != 240 or tuple(map(len, self.pools)) != expected:
             raise ValueError("Unexpected event/window totals for the frozen Task 26 split")
 
-    def schedule(self, steps, seed, batch_size):
+    def schedule(self, steps, seed, batch_size, step_offset=0):
         if batch_size != 8:
             raise ValueError("The grasp50 protocol requires global batch size 8")
         schedule = np.empty((steps, batch_size), dtype="<i8")
         for step in range(steps):
-            rng = np.random.default_rng([seed, step+1])
+            rng = np.random.default_rng([seed, step_offset + step + 1])
             picks = [pool[rng.integers(len(pool))] for pool in self.pools[:4]]
             picks.extend(rng.choice(self.pools[4], size=4, replace=False))
             schedule[step] = rng.permutation(picks)

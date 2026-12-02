@@ -1,0 +1,60 @@
+{
+  "id": "task26-grasp-relative",
+  "name": "罐头食品托盘布置 · 相对关节动作",
+  "subtitle": "GR00T N1.7 · 抓取窗口 50% · 相对动作",
+  "root": "../../../task26-groot",
+  "meta": {
+    "model": "GR00T N1.7",
+    "robot": "IIWA7 + Sharpa",
+    "input": "四路 RGB + 关节状态 + 指令",
+    "task": "26",
+    "dataset": "Bench2Dex",
+    "protocol": "reach_and_stop"
+  },
+  "training": {
+    "target": 5000,
+    "metrics": "ckpt/grasp-relative/loss.csv",
+    "plot_image": "ckpt/grasp-relative/loss.png",
+    "runtime": "ckpt/grasp-relative/training-runtime.json",
+    "step_column": "step",
+    "loss_column": "loss",
+    "process_script": "scripts/train.py",
+    "queue_tmux": "task26-grasp-relative-train",
+    "log": "logs/train.log",
+    "complete_file": "ckpt/grasp-relative/checkpoint-5000/archive_info.json",
+    "stale_seconds": 900
+  },
+  "evaluation": {
+    "target": 20,
+    "metrics": "ckpt/grasp-relative/success.csv",
+    "plot_image": "ckpt/grasp-relative/success.png",
+    "attempt_column": "attempt",
+    "success_column": "success",
+    "process_script": "scripts/evaluate.py",
+    "queue_script": "scripts/wait_evaluate.sh",
+    "log": "logs/evaluation-driver.log",
+    "preview_image": "ckpt/grasp-relative/evaluation/scene-preview.jpg",
+    "primary_name": "仿真器 1",
+    "evidence_identity": {
+      "file": "ckpt/grasp-relative/evaluation/checkpoint.json",
+      "key": "model.safetensors"
+    },
+    "streams": [
+      {
+        "id": "worker2",
+        "name": "仿真器 2",
+        "process_script": "scripts/evaluate_tail.py",
+        "live_image": "ckpt/grasp-relative/evaluation/worker2/live.jpg",
+        "live_info": "ckpt/grasp-relative/evaluation/worker2/live.json",
+        "evidence_pattern": "ckpt/grasp-relative/evaluation/worker2/attempt-{trial:02d}.json",
+        "first": 13,
+        "last": 20
+      }
+    ],
+    "live_image": "ckpt/grasp-relative/evaluation/live.jpg",
+    "live_info": "ckpt/grasp-relative/evaluation/live.json",
+    "video_pattern": "ckpt/grasp-relative/evaluation/attempt-{trial:02d}.mp4",
+    "stale_seconds": 1800
+  },
+  "process_root": "../../../task26-grasp-relative"
+}

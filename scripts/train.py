@@ -78,7 +78,7 @@ class Windows:
         return [{"type": MessageType.EPISODE_STEP.value, "content": sample}]
 
 
-def make_processor(base, cosmos, profile, stage):
+def make_processor(base, cosmos, profile, stage, statistics, relative):
     from gr00t.model.gr00t_n1d7.processing_gr00t_n1d7 import Gr00tN1d7Processor
 
     settings = read(base / "processor_config.json")
@@ -86,15 +86,15 @@ def make_processor(base, cosmos, profile, stage):
     def modality(offsets, keys):
         return {"delta_indices": offsets, "modality_keys": keys}
     action = modality(list(range(profile["action_horizon"])), ["qpos"])
-    action["action_configs"] = [{"rep": "ABSOLUTE", "type": "NON_EEF", "format": "DEFAULT"}]
-    kwargs.update(model_name="nvidia/Cosmos-Reason2-2B", use_relative_action=False)
+    action["action_configs"] = [{"rep": "RELATIVE" if relative else "ABSOLUTE", "type": "NON_EEF", "format": "DEFAULT"}]
+    kwargs.update(model_name="nvidia/Cosmos-Reason2-2B", use_relative_action=relative)
     kwargs["modality_configs"] = {"new_embodiment": {
         "video": modality([0], list(profile["camera_map"])),
         "state": modality([0], ["qpos"]), "action": action,
         "language": modality([0], ["annotation.human.action.task_description"])}}
     write(stage / "processor_config.json", settings)
     write(stage / "embodiment_id.json", {"new_embodiment": profile["embodiment_id"]})
-    shutil.copyfile(MANIFESTS / "statistics.json", stage / "statistics.json")
+    shutil.copyfile(statistics, stage / "statistics.json")
     processor = Gr00tN1d7Processor.from_pretrained(stage, model_name=str(cosmos))
     processor.eval()  # deterministic crops for evaluation and a resumable first RGB baseline
     return processor
@@ -197,6 +197,8 @@ def write_atomic(path, obj):
 
 
 def run(args):
+    if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
+        raise ValueError("Learning rate must be finite and positive")
     rank, local_rank = int(os.environ["RANK"]), int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(local_rank)
     dist.init_process_group("nccl", device_id=torch.device("cuda", local_rank))
@@ -234,13 +236,37 @@ def run(args):
     profile.update(dataset_path="manifests/train.json", episode_count=len(rows),
                    training_windows=sum(r["windows"] for r in rows),
                    training_split="30 original demos, two RGB replays each", validation_episode_count=0)
-    spec = dict(max_steps=STEPS, effective_batch=args.batch_size * world, world_size=world, local_batch_size=args.batch_size, learning_rate=RATE, seed=SEED,
+    statistics = MANIFESTS / ("statistics-relative.json" if args.relative_actions else "statistics.json")
+    spec = dict(max_steps=STEPS, effective_batch=args.batch_size * world, world_size=world, local_batch_size=args.batch_size, learning_rate=args.learning_rate, seed=SEED,
                 warmup_steps=250, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
                 input="four RGB views + qpos + instruction", action_horizon=profile["action_horizon"],
                 trainable="active state/action projections plus final DiT block and output projections",
                 preprocessing="official deterministic eval RGB transforms", optimizer="AdamW",
                 data_manifest_sha256=hashlib.sha256((MANIFESTS / "train.json").read_bytes()).hexdigest(),
-                stats_sha256=hashlib.sha256((MANIFESTS / "statistics.json").read_bytes()).hexdigest())
+                stats_sha256=hashlib.sha256(statistics.read_bytes()).hexdigest())
+    parent_steps = 0
+    if args.init_checkpoint:
+        parent = args.init_checkpoint.resolve(strict=True)
+        if parent == ckpt or parent.parent == ckpt:
+            raise ValueError("Warm-start output must be separate from its parent")
+        archive = read(parent / "archive_info.json")
+        parent_spec = archive["training_spec"]
+        if (archive["variant"] != "gr00t_n17" or archive["robot"] != profile["robot_key"]
+                or archive["task"] != "26" or parent_spec["data_manifest_sha256"] != spec["data_manifest_sha256"]):
+            raise ValueError("Incompatible parent checkpoint or training split")
+        parent_steps = parent_spec.get("cumulative_steps", archive["checkpoint_step"])
+        parent_state = parent / "resume.pt"
+        if main:
+            digest = hashlib.sha256()
+            with parent_state.open("rb") as stream:
+                for block in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+                    digest.update(block)
+        hashes = [digest.hexdigest() if main else None]
+        dist.broadcast_object_list(hashes, src=0)
+        spec.update(parent_checkpoint=parent.name, parent_step=parent_steps, parent_state_sha256=hashes[0],
+                    optimizer_initialization="fresh", cumulative_steps=parent_steps + STEPS)
+    if args.relative_actions:
+        spec.update(action_representation="joint target minus observed starting qpos", controller_outputs="absolute")
     sampler = None
     if args.sampling == "grasp50":
         from grasp_sampling import GraspSampler, sha256
@@ -249,7 +275,7 @@ def run(args):
         if manifest["train_sha256"] != spec["data_manifest_sha256"]:
             raise ValueError("The grasp manifest was built from a different training split")
         sampler = GraspSampler(manifest)
-        schedule = sampler.schedule(STEPS, SEED, spec["effective_batch"])
+        schedule = sampler.schedule(STEPS, SEED, spec["effective_batch"], step_offset=parent_steps)
         schedule_hash = sampler.audit(schedule, STEPS)["global_index_sha256_le_int64"]
         all_hashes = [None] * world
         dist.all_gather_object(all_hashes, schedule_hash)
@@ -271,7 +297,7 @@ def run(args):
             cosmos_alias.symlink_to(args.cosmos.resolve(), target_is_directory=True)
         if cosmos_alias.resolve() != args.cosmos.resolve():
             raise ValueError("Unexpected Cosmos dependency path")
-        processor = make_processor(args.base, cosmos_alias, profile, stage)
+        processor = make_processor(args.base, cosmos_alias, profile, stage, statistics, args.relative_actions)
     dist.barrier()
     if not main:
         from gr00t.model.gr00t_n1d7.processing_gr00t_n1d7 import Gr00tN1d7Processor
@@ -288,7 +314,7 @@ def run(args):
     ddp = torch.nn.parallel.DistributedDataParallel(model, device_ids=[local_rank],
               output_device=local_rank, broadcast_buffers=False, gradient_as_bucket_view=True)
     torch.manual_seed(SEED + rank)
-    optimizer = torch.optim.AdamW(params.values(), lr=RATE, weight_decay=spec["weight_decay"], fused=True)
+    optimizer = torch.optim.AdamW(params.values(), lr=args.learning_rate, weight_decay=spec["weight_decay"], fused=True)
     resume = ckpt / "resume.pt"
     last = 0
     history = []
@@ -304,6 +330,18 @@ def run(args):
         torch.cuda.set_rng_state(saved["rank_rng"][rank]["cuda"])
         last, history = saved["step"], saved["history"]
         del saved
+    elif args.init_checkpoint:
+        saved = torch.load(parent_state, map_location="cpu", weights_only=True, mmap=True)
+        if saved["step"] != archive["checkpoint_step"] or saved["spec"] != parent_spec:
+            raise ValueError("Parent resume and archive metadata disagree")
+        if set(saved["parameters"]) != set(params):
+            raise ValueError("Parent has a different trainable parameter set")
+        with torch.no_grad():
+            for name, parameter in params.items():
+                parameter.copy_(saved["parameters"][name])
+        if main:
+            print(f"Warm start from {parent} at {parent_steps} updates. New optimizer state.", flush=True)
+        del saved
     loss_file = ckpt / "loss.csv"
     # On resume discard any rows after the last atomic optimizer checkpoint.
     if main:
@@ -317,7 +355,7 @@ def run(args):
         writer = csv.writer(log) if main else None
         for step in range(last + 1, STEPS + 1):
             if sampler is None:
-                rng = np.random.default_rng([SEED, step])
+                rng = np.random.default_rng([SEED, parent_steps + step])
                 global_indices = rng.choice(samples.ends[-1], size=world*args.batch_size, replace=False)
             else:
                 global_indices = schedule[step - 1]
@@ -332,7 +370,7 @@ def run(args):
                 cosine = (1 + math.cos(math.pi * progress)) / 2
                 floor = spec["minimum_lr_ratio"]
                 factor = floor + (1 - floor) * cosine
-            optimizer.param_groups[0]["lr"] = RATE * factor
+            optimizer.param_groups[0]["lr"] = args.learning_rate * factor
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 loss = ddp(**batch)["loss"]
@@ -382,6 +420,9 @@ if __name__ == "__main__":
     cli.add_argument("--cosmos", type=Path, default=MODEL_ROOT / "Cosmos-Reason2-2B")
     cli.add_argument("--runtime", type=Path, default=Path(RUNTIME_DEFAULT))
     cli.add_argument("--output", type=Path, default=ROOT / "ckpt")
+    cli.add_argument("--learning-rate", type=float, default=RATE)
+    cli.add_argument("--init-checkpoint", type=Path, help="Inherit trainable weights and start a new optimizer schedule")
+    cli.add_argument("--relative-actions", action="store_true", help="Fit joint displacements from the observed state")
     cli.add_argument("--sampling", choices=("uniform", "grasp50"), default="uniform")
     cli.add_argument("--batch-size", type=int, default=2)
     run(cli.parse_args())

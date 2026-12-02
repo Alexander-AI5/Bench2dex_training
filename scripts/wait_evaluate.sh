@@ -55,4 +55,5 @@ if [[ ! -f ckpt/evaluation/attempt-20.json ]]; then
 fi
 wait "$primary_pid"
 python3 diagnostics/compare_paired_rollouts.py "${BASELINE_EVAL_DIR:-../task26-groot/ckpt/evaluation}" >>logs/evaluation.log
+python3 diagnostics/compare_paired_rollouts.py ../task26-grasp50/ckpt/evaluation --output ckpt/paired-parent-rollouts.json >>logs/evaluation.log
 echo "$(date -Is) paired evaluation complete"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local ranks 0,1,2,3 map to physical GPUs 0,2,3,7. Batch 2/rank, 8/update.
+# The four ranks use G1_TRAIN_GPU_IDS in order (default 0,2,3,7). Batch 2/rank, 8/update.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=3

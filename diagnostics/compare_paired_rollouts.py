@@ -52,6 +52,7 @@ def official_counts(records):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline_evaluation", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "ckpt/paired-rollouts.json")
     args = parser.parse_args()
     current = ROOT / "ckpt/evaluation"
     folders = (args.baseline_evaluation, current)
@@ -97,8 +98,7 @@ def main():
                      "simultaneous": "near and lift are true over the same consecutive samples"},
         "episodes": paired,
     }
-    out = ROOT / "ckpt/paired-rollouts.json"
-    atomic_write(out, json.dumps(report, indent=2) + "\n")
+    atomic_write(args.output, json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "episodes"}, indent=2))
 
 
