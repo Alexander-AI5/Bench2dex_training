@@ -1,0 +1,547 @@
+{
+  "anchor": "data/raw/replay-generalization/episode_000001.hdf5",
+  "anchor_sha256": "d79b5515d28832759ba7c07199c6ef35de030848214fa1de29003fa66a63007a",
+  "demo_id": 1,
+  "checkpoint_sha256": "e360eb164b2250f516e5976a00d72d3d179236c94fbb8524cc0c24bbdc0b0060",
+  "benchmark_output": "logs/evaluation/e360eb164b2250f516e5976a00d72d3d179236c94fbb8524cc0c24bbdc0b0060/rollouts-nt7n808j/attempt-21-rgtj8osr",
+  "replay": {
+    "file": "attempt-21.mp4",
+    "camera_frames": 218,
+    "fps": 5,
+    "sha256": "cc7735bd0c1ead0dc48873002d2022182eb36bf52d18bd75b81cad2c72f3158a"
+  },
+  "result": {
+    "scene": "scenes/26_canned_food_tray_line_arrangement.yaml",
+    "episode_index": 21,
+    "seed": 102600020,
+    "success": false,
+    "steps": 2613,
+    "metric_schema_version": "core-v1.8-policy-step-query-split",
+    "error": null,
+    "episode_seed": 102600020,
+    "base_seed": 102600000,
+    "seed_policy": "episode_seed = base_seed + episode_index - 1",
+    "scene_generalization_sample": {
+      "robot_key": "multi_iiwa7_with_sharpa",
+      "appearance": {
+        "background": {
+          "enabled": true,
+          "clean_background": false,
+          "intensity": 1500.0,
+          "yaw_deg": 180.0,
+          "base_yaw_deg": 180.0,
+          "flip_180_applied": false,
+          "physics_enabled": false,
+          "fill_light_intensity": 0.0,
+          "fill_light_jitter_ratio": 0.0,
+          "asset_kind": "usd_scene",
+          "asset_category": "iTHOR",
+          "asset_id": "FloorPlan4",
+          "asset_split": "seen",
+          "asset_pool_size": 50,
+          "asset_uri": "/data/gxy/dex2bench_dataset/scenes/ithor/FloorPlan4_physics/scene.usda",
+          "scene_offset": [
+            -1.96702,
+            1.89762,
+            0.0
+          ]
+        },
+        "table_surface": {
+          "enabled": true,
+          "clean_surface": false,
+          "asset_name": "table_surface_metal_metal0528_jpg",
+          "asset_uri": "/data/gxy/dex2bench_dataset/textures/metal/metal0528.jpg",
+          "asset_category": "metal",
+          "asset_id": "metal/metal0528.jpg",
+          "asset_split": "seen",
+          "asset_pool_size": 9436
+        },
+        "usd_scene_light": {
+          "enabled": true,
+          "distant": {
+            "intensity": 1120.67845627646,
+            "color": [
+              0.8541316271717103,
+              0.6005352328523843,
+              0.547081004454132
+            ],
+            "pitch_deg": -26.3328744890311,
+            "yaw_deg": -53.60936730903681,
+            "angle_deg": 0.8675355176233015
+          },
+          "dome": {
+            "intensity": 184.1575524580005,
+            "color": [
+              0.8810875518772693,
+              0.9289862664062363,
+              0.6163007513218345
+            ],
+            "exposure": 0.060403414937223565
+          },
+          "profile_name": "",
+          "profile_split": "",
+          "profile_pool_size": 0
+        }
+      },
+      "spatial": {
+        "object_pose": {
+          "enabled": true,
+          "position_jitter_cm": 2.0,
+          "position_jitter_m": 0.02,
+          "yaw_jitter_deg": 10.0
+        },
+        "table_height": {
+          "enabled": true,
+          "height_offset_m": 0.003995788348518513,
+          "offset_m_range": [
+            -0.05,
+            0.05
+          ]
+        },
+        "camera": {
+          "enabled": true,
+          "asset_split": "seen",
+          "profile_name": "train_default_camera",
+          "profile_split": "seen",
+          "profile_pool_size": 1,
+          "cameras": {
+            "cam_chest": {
+              "enabled": true,
+              "position_offset_m": [
+                -0.0008362708024866215,
+                2.464313923064565e-05,
+                -0.0045970175769966025
+              ],
+              "target_offset_m": [
+                -0.0006386420356456306,
+                0.0008946723060480203,
+                -0.0007926070993495215
+              ],
+              "distance_offset_m": 0.01066124423655114,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                0.4594265251452019,
+                0.8055232594514414,
+                0.9676836428283762
+              ],
+              "has_offset": true
+            },
+            "cam_overhead": {
+              "enabled": true,
+              "position_offset_m": [
+                0.001613242789739856,
+                -0.0011464270075618368,
+                1.505140836019752e-05
+              ],
+              "target_offset_m": [
+                -0.0026433719739730912,
+                0.0028743840583842226,
+                0.0013201980348038125
+              ],
+              "distance_offset_m": 0.014466895309215765,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                -0.7671172501159234,
+                -0.5773019451654267,
+                0.6918097751925869
+              ],
+              "has_offset": true
+            },
+            "cam_stereo_left": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0012149152710448372,
+                -0.0010215974967758947,
+                0.0009932379349631825
+              ],
+              "target_offset_m": [
+                -0.0024917896213392833,
+                -0.002492825395214634,
+                0.004844272127282031
+              ],
+              "distance_offset_m": 0.027960275351048128,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                -0.9161188793992567,
+                0.45830412794439535,
+                -0.29834620822460023
+              ],
+              "has_offset": true
+            },
+            "cam_stereo_right": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0012149152710448372,
+                -0.0010215974967758947,
+                0.0009932379349631825
+              ],
+              "target_offset_m": [
+                -0.0024917896213392833,
+                -0.002492825395214634,
+                0.004844272127282031
+              ],
+              "distance_offset_m": 0.027960275351048128,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                -0.9161188793992567,
+                0.45830412794439535,
+                -0.29834620822460023
+              ],
+              "has_offset": true
+            },
+            "cam_wrist_right": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distance_offset_m": 0.0,
+              "offset_xyz_offset_m": [
+                -0.002580242666034255,
+                -0.0028508526658622725,
+                -0.0021249078459422564
+              ],
+              "rpy_offset_deg": [
+                0.42755548976654034,
+                -0.7297242246578595,
+                -0.8872051968059329
+              ],
+              "has_offset": true
+            },
+            "cam_wrist_left": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distance_offset_m": 0.0,
+              "offset_xyz_offset_m": [
+                -0.004137869841585606,
+                -0.0009740673720749935,
+                0.00209495149349132
+              ],
+              "rpy_offset_deg": [
+                -0.24451543191869485,
+                0.7175217883230551,
+                -0.43761755471666985
+              ],
+              "has_offset": true
+            }
+          }
+        }
+      },
+      "clutter": {
+        "tabletop": {
+          "enabled": true,
+          "count": 2,
+          "asset_split": "seen",
+          "asset_pool_size": 50,
+          "assets": [
+            {
+              "name": "clutter_072a_toy_airplane",
+              "uri": "/data/gxy/dex2bench_dataset/Objects/072-a_toy_airplane/google_16k/usd_decomposition_linux/textured.usd",
+              "scale": [
+                0.9999914001216614,
+                0.9999914001216614,
+                0.9999914001216614
+              ],
+              "body_type": "dynamic",
+              "category": "toy",
+              "asset_code": "072",
+              "asset_id": "clutter_072a_toy_airplane",
+              "asset_split": "seen",
+              "spawn_position": [
+                0.7933632932034818,
+                0.12502486903767612,
+                0.754747781903158
+              ],
+              "spawn_yaw_deg": 165.4137133037999,
+              "obj_id": "distractor_00_clutter_072a_toy_airplane"
+            },
+            {
+              "name": "clutter_062_dice",
+              "uri": "/data/gxy/dex2bench_dataset/Objects/062_dice/usd_decomposition_linux/textured.usd",
+              "scale": [
+                1.1406807113292545,
+                1.1406807113292545,
+                1.1406807113292545
+              ],
+              "body_type": "dynamic",
+              "category": "toy",
+              "asset_code": "062",
+              "asset_id": "clutter_062_dice",
+              "asset_split": "seen",
+              "spawn_position": [
+                -0.4723093763357685,
+                0.2162002517516948,
+                0.7543436959587599
+              ],
+              "spawn_yaw_deg": 314.9631541769382,
+              "obj_id": "distractor_01_clutter_062_dice"
+            }
+          ]
+        }
+      },
+      "embodiment": {
+        "robot_asset": {
+          "enabled": false,
+          "selection_mode": "default",
+          "default_robot_key": "",
+          "selected_robot_key": "",
+          "allowed_robot_keys": []
+        }
+      },
+      "resolved_object_placements": {
+        "obj_130_tray_1": {
+          "position": [
+            0.0,
+            0.2,
+            0.7539957908925954
+          ],
+          "rpy_deg": [
+            90.0,
+            0.0,
+            0.0
+          ]
+        },
+        "obj_002_master_chef_can_2": {
+          "position": [
+            -0.4049459650760063,
+            0.36039957057104954,
+            0.7541640883465589
+          ],
+          "rpy_deg": [
+            0.0,
+            0.0,
+            6.202420840059325
+          ]
+        },
+        "obj_171_msg_3": {
+          "position": [
+            -0.26373543899833213,
+            0.18845530781498532,
+            0.753995784098506
+          ],
+          "rpy_deg": [
+            90.0,
+            0.0,
+            0.7779581490820231
+          ]
+        },
+        "obj_151_milk_box_4": {
+          "position": [
+            0.14,
+            0.38,
+            0.7539957913604681
+          ],
+          "rpy_deg": [
+            90.0,
+            0.0,
+            2.6117796897229475
+          ]
+        },
+        "obj_010_potted_meat_can_5": {
+          "position": [
+            0.4020187891992448,
+            0.2515340927494006,
+            0.7571837884091365
+          ],
+          "rpy_deg": [
+            0.0,
+            0.0,
+            87.89833420243461
+          ]
+        }
+      },
+      "_replay_generalization_mode": "restored",
+      "_generalization_split": "seen",
+      "_generalization_profile": "none"
+    },
+    "task_family": "rigid_pick_place",
+    "robot_key": "multi_iiwa7_with_sharpa",
+    "perturbation_axis": "none",
+    "stable_success": false,
+    "ever_instant_success": false,
+    "at_end_success": false,
+    "at_end_success_observed": false,
+    "at_end_success_budget": false,
+    "first_success_step": null,
+    "stable_success_step": null,
+    "first_stable_success_step": null,
+    "steps_to_stable_success": null,
+    "policy_steps_to_stable_success": null,
+    "policy_queries_to_stable_success": null,
+    "time_to_stable_success_s": null,
+    "expert_time_s": 29.03333333333333,
+    "expert_time_step": 1742,
+    "success_hold_s": 0.0,
+    "terminal_success_rate": 0.0,
+    "stage_completion_rate": 0.5,
+    "normalized_progress_score": 0.5,
+    "chain_depth_progress_score": 0.5,
+    "current_stage_completion_rate": 0.5,
+    "current_normalized_progress_score": 0.5,
+    "current_chain_depth_progress_score": 0.5,
+    "current_chain_depth": 1,
+    "latched_stage_completion_rate": 0.5,
+    "latched_normalized_progress_score": 0.5,
+    "latched_chain_depth_progress_score": 0.5,
+    "latched_chain_depth": 1,
+    "task_efficiency": null,
+    "kinematic_grasp_stability_index": 0.9993522913956163,
+    "mean_kinematic_grasp_stability": 0.4537923633921933,
+    "per_object_best_kinematic_grasp_stability": {
+      "obj_002_master_chef_can_2": 0.37195503090658955,
+      "obj_010_potted_meat_can_5": 0.0,
+      "obj_151_milk_box_4": 0.9993522913956163,
+      "obj_171_msg_3": 0.6423689710356263
+    },
+    "grasp_gsi_diagnostics": {
+      "mean_legacy_gsi": 0.44421938196142025,
+      "mean_kinematic_stability_score": 0.07806340120351737,
+      "mean_lift_score": 0.3922694221201684,
+      "mean_hold_score": 0.3371603520857258,
+      "mean_motion_stability_score": 0.33873811972824336,
+      "mean_duration_score": 0.513381808904197,
+      "mean_anti_slip_score": 0.6811455542799183
+    },
+    "robot_motion_metrics": {
+      "joint_velocity_rms": 0.5832595122151644,
+      "joint_acceleration_rms": 22.450315732814627,
+      "joint_jerk_rms": 2163.9328964639144,
+      "joint_effort_rms": 45.9467122940867
+    },
+    "tool_selection_accuracy": null,
+    "tool_switch_success_rate": null,
+    "tool_switch_total": 0,
+    "tool_switch_successful": 0,
+    "safety_violation_rate": 0.00038270187523919914,
+    "safety_violation_rate_time": 0.00038270187523919914,
+    "safety_violation_rate_event": 0.0003827018752391887,
+    "safety_violation_step_rate": 0.0003827018752391887,
+    "safety_violation_events_per_step": 0.0003827018752391887,
+    "episode_violation_rate": 1.0,
+    "safety_hard_violation": true,
+    "drop_violation": true,
+    "high_speed_violation": false,
+    "excessive_impact_violation": null,
+    "robot_constraint_violation": false,
+    "finger_joint_limit_saturation": false,
+    "impact_metric_available": false,
+    "chain_depth": 1,
+    "robot_constraint_diagnostics": {
+      "joint_limit_max_excess_by_joint": {
+        "left_index_MCP_FE": 0.0005173534154891968,
+        "left_index_PIP": 3.853300950140692e-05,
+        "left_middle_MCP_FE": 0.00020132958889007568,
+        "left_middle_PIP": 0.0022979993373155594,
+        "left_pinky_CMC": 0.00285767181776464,
+        "left_pinky_DIP": 1.4185905456542969e-05,
+        "left_pinky_MCP_FE": 0.0001487433910369873,
+        "left_ring_MCP_AA": 0.00098496675491333,
+        "left_ring_MCP_FE": 9.362399578094482e-05,
+        "left_ring_PIP": 0.004045436624437571,
+        "multi_A4": 1.8596649169921875e-05,
+        "multi_right_index_MCP_FE": 0.0001214146614074707,
+        "multi_right_pinky_CMC": 0.0010594903724268079,
+        "multi_right_pinky_DIP": 4.017353057861328e-05,
+        "multi_right_pinky_MCP_FE": 0.00016339123249053955,
+        "multi_right_ring_MCP_AA": 0.0013544559478759766
+      },
+      "joint_limit_baseline_checks": [
+        {
+          "phase": "post_reset",
+          "checked": true,
+          "hard_violation": false,
+          "hard_limit_source": "runtime.joint_pos_limits",
+          "violating_joints": []
+        },
+        {
+          "phase": "post_home",
+          "checked": true,
+          "hard_violation": false,
+          "hard_limit_source": "runtime.joint_pos_limits",
+          "violating_joints": []
+        }
+      ],
+      "joint_limit_active_steps": 0,
+      "joint_limit_hard_episode_events": 0,
+      "joint_limit_in_core_safety": false,
+      "finger_joint_limit_saturation_steps": 0,
+      "max_joint_limit_excess_rad": 0.004045436624437571,
+      "max_joint_limit_excess_joint": "left_ring_PIP",
+      "joint_role_manifest_available": true,
+      "joint_role_manifest_robot_key": "multi_iiwa7_with_sharpa",
+      "joint_limit_hard_source_available": true,
+      "joint_limit_soft_source": "runtime.soft_joint_pos_limits",
+      "joint_limit_hard_source": "runtime.joint_pos_limits"
+    },
+    "joint_limit_active_steps": 0,
+    "joint_limit_active_step_rate": 0.0,
+    "finger_joint_limit_saturation_steps": 0,
+    "finger_joint_limit_saturation_step_rate": 0.0,
+    "max_joint_limit_excess_rad": 0.004045436624437571,
+    "max_joint_limit_excess_joint": "left_ring_PIP",
+    "stage_completion": {
+      "place_can_1": true,
+      "place_can_2": true,
+      "place_can_3": false,
+      "place_can_4": false
+    },
+    "current_stage_completion": {
+      "place_can_1": true,
+      "place_can_2": true,
+      "place_can_3": false,
+      "place_can_4": false
+    },
+    "stage_first_completion_step": {
+      "place_can_1": 404,
+      "place_can_2": 821,
+      "place_can_3": null,
+      "place_can_4": null
+    },
+    "violation_counts": {
+      "drop_to_table_obj_151_milk_box_4": 1
+    },
+    "policy_query_count": 55,
+    "terminated_reason": "max_steps",
+    "timeseries": null,
+    "evaluation_protocol": "reach_and_stop",
+    "early_stop": true,
+    "max_episode_steps": 2613,
+    "dwell_time_s": 0.5
+  },
+  "devices": {
+    "model_gpu": 3,
+    "sim_gpu": 0
+  },
+  "geometry_status": "available"
+}

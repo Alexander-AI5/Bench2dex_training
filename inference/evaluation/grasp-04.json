@@ -1,0 +1,45 @@
+{
+  "attempt": 4,
+  "demo_id": 4,
+  "source_bounds": "official anchor meta/local_bboxes",
+  "first_step": 0,
+  "last_step": 2610,
+  "samples": 871,
+  "sample_dt_s": 0.05,
+  "objects": {
+    "obj_002_master_chef_can_2": {
+      "hand": "left",
+      "min_thumb_and_other_gap_mm": 0.0,
+      "longest_thumb_and_other_le20mm_s": 4.0,
+      "longest_near_and_raised_s": 2.7,
+      "max_center_lift_mm": 112.84613055626969,
+      "longest_center_lift_gt20mm_s": 11.700000000000001
+    },
+    "obj_171_msg_3": {
+      "hand": "left",
+      "min_thumb_and_other_gap_mm": 0.0,
+      "longest_thumb_and_other_le20mm_s": 3.1500000000000004,
+      "longest_near_and_raised_s": 2.8000000000000003,
+      "max_center_lift_mm": 102.97493945773707,
+      "longest_center_lift_gt20mm_s": 31.05
+    },
+    "obj_151_milk_box_4": {
+      "hand": "multi_right",
+      "min_thumb_and_other_gap_mm": 0.0,
+      "longest_thumb_and_other_le20mm_s": 2.0500000000000003,
+      "longest_near_and_raised_s": 0.2,
+      "max_center_lift_mm": 28.84475997932734,
+      "longest_center_lift_gt20mm_s": 0.2
+    },
+    "obj_010_potted_meat_can_5": {
+      "hand": "multi_right",
+      "min_thumb_and_other_gap_mm": 8.96066233212607,
+      "longest_thumb_and_other_le20mm_s": 0.5,
+      "longest_near_and_raised_s": 0.0,
+      "max_center_lift_mm": 21.47146228394292,
+      "longest_center_lift_gt20mm_s": 0.15000000000000002
+    }
+  },
+  "checkpoint_sha256": "e360eb164b2250f516e5976a00d72d3d179236c94fbb8524cc0c24bbdc0b0060",
+  "anchor_sha256": "621aefe3b537fcadf2bfc7f5ed9fc0a339ac8be8ada7b623e9a766b4d3c2c092"
+}

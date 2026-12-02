@@ -1,0 +1,21 @@
+{
+  "wins": 0,
+  "attempts": 30,
+  "threshold": 0.3,
+  "retrain": true,
+  "parent_sha256": "3862ebe9b7ea8fc21400f88c19ed745a8411023ac866d87f288bed994714ed58",
+  "phase_counts": [
+    3,
+    3,
+    6,
+    2
+  ],
+  "stage_counts": {
+    "place_can_2": 5,
+    "place_can_1": 10
+  },
+  "geometry_episodes": 30,
+  "first_can_near": 29,
+  "first_can_lift": 15,
+  "official_revision": "1adaa1be0bb462dd3d4425110cdd614b933992c9"
+}
