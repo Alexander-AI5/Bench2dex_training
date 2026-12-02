@@ -7,8 +7,8 @@ if [[ ${1:-} != --run-pair ]]; then
     exec 9>logs/evaluation-wait.lock
     flock -n 9 || exit 0
     echo "$$" > logs/evaluation-driver.pid
-    echo "$(date -Is) waiting for step 5000 and the four training GPUs"
-    until [[ -f ckpt/checkpoint-5000/archive_info.json ]]; do sleep 10; done
+    echo "$(date -Is) waiting for step 20000 and the four training GPUs"
+    until [[ -f ckpt/checkpoint-20000/archive_info.json ]]; do sleep 10; done
     export CUDA_DEVICE_ORDER=PCI_BUS_ID
     lock_dir="${XDG_CACHE_HOME:-$HOME/.cache}/g1-gpu-launcher"
     mkdir -p "$lock_dir"
@@ -44,8 +44,8 @@ until [[ -s ckpt/evaluation/checkpoint.json ]]; do
     sleep 2
 done
 
-if [[ ! -f ckpt/evaluation/attempt-20.json ]]; then
-    retry python3 -u scripts/evaluate_tail.py --start 13 --end 20 --model-gpu 3 --sim-gpu 2 >>logs/evaluation-tail.log 2>&1 &
+if [[ ! -f ckpt/evaluation/attempt-30.json ]]; then
+    retry python3 -u scripts/evaluate_tail.py --start 16 --end 30 --model-gpu 3 --sim-gpu 2 >>logs/evaluation-tail.log 2>&1 &
     tail_pid=$!
     if ! wait "$tail_pid"; then
         touch ckpt/evaluation/worker2/driver-failed
@@ -54,6 +54,4 @@ if [[ ! -f ckpt/evaluation/attempt-20.json ]]; then
     fi
 fi
 wait "$primary_pid"
-python3 diagnostics/compare_paired_rollouts.py "${BASELINE_EVAL_DIR:-../task26-groot/ckpt/evaluation}" >>logs/evaluation.log
-python3 diagnostics/compare_paired_rollouts.py ../task26-grasp50/ckpt/evaluation --output ckpt/paired-parent-rollouts.json >>logs/evaluation.log
-echo "$(date -Is) paired evaluation complete"
+echo "$(date -Is) 30 evaluations finalized"

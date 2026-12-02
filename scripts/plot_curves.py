@@ -34,8 +34,8 @@ def plot_loss(path, final):
     loss = np.array([float(r["loss"]) for r in records])
     if len(steps) == 0 or np.any(np.diff(steps) <= 0) or not np.all(np.isfinite(loss)):
         raise ValueError("Expected finite loss values at increasing optimizer steps")
-    if final and steps[-1] != 5000:
-        raise ValueError("Final loss plot requires optimizer step 5000")
+    if final and steps[-1] != 20000:
+        raise ValueError("Final loss plot requires optimizer step 20000")
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.plot(steps, loss, color="#7a9eb5", lw=.7, alpha=.65, label="Logged training loss")
     w = min(100, len(loss))
@@ -53,14 +53,14 @@ def plot_success(path, final):
     outcomes = np.array([{"1": 1, "0": 0, "true": 1, "false": 0}[r["success"].lower()] for r in records])
     if not len(steps) or [int(r["attempt"]) for r in records] != steps.tolist():
         raise ValueError("Expected consecutive, completed attempts starting at 1")
-    if len(steps) > 20 or final and len(steps) != 20:
-        raise ValueError("Final checkpoint requires 20 attempts")
+    if len(steps) > 30 or final and len(steps) != 30:
+        raise ValueError("Final checkpoint requires 30 attempts")
     rates = np.cumsum(outcomes) / steps
     fig, ax = plt.subplots(figsize=(8, 4))
     ax.plot(steps, rates, marker="o", markersize=4, color="#17685c", lw=2)
     ax.set(xlabel="Completed closed-loop attempt", ylabel="Cumulative success rate",
-           title=f"Task 26  |  Step 5,000  |  {outcomes.sum()}/{len(steps)} successes",
-           xlim=(.75,20.25), ylim=(-.035,1.035))
+           title=f"Task 26  |  Step 20,000  |  {outcomes.sum()}/{len(steps)} successes",
+           xlim=(.75,30.25), ylim=(-.035,1.035))
     ax.yaxis.set_major_formatter(PercentFormatter(1))
     ax.xaxis.set_major_locator(MaxNLocator(nbins=10, integer=True))
     ax.grid(axis="y", alpha=.2)

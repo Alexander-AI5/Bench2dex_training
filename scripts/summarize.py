@@ -20,15 +20,15 @@ def read_json(path):
 
 def main():
     loss = read_table("loss.csv")
-    if [int(row["step"]) for row in loss] != list(range(1, 5001)):
+    if [int(row["step"]) for row in loss] != list(range(1, 20001)):
         raise ValueError("Missing or duplicated optimizer update")
     values = [float(row["loss"]) for row in loss]
     if not all(math.isfinite(value) for value in values):
         raise ValueError("Non-finite training loss")
 
     rows = read_table("success.csv")
-    if [int(row["attempt"]) for row in rows] != list(range(1, 21)):
-        raise ValueError("Expected all 20 completed evaluation attempts")
+    if [int(row["attempt"]) for row in rows] != list(range(1, 31)):
+        raise ValueError("Expected all 30 completed evaluation attempts")
     source = read_json(ROOT / "manifests/source.json")
     heldout = {row["demo_id"]: row["sha256"] for row in source["files"] if row["split"] == "eval"}
     if {int(row["demo_id"]) for row in rows} != set(heldout):
@@ -41,7 +41,7 @@ def main():
         result = int(row["success"])
         wins += result
         if not (metrics["stable_success"] is bool(result) and result in (0, 1)
-                and record["checkpoint_sha256"] == signature and int(row["checkpoint_step"]) == 5000
+                and record["checkpoint_sha256"] == signature and int(row["checkpoint_step"]) == 20000
                 and record["anchor_sha256"] == heldout[int(row["demo_id"])]
                 and math.isclose(float(row["cumulative_success_rate"]), wins/n)):
             raise ValueError(f"Inconsistent evidence in attempt {n}")
@@ -51,8 +51,8 @@ def main():
     lines = [
         "# 罐头食品托盘布置 · GR00T N1.7",
         "",
-        f"最终第 5,000 步权重在 20 个预留场景中成功 {wins} 次，累计成功率为 {wins/20:.0%}。",
-        "每个场景使用一个独立的官方示范编号。仿真器根据任务条件连续保持 0.5 秒判定成功。",
+        f"最终第 20,000 步权重在 30 次闭环推理中成功 {wins} 次，累计成功率为 {wins/30:.0%}。",
+        "前 20 次沿用既有留出场景，后 10 次复用其中 10 个锚点并使用新的回合种子。仿真器根据任务条件连续保持 0.5 秒判定成功。",
         "",
         "## 训练",
         "",
@@ -60,13 +60,13 @@ def main():
         "- 30 个训练示范编号、60 条重放，使用四路 RGB、关节状态与语言指令。",
         f"- 首个和末个 batch 的训练 loss 分别为 {values[0]:.6f} 和 {values[-1]:.6f}。",
         f"- 前 100 步和后 100 步的平均训练 loss 分别为 {fmean(values[:100]):.6f} 和 {fmean(values[-100:]):.6f}。",
-        "- 权重保存在 `checkpoint-5000/model.safetensors`。SHA-256 为 `" + signature + "`。",
+        "- 权重保存在 `checkpoint-20000/model.safetensors`。SHA-256 为 `" + signature + "`。",
         "",
         "## 曲线与测量记录",
         "",
-        "![5,000 次优化器更新的训练 loss](loss.png)",
+        "![20,000 次优化器更新的训练 loss](loss.png)",
         "",
-        "![20 次闭环推理的累计成功率](success.png)",
+        "![30 次闭环推理的累计成功率](success.png)",
         "",
         "[训练记录](loss.csv) · [逐次评估记录](success.csv) · [权重哈希](evaluation/checkpoint.json)",
         "",

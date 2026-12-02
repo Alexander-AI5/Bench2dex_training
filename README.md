@@ -35,3 +35,7 @@ G1_TRAIN_GPU_IDS=0,2,3,4 bash scripts/launch_train.sh \
 ```
 
 scripts/wait_evaluate.sh 加载最终权重，在 20 个预留场景上做配对闭环推理。scripts/refresh_plots.sh 生成 loss 与成功率曲线。共享看板由 /data/gxy/task26-groot/monitor/server.py 提供，monitor/runs 中的配置引用 G1 目录布局。三轮均使用同一划分，30 个训练示教编号对应 60 条重放。
+
+## 原论文校准版 · 单任务 20,000 步
+
+训练入口为 scripts/paper_train.py。四条训练进程分片更新 N1.7 的视觉、语言和动作模型，使用全局 batch 64、峰值学习率 1e-4、1,000 步预热和余弦衰减。每卡微批 1，梯度累积 16 次。推理使用 20 个留出锚点，另用新的回合种子复测 10 次，共 30 次。scripts/verify_release.py 校验回放和显卡释放状态。

@@ -20,7 +20,7 @@ BENCH = SHARED / "Bench2Dex"
 SIM_ENV = SHARED / "bench2dex_env"
 MODEL_ENV = SHARED / "groot_n17_env"
 ARCHIVE = SHARED / "policy_ckpt"
-CKPT = ROOT / "ckpt/checkpoint-5000"
+CKPT = ROOT / "ckpt/checkpoint-20000"
 EVAL = ROOT / "ckpt/evaluation"
 TASK = "26_canned_food_tray_line_arrangement"
 SCENE = f"scenes/{TASK}.yaml"
@@ -53,7 +53,7 @@ def anchors():
     for f in selected:
         if sha256(ROOT / f["path"]) != f["sha256"]:
             raise ValueError(f"Changed anchor {f['path']}")
-    return selected
+    return selected + selected[::2]
 
 
 def rollout_budget():
@@ -115,7 +115,7 @@ def run_episode(attempt, anchor, budget, sim_gpu, port, log_dir, *, model_gpu, i
     command = [str(SIM_ENV / "bin/python"), "-u", str(ROOT / "scripts/rollout.py"), "--headless", "--device",
                f"cuda:{sim_gpu}", "--kit_args=--/renderer/multiGpu/enabled=false",
                "--task", SCENE, "--robot-key", ROBOT, "--policy-type", "REMOTE",
-               "--policy-name", "GR00T_n17", "--policy-display-name", "task26-groot/checkpoint-5000",
+               "--policy-name", "GR00T_n17", "--policy-display-name", "task26-groot/checkpoint-20000",
                "--remote-port", str(port), "--enable-rgb", "--active-dof", "--early-stop",
                "--generalization-profile", "none", "--anchor-hdf5", str(ROOT / anchor["path"]),
                "--seed", "100000000", "--start-episode", str(attempt), "--num-episodes", "1",
@@ -155,7 +155,7 @@ def publish_replay(raw, attempt, row, demo_id):
     latest.write_bytes(frames[-1].read_bytes())
     latest.replace(EVAL / "live.jpg")
     live = dict(attempt=attempt, physics_step=(len(frames) - 1) * 12, demo_id=demo_id,
-                updated_at=datetime.now(timezone.utc).isoformat(), checkpoint_step=5000,
+                updated_at=datetime.now(timezone.utc).isoformat(), checkpoint_step=20000,
                 status="completed", sim_pid=None)
     atomic_write(EVAL / "live.json", json.dumps(live) + "\n")
     return {"file":movie.name, "camera_frames":len(frames), "fps":5, "sha256":sha256(movie)}
@@ -185,7 +185,7 @@ def export_csv(completed):
         row = record["result"]
         successes += int(row["stable_success"])
         writer.writerow([i, int(row["stable_success"]), successes / i, record["demo_id"],
-                         record["anchor"], row["episode_seed"], 5000, row["steps"],
+                         record["anchor"], row["episode_seed"], 20000, row["steps"],
                          row["policy_query_count"], f"evaluation/attempt-{i:02}.json"])
     if completed:
         atomic_write(ROOT / "ckpt/success.csv", stream.getvalue())
@@ -204,8 +204,8 @@ def main():
 
 def run(args):
     info = json.loads((CKPT / "archive_info.json").read_text())
-    if int(info["checkpoint_step"]) != 5000 or info["variant"] != "gr00t_n17":
-        raise ValueError("Expected the step-5000, RGB GR00T N1.7 checkpoint")
+    if int(info["checkpoint_step"]) != 20000 or info["variant"] != "gr00t_n17":
+        raise ValueError("Expected the step-20000, RGB GR00T N1.7 checkpoint")
     selected = anchors()
     policy_steps, max_steps = rollout_budget()
     identity = {name: sha256(CKPT / name) for name in FILES}
@@ -229,7 +229,7 @@ def run(args):
         completed.append(saved)
     export_csv(completed)
     if len(completed) == len(selected):
-        print("All 20 episodes have verified evidence.", flush=True)
+        print("All 30 episodes have verified evidence.", flush=True)
         return
     log_root = ROOT / "logs/evaluation" / identity["model.safetensors"]
     log_root.mkdir(parents=True, exist_ok=True)
@@ -272,7 +272,7 @@ def run(args):
             atomic_write(EVAL / f"attempt-{i:02}.json", json.dumps(saved, indent=2) + "\n")
             completed.append(saved)
             export_csv(completed)
-            print(f"Completed {i}/20, stable_success={result['stable_success']}.", flush=True)
+            print(f"Completed {i}/30, stable_success={result['stable_success']}.", flush=True)
 
 
 if __name__ == "__main__":

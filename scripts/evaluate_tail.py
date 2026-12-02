@@ -62,12 +62,12 @@ def adopt_if_reserved(argv):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start", type=int, default=13)
-    parser.add_argument("--end", type=int, default=20)
+    parser.add_argument("--start", type=int, default=16)
+    parser.add_argument("--end", type=int, default=30)
     parser.add_argument("--model-gpu", type=int, default=3)
     parser.add_argument("--sim-gpu", type=int, default=2)
     args = parser.parse_args()
-    if not 1 <= args.start <= args.end <= 20:
+    if not 1 <= args.start <= args.end <= 30:
         raise ValueError("Invalid inclusive attempt range")
     MEDIA.mkdir(exist_ok=True)
     with (MEDIA / ".lock").open("a") as lock:

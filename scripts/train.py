@@ -111,14 +111,16 @@ class ActiveLinear(nn.Module):
         return torch.nn.functional.linear(x, self.W.T, self.b)
 
 
-def make_model(base, cosmos, category):
+def make_model(base, cosmos, category, full=False):
     import gr00t.model  # Register N1.7.
     from gr00t.model.modules.embodiment_conditioned_mlp import CategorySpecificLinear
 
     config = AutoConfig.from_pretrained(base, local_files_only=True)
     config.model_name = str(cosmos)
-    config.tune_visual = config.tune_llm = False
-    config.tune_diffusion_model = config.tune_vlln = False
+    config.tune_visual = config.tune_llm = full
+    config.tune_diffusion_model = config.tune_vlln = full
+    if full:
+        config.tune_projector = True
     model = AutoModel.from_config(config).to(dtype=torch.bfloat16)
     index = read(base / "model.safetensors.index.json")["weight_map"]
     supplied = set()
@@ -140,6 +142,9 @@ def make_model(base, cosmos, category):
     model.action_head.beta_dist = torch.distributions.Beta(
         torch.tensor(config.noise_beta_alpha, dtype=torch.float32),
         torch.tensor(config.noise_beta_beta, dtype=torch.float32))
+    if full:
+        model.float().requires_grad_(True).train()
+        return model, {}
     model.requires_grad_(False)
     originals = {}
     for name, module in list(model.named_modules()):
