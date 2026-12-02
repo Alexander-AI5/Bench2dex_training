@@ -268,13 +268,17 @@ def run(args):
     if args.relative_actions:
         spec.update(action_representation="joint target minus observed starting qpos", controller_outputs="absolute")
     sampler = None
-    if args.sampling == "grasp50":
+    if args.sampling in ("grasp50", "expert-phases"):
         from grasp_sampling import GraspSampler, sha256
-        sampling_path = MANIFESTS / "grasp50.json"
+        sampling_path = MANIFESTS / (args.sampling + ".json")
         manifest = read(sampling_path)
         if manifest["train_sha256"] != spec["data_manifest_sha256"]:
             raise ValueError("The grasp manifest was built from a different training split")
-        sampler = GraspSampler(manifest)
+        if args.sampling == "expert-phases":
+            from expert_phases import PhaseSampler
+            sampler = PhaseSampler(manifest)
+        else:
+            sampler = GraspSampler(manifest)
         schedule = sampler.schedule(STEPS, SEED, spec["effective_batch"], step_offset=parent_steps)
         schedule_hash = sampler.audit(schedule, STEPS)["global_index_sha256_le_int64"]
         all_hashes = [None] * world
@@ -423,6 +427,6 @@ if __name__ == "__main__":
     cli.add_argument("--learning-rate", type=float, default=RATE)
     cli.add_argument("--init-checkpoint", type=Path, help="Inherit trainable weights and start a new optimizer schedule")
     cli.add_argument("--relative-actions", action="store_true", help="Fit joint displacements from the observed state")
-    cli.add_argument("--sampling", choices=("uniform", "grasp50"), default="uniform")
+    cli.add_argument("--sampling", choices=("uniform", "grasp50", "expert-phases"), default="uniform")
     cli.add_argument("--batch-size", type=int, default=2)
     run(cli.parse_args())
