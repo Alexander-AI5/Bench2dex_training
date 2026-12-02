@@ -451,3 +451,10 @@ h2 {
     height: 34px;
   }
 }
+
+#placement, #meanLscr { margin: 0; padding: 14px 18px; border-top: 1px solid var(--line); }
+#placement h3 { font-size: 15px; margin: 0; }
+#stageTime, #meanLscr { font-size: 13px; color: var(--muted); }
+#objectStages { list-style: none; padding: 0; margin: 0; }
+#objectStages li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 7px 0; font-size: 13px; }
+#objectStages small { flex-basis: 100%; color: var(--muted); }

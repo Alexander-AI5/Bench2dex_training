@@ -25,6 +25,29 @@
     "stale_seconds": 900
   },
   "evaluation": {
+    "placement_progress": {
+      "physics_hz": 60,
+      "evidence": "ckpt/grasp50/evaluation/attempt-{trial:02d}.json",
+      "geometry": "ckpt/grasp50/evaluation/grasp-{trial:02d}.json",
+      "stages": {
+        "place_can_1": {
+          "label": "主厨罐头",
+          "object": "obj_002_master_chef_can_2"
+        },
+        "place_can_2": {
+          "label": "味精瓶",
+          "object": "obj_171_msg_3"
+        },
+        "place_can_3": {
+          "label": "牛奶盒",
+          "object": "obj_151_milk_box_4"
+        },
+        "place_can_4": {
+          "label": "午餐肉罐头",
+          "object": "obj_010_potted_meat_can_5"
+        }
+      }
+    },
     "target": 20,
     "metrics": "ckpt/grasp50/success.csv",
     "plot_image": "ckpt/grasp50/success.png",

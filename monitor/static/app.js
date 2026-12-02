@@ -59,7 +59,7 @@ function displayMedia() {
     for (const clip of clips) options.push(["diagnostic-" + clip.id, clip.label]);
     ev.trials.filter(t => t.video_url).forEach(t => options.push(["trial-" + t.trial, "第 " + t.trial + " 次回放"]));
     const mode = selectedMedia === "auto" || !options.some(([id]) => id === selectedMedia)
-        ? options[0]?.[0] || "" : selectedMedia;
+        ? (data.stage === "complete" && ev.trials.some(t => t.video_url) ? "trial-" + ev.trials.find(t => t.video_url).trial : options[0]?.[0] || "") : selectedMedia;
     selectOptions(el("cameraMode"), options.length ? options : [["", "等待画面"]], mode);
     const frame = el("frame");
     const video = el("video");
@@ -108,7 +108,53 @@ function displayMedia() {
     }
     write("noFrame", "等待相机画面");
     write("frameDesc", caption || "等待仿真启动");
+    renderPlacement(ev.trials.find(t => "trial-" + t.trial === mode));
+
 }
+
+function updateStageTime() {
+    const trial = data?.evaluation.trials.find(t => "trial-" + t.trial === el("cameraMode").value);
+    const progress = trial?.progress;
+    if (!progress?.physics_hz) { write("stageTime", ""); return }
+    const at = el("video").currentTime || 0;
+    const count = progress.stages.filter(s => s.step != null && s.step <= Math.floor(at * progress.physics_hz + 0.0001)).length;
+    write("stageTime", "播放至 " + at.toFixed(1) + " 秒 · 截至此时曾达成 " + count + " / " + progress.stages.length + " 个阶段");
+}
+
+function renderPlacement(trial) {
+    const progress = trial?.progress;
+    el("placement").hidden = !progress;
+    if (!progress) return;
+    write("placementTitle", "第 " + trial.trial + " 次 · 全程阶段达成率 " + percentage.format(progress.lscr));
+    const items = progress.stages.map(stage => {
+        const item = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = stage.label;
+        const outcome = document.createElement("span");
+        outcome.textContent = stage.reached ? (stage.end === false ? "曾达成 · 结束时未保持" : stage.end ? "结束时仍达成" : "曾达成") : "未达成放置";
+        item.append(title, outcome);
+        if (stage.step != null && progress.physics_hz) {
+            const time = stage.step / progress.physics_hz;
+            const jump = document.createElement("button");
+            jump.className = "textbtn";
+            jump.textContent = time.toFixed(2) + " 秒 · 首次达成 ↗";
+            jump.onclick = () => { el("video").currentTime = time; updateStageTime() };
+            item.append(jump);
+        }
+        if (stage.grasp) {
+            const detail = document.createElement("small");
+            detail.textContent = "抓取诊断 · 双指靠近最长 " + stage.grasp.longest_thumb_and_other_le20mm_s.toFixed(2)
+                + " 秒 · 同时抬升最长 " + stage.grasp.longest_near_and_raised_s.toFixed(2) + " 秒";
+            detail.title = "双指靠近指拇指和另一指均距物体包围盒不超过 2 厘米。抬升指物体中心比初始位置高出 2 厘米。";
+            item.append(detail);
+        }
+        return item;
+    });
+    el("objectStages").replaceChildren(...items);
+    updateStageTime();
+}
+
+for (const event of ["timeupdate", "seeking", "seeked"]) el("video").addEventListener(event, updateStageTime);
 
 function drawChart(canvas, points, rate, xLimit) {
     const rect = canvas.getBoundingClientRect();
@@ -208,6 +254,12 @@ function showTooltip(event) {
 }
 
 function renderTrials(ev) {
+    const scored = ev.trials.filter(t => t.progress);
+    el("meanLscr").hidden = !scored.length;
+    if (scored.length) {
+        const mean = scored.reduce((sum, t) => sum + t.progress.lscr, 0) / scored.length;
+        write("meanLscr", "平均阶段达成率（LSCR） " + Number((mean * 100).toFixed(2)) + "% · " + scored.length + " 次已计分");
+    }
     const rows = [...ev.trials, ...(ev.pending_trials || [])].sort((a, b) => b.trial - a.trial).map(trial => {
         const row = document.createElement("tr");
         row.title = [trial.demo_id != null ? "演示 " + trial.demo_id : "", trial.seed != null ? "种子 " + trial.seed : ""].filter(Boolean).join(" · ");
@@ -215,6 +267,7 @@ function renderTrials(ev) {
         const status = row.insertCell();
         status.className = trial.success ? "ok" : "miss";
         status.textContent = (trial.success ? "成功" : "未成功") + (trial.pending ? " · 待汇总" : "");
+        row.insertCell().textContent = trial.progress ? percentage.format(trial.progress.lscr) : "—";
         row.insertCell().textContent = trial.steps == null ? "—" : number.format(trial.steps);
         const cell = row.insertCell();
         if (trial.video_url) {
@@ -272,6 +325,7 @@ function render() {
 }
 
 function clearData() {
+    el("placement").hidden = true; el("meanLscr").hidden = true;
     data = null; selectedMedia = "auto";
     updatePlotLink("loss", null); updatePlotLink("success", null);
     write("name", el("run").selectedOptions[0]?.text || "任务监控");

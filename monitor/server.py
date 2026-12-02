@@ -201,6 +201,23 @@ def verified_pending(root, ev, published):
     return pending
 
 
+def placement_progress(record, geometry, cfg):
+    result = record.get("result") or {}
+    reached = result.get("stage_completion")
+    rate = result.get("latched_stage_completion_rate")
+    if (not isinstance(reached, dict) or not reached or not all(type(v) is bool for v in reached.values())
+            or type(rate) not in (int, float) or not 0 <= rate <= 1):
+        return None
+    stages = []
+    for key, hit in reached.items():
+        stage = cfg.get("stages", {}).get(key, {})
+        step = (result.get("stage_first_completion_step") or {}).get(key)
+        stages.append({"key": key, "label": stage.get("label", key), "reached": hit,
+                       "end": (result.get("current_stage_completion") or {}).get(key), "step": step,
+                       "grasp": geometry.get(stage.get("object"))})
+    return {"lscr": rate, "stages": stages, "physics_hz": cfg.get("physics_hz")}
+
+
 def snapshot(cfg):
     root = cfg["root"]
     tr = cfg["training"]
@@ -243,6 +260,9 @@ def snapshot(cfg):
     trials = []
     successes = 0
     curve = []
+    progress_cfg = ev.get("placement_progress", {})
+    registry = ev.get("evidence_identity", {})
+    expected_hash = read_object(inside(root, registry.get("file"))).get(registry.get("key"))
     for trial in range(1, ev["target"] + 1):
         if trial not in trial_rows:
             break
@@ -255,6 +275,18 @@ def snapshot(cfg):
         trials.append({"trial": trial, "demo_id": row.get("demo_id") or None,
                        "seed": number(row.get("seed")), "success": success,
                        "steps": number(row.get("physics_steps")), "video_url": video})
+        if progress_cfg:
+            record = read_object(inside(root, progress_cfg["evidence"].format(trial=trial)))
+            result = record.get("result") or {}
+            if (expected_hash and record.get("checkpoint_sha256") == expected_hash
+                    and result.get("episode_index") == trial and result.get("episode_seed") == number(row.get("seed"))
+                    and result.get("stable_success") is success):
+                geometry = read_object(inside(root, progress_cfg["geometry"].format(trial=trial))) if progress_cfg.get("geometry") else {}
+                objects = {}
+                if (geometry.get("attempt") == trial and geometry.get("checkpoint_sha256") == expected_hash
+                        and geometry.get("anchor_sha256") == record.get("anchor_sha256")):
+                    objects = geometry.get("objects", {})
+                trials[-1]["progress"] = placement_progress(record, objects, progress_cfg)
     count = len(trials)
     pending = verified_pending(root, ev, count)
     confirmed = {row["trial"] for row in trials} | set(pending)

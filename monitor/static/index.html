@@ -75,6 +75,12 @@
             <span id="frameDesc">等待仿真启动</span
             ><button id="full" type="button" class="textbtn">全屏查看 ↗</button>
           </div>
+          <section id="placement" hidden aria-label="回放的阶段进度">
+            <h3 id="placementTitle"></h3>
+            <p id="stageTime"></p>
+            <ul id="objectStages"></ul>
+            <a class="textbtn" href="https://bench2dex.github.io/leaderboard/index.html" target="_blank" rel="noopener">官方阶段计分说明 ↗</a>
+          </section>
         </section>
         <section class="panel">
           <div class="panelhead">
@@ -111,12 +117,14 @@
             <h2>推理记录</h2>
             <span class="panelnote" id="recordCount"></span>
           </div>
+          <p id="meanLscr" hidden></p>
           <div class="tablebox">
             <table>
               <thead>
                 <tr>
                   <th>尝试</th>
                   <th>结果</th>
+                  <th>阶段达成率</th>
                   <th>仿真步数</th>
                   <th>画面</th>
                 </tr>

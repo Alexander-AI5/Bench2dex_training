@@ -1,0 +1,83 @@
+{
+  "id": "task26-expert-phases",
+  "name": "罐头食品托盘布置 · 示教分阶段续训",
+  "subtitle": "GR00T N1.7 · 接近、抬升、放稳分阶段采样",
+  "root": "../../../task26-groot",
+  "meta": {
+    "model": "GR00T N1.7",
+    "robot": "IIWA7 + Sharpa",
+    "input": "四路 RGB + 关节状态 + 指令",
+    "task": "26",
+    "dataset": "Bench2Dex",
+    "protocol": "reach_and_stop"
+  },
+  "training": {
+    "target": 5000,
+    "metrics": "ckpt/expert-phases/loss.csv",
+    "plot_image": "ckpt/expert-phases/loss.png",
+    "runtime": "ckpt/expert-phases/training-runtime.json",
+    "step_column": "step",
+    "loss_column": "loss",
+    "process_script": "scripts/train.py",
+    "queue_tmux": "task26-expert-phases-train",
+    "log": "logs/train.log",
+    "complete_file": "ckpt/expert-phases/checkpoint-5000/archive_info.json",
+    "stale_seconds": 900
+  },
+  "evaluation": {
+    "placement_progress": {
+      "physics_hz": 60,
+      "evidence": "ckpt/expert-phases/evaluation/attempt-{trial:02d}.json",
+      "geometry": "ckpt/expert-phases/evaluation/grasp-{trial:02d}.json",
+      "stages": {
+        "place_can_1": {
+          "label": "主厨罐头",
+          "object": "obj_002_master_chef_can_2"
+        },
+        "place_can_2": {
+          "label": "味精瓶",
+          "object": "obj_171_msg_3"
+        },
+        "place_can_3": {
+          "label": "牛奶盒",
+          "object": "obj_151_milk_box_4"
+        },
+        "place_can_4": {
+          "label": "午餐肉罐头",
+          "object": "obj_010_potted_meat_can_5"
+        }
+      }
+    },
+    "target": 20,
+    "metrics": "ckpt/expert-phases/success.csv",
+    "plot_image": "ckpt/expert-phases/success.png",
+    "attempt_column": "attempt",
+    "success_column": "success",
+    "process_script": "scripts/evaluate.py",
+    "queue_script": "scripts/wait_evaluate.sh",
+    "log": "logs/evaluation-driver.log",
+    "preview_image": "ckpt/expert-phases/evaluation/scene-preview.jpg",
+    "primary_name": "仿真器 1",
+    "evidence_identity": {
+      "file": "ckpt/expert-phases/evaluation/checkpoint.json",
+      "key": "model.safetensors"
+    },
+    "streams": [
+      {
+        "id": "worker2",
+        "name": "仿真器 2",
+        "process_script": "scripts/evaluate_tail.py",
+        "live_image": "ckpt/expert-phases/evaluation/worker2/live.jpg",
+        "live_info": "ckpt/expert-phases/evaluation/worker2/live.json",
+        "evidence_pattern": "ckpt/expert-phases/evaluation/worker2/attempt-{trial:02d}.json",
+        "first": 13,
+        "last": 20
+      }
+    ],
+    "live_image": "ckpt/expert-phases/evaluation/live.jpg",
+    "live_info": "ckpt/expert-phases/evaluation/live.json",
+    "video_pattern": "ckpt/expert-phases/evaluation/attempt-{trial:02d}.mp4",
+    "stale_seconds": 1800
+  },
+  "process_root": "../../../task26-expert-phases"
+}
