@@ -4,6 +4,15 @@
 
 本项目管理 G1 上罐头食品托盘布置任务（Bench2Dex Task 26）的单任务微调。机器人为双臂 IIWA7 + Sharpa。模型读取当前四路 RGB、54 维关节状态和英文指令，预测未来 16 个控制步的关节目标。
 
+## Checkpoint 分支
+
+每个已导出的权重都有独立分支，分支内的 CHECKPOINT.md 记录父权重、文件位置与 SHA-256。
+
+- [baseline](https://github.com/Alexander-AI5/Bench2dex_training/blob/ckpt/baseline-5k/CHECKPOINT.md)
+- [grasp50](https://github.com/Alexander-AI5/Bench2dex_training/blob/ckpt/grasp50-5k/CHECKPOINT.md)
+- [grasp-relative](https://github.com/Alexander-AI5/Bench2dex_training/blob/ckpt/grasp-relative-5k/CHECKPOINT.md)
+- [expert-phases](https://github.com/Alexander-AI5/Bench2dex_training/blob/ckpt/expert-phases-5k/CHECKPOINT.md)
+
 ## 实验版本
 
 | Git 标签 | 训练策略 | G1 权重位置（相对 /data/gxy/task26-groot/ckpt） |
