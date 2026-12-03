@@ -273,13 +273,17 @@ def run(args):
     if args.relative_actions:
         spec.update(action_representation="joint target minus observed starting qpos", controller_outputs="absolute")
     sampler = None
-    if args.sampling in ("grasp50", "expert-phases"):
+    if args.sampling in ("grasp50", "expert-phases", "right-placement"):
         from grasp_sampling import GraspSampler, sha256
-        sampling_path = MANIFESTS / (args.sampling + ".json")
+        manifest_name = "expert-phases" if args.sampling == "right-placement" else args.sampling
+        sampling_path = MANIFESTS / (manifest_name + ".json")
         manifest = read(sampling_path)
         if manifest["train_sha256"] != spec["data_manifest_sha256"]:
             raise ValueError("The grasp manifest was built from a different training split")
-        if args.sampling == "expert-phases":
+        if args.sampling == "right-placement":
+            from right_placement import RightPlacementSampler
+            sampler = RightPlacementSampler(manifest, rows)
+        elif args.sampling == "expert-phases":
             from expert_phases import PhaseSampler
             sampler = PhaseSampler(manifest)
         else:
@@ -293,7 +297,7 @@ def run(args):
         spec.update(sampling=args.sampling, sampling_manifest_sha256=sha256(sampling_path),
                     sampling_schedule_sha256=schedule_hash)
         if main:
-            print(f"Sampling {args.sampling}: {manifest['bucket_sizes']}, schedule {schedule_hash}", flush=True)
+            print(f"Sampling {args.sampling}: {sampler.audit(schedule, STEPS)['draws_by_bucket']}, schedule {schedule_hash}", flush=True)
     cosmos_alias = stage / "nvidia/Cosmos-Reason2-2B"
     if main:
         write(stage / "task_config.json", {"format_version":1, "profile":profile, "training":spec,
@@ -432,6 +436,6 @@ if __name__ == "__main__":
     cli.add_argument("--learning-rate", type=float, default=RATE)
     cli.add_argument("--init-checkpoint", type=Path, help="Inherit trainable weights and start a new optimizer schedule")
     cli.add_argument("--relative-actions", action="store_true", help="Fit joint displacements from the observed state")
-    cli.add_argument("--sampling", choices=("uniform", "grasp50", "expert-phases"), default="uniform")
+    cli.add_argument("--sampling", choices=("uniform", "grasp50", "expert-phases", "right-placement"), default="uniform")
     cli.add_argument("--batch-size", type=int, default=2)
     run(cli.parse_args())
