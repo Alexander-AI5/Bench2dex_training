@@ -1,0 +1,10 @@
+{
+  "training_steps": 20000,
+  "attempts": 30,
+  "stable_successes": 1,
+  "lscr": 0.325,
+  "verified_replays": 30,
+  "weight_sha256": "5a49f3a42e96d54361dc01368db1d35ff2628ff8a234ecdd104d07068542b007",
+  "owned_gpu_pids": [],
+  "verified_at": "2026-12-03T08:37:36Z"
+}

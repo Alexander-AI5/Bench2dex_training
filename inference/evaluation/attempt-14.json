@@ -1,0 +1,843 @@
+{
+  "anchor": "data/raw/replay-generalization/episode_000032.hdf5",
+  "anchor_sha256": "f582e5a7a89b3cac2ad3d543b88afa59765b605f87fb7dbebd7f726539affd43",
+  "demo_id": 32,
+  "checkpoint_sha256": "5a49f3a42e96d54361dc01368db1d35ff2628ff8a234ecdd104d07068542b007",
+  "benchmark_output": "logs/evaluation/5a49f3a42e96d54361dc01368db1d35ff2628ff8a234ecdd104d07068542b007/rollouts-ftpblcjo/attempt-14-o682f9kp",
+  "replay": {
+    "file": "attempt-14.mp4",
+    "camera_frames": 148,
+    "fps": 5,
+    "sha256": "2523059d1ff2d945f46292251aa12ed304ac08f8573f2bc8244caee9c65142c6"
+  },
+  "result": {
+    "scene": "scenes/26_canned_food_tray_line_arrangement.yaml",
+    "episode_index": 14,
+    "seed": 102600013,
+    "success": true,
+    "steps": 1776,
+    "metric_schema_version": "core-v1.8-policy-step-query-split",
+    "error": null,
+    "episode_seed": 102600013,
+    "base_seed": 102600000,
+    "seed_policy": "episode_seed = base_seed + episode_index - 1",
+    "scene_generalization_sample": {
+      "robot_key": "multi_iiwa7_with_sharpa",
+      "appearance": {
+        "background": {
+          "enabled": true,
+          "clean_background": false,
+          "intensity": 1500.0,
+          "yaw_deg": 0.0,
+          "base_yaw_deg": 0.0,
+          "flip_180_applied": false,
+          "physics_enabled": false,
+          "fill_light_intensity": 0.0,
+          "fill_light_jitter_ratio": 0.0,
+          "asset_kind": "usd_scene",
+          "asset_category": "iTHOR",
+          "asset_id": "FloorPlan21",
+          "asset_split": "seen",
+          "asset_pool_size": 50,
+          "asset_uri": "/data/gxy/dex2bench_dataset/scenes/ithor/FloorPlan21_physics/scene.usda",
+          "scene_offset": [
+            1.1808,
+            3.07023,
+            0.0
+          ]
+        },
+        "table_surface": {
+          "enabled": true,
+          "clean_surface": false,
+          "asset_name": "table_surface_flooring_flooring0044_jpg",
+          "asset_uri": "/data/gxy/dex2bench_dataset/textures/flooring/flooring0044.jpg",
+          "asset_category": "flooring",
+          "asset_id": "flooring/flooring0044.jpg",
+          "asset_split": "seen",
+          "asset_pool_size": 9436
+        },
+        "usd_scene_light": {
+          "enabled": true,
+          "distant": {
+            "intensity": 1215.6283747838966,
+            "color": [
+              0.817260673327052,
+              0.9931168625835755,
+              0.4756760678585208
+            ],
+            "pitch_deg": -18.73706289845496,
+            "yaw_deg": -41.948006581775275,
+            "angle_deg": 0.7316155836104518
+          },
+          "dome": {
+            "intensity": 299.71992753800487,
+            "color": [
+              0.8548978997398278,
+              0.847536099730526,
+              0.8974712328811199
+            ],
+            "exposure": -0.35644877277825604
+          },
+          "profile_name": "",
+          "profile_split": "",
+          "profile_pool_size": 0
+        }
+      },
+      "spatial": {
+        "object_pose": {
+          "enabled": true,
+          "position_jitter_cm": 2.0,
+          "position_jitter_m": 0.02,
+          "yaw_jitter_deg": 10.0
+        },
+        "table_height": {
+          "enabled": true,
+          "height_offset_m": 0.010536345051673779,
+          "offset_m_range": [
+            -0.05,
+            0.05
+          ]
+        },
+        "camera": {
+          "enabled": true,
+          "asset_split": "seen",
+          "profile_name": "train_default_camera",
+          "profile_split": "seen",
+          "profile_pool_size": 1,
+          "cameras": {
+            "cam_chest": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0005173744742527466,
+                0.0018596862857113714,
+                -0.004953585780537181
+              ],
+              "target_offset_m": [
+                0.0016212093398336293,
+                0.0022086014574331427,
+                0.0025085876193553496
+              ],
+              "distance_offset_m": 0.022166341355366673,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                -0.8508170535053237,
+                -0.6889406435630858,
+                -0.5469369496226173
+              ],
+              "has_offset": true
+            },
+            "cam_overhead": {
+              "enabled": true,
+              "position_offset_m": [
+                -0.0022611439300007008,
+                -0.0028737156037340317,
+                0.004812598648928283
+              ],
+              "target_offset_m": [
+                0.004996046869994479,
+                -0.0039426165419884805,
+                4.260874492378452e-05
+              ],
+              "distance_offset_m": -0.02271551821141652,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                0.48151331340800185,
+                0.8205374423462297,
+                0.05314919692526465
+              ],
+              "has_offset": true
+            },
+            "cam_stereo_left": {
+              "enabled": true,
+              "position_offset_m": [
+                -0.00045706493164040813,
+                0.0031594823573442765,
+                -0.0027624690624301887
+              ],
+              "target_offset_m": [
+                -0.004444911294592454,
+                -0.0008123940589476186,
+                -0.003887636604768369
+              ],
+              "distance_offset_m": -0.029217665610174984,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                -0.23617829022777448,
+                0.6083688219791852,
+                0.9311581623256424
+              ],
+              "has_offset": true
+            },
+            "cam_stereo_right": {
+              "enabled": true,
+              "position_offset_m": [
+                -0.00045706493164040813,
+                0.0031594823573442765,
+                -0.0027624690624301887
+              ],
+              "target_offset_m": [
+                -0.004444911294592454,
+                -0.0008123940589476186,
+                -0.003887636604768369
+              ],
+              "distance_offset_m": -0.029217665610174984,
+              "offset_xyz_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rpy_offset_deg": [
+                -0.23617829022777448,
+                0.6083688219791852,
+                0.9311581623256424
+              ],
+              "has_offset": true
+            },
+            "cam_wrist_right": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distance_offset_m": 0.0,
+              "offset_xyz_offset_m": [
+                -0.0015118800693279333,
+                0.0018280862068200173,
+                -0.0026752390955936058
+              ],
+              "rpy_offset_deg": [
+                -0.11188859433113163,
+                -0.29461206122465344,
+                0.5643408919862587
+              ],
+              "has_offset": true
+            },
+            "cam_wrist_left": {
+              "enabled": true,
+              "position_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_offset_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distance_offset_m": 0.0,
+              "offset_xyz_offset_m": [
+                -0.0026031860338395943,
+                -0.004587119643775863,
+                -0.003592349875128734
+              ],
+              "rpy_offset_deg": [
+                0.9636322940100175,
+                -0.7608379275879928,
+                -0.14707311941880463
+              ],
+              "has_offset": true
+            }
+          }
+        }
+      },
+      "clutter": {
+        "tabletop": {
+          "enabled": true,
+          "count": 1,
+          "asset_split": "seen",
+          "asset_pool_size": 50,
+          "assets": [
+            {
+              "name": "clutter_052_extra_large_clamp",
+              "uri": "/data/gxy/dex2bench_dataset/Objects/052_extra_large_clamp/usd_decomposition_linux/textured.usd",
+              "scale": [
+                0.9111228320392818,
+                0.9111228320392818,
+                0.9111228320392818
+              ],
+              "body_type": "dynamic",
+              "category": "tool",
+              "asset_code": "052",
+              "asset_id": "clutter_052_extra_large_clamp",
+              "asset_split": "seen",
+              "spawn_position": [
+                -0.5827042098588306,
+                -0.004409398145957963,
+                0.7608998830720302
+              ],
+              "spawn_yaw_deg": 256.47726528865593,
+              "obj_id": "distractor_00_clutter_052_extra_large_clamp"
+            }
+          ]
+        }
+      },
+      "embodiment": {
+        "robot_asset": {
+          "enabled": false,
+          "selection_mode": "default",
+          "default_robot_key": "",
+          "selected_robot_key": "",
+          "allowed_robot_keys": []
+        }
+      },
+      "resolved_object_placements": {
+        "obj_130_tray_1": {
+          "position": [
+            0.0,
+            0.2,
+            0.7605363475957506
+          ],
+          "rpy_deg": [
+            90.0,
+            0.0,
+            0.0
+          ]
+        },
+        "obj_002_master_chef_can_2": {
+          "position": [
+            -0.414873133468297,
+            0.3906975834607848,
+            0.7607046450497141
+          ],
+          "rpy_deg": [
+            0.0,
+            0.0,
+            -0.6850758912274397
+          ]
+        },
+        "obj_171_msg_3": {
+          "position": [
+            -0.26515476898474477,
+            0.16031265575243214,
+            0.7605363408016612
+          ],
+          "rpy_deg": [
+            90.0,
+            0.0,
+            -3.0604370136391923
+          ]
+        },
+        "obj_151_milk_box_4": {
+          "position": [
+            0.15969880138433343,
+            0.3984399023628792,
+            0.7605363480636234
+          ],
+          "rpy_deg": [
+            90.0,
+            0.0,
+            -0.7952221658313725
+          ]
+        },
+        "obj_010_potted_meat_can_5": {
+          "position": [
+            0.4142060145369391,
+            0.2320408859224884,
+            0.7637243451122917
+          ],
+          "rpy_deg": [
+            0.0,
+            0.0,
+            83.96676359077793
+          ]
+        }
+      },
+      "_replay_generalization_mode": "restored",
+      "_generalization_split": "seen",
+      "_generalization_profile": "none"
+    },
+    "task_family": "rigid_pick_place",
+    "robot_key": "multi_iiwa7_with_sharpa",
+    "perturbation_axis": "none",
+    "stable_success": true,
+    "ever_instant_success": true,
+    "at_end_success": true,
+    "at_end_success_observed": true,
+    "at_end_success_budget": null,
+    "first_success_step": 1646,
+    "stable_success_step": 1775,
+    "first_stable_success_step": 1775,
+    "steps_to_stable_success": 1776,
+    "policy_steps_to_stable_success": 592,
+    "policy_queries_to_stable_success": 37,
+    "time_to_stable_success_s": 29.5999999999996,
+    "expert_time_s": 29.03333333333333,
+    "expert_time_step": 1742,
+    "success_hold_s": 0.49999999999999994,
+    "terminal_success_rate": 1.0,
+    "stage_completion_rate": 1.0,
+    "normalized_progress_score": 1.0,
+    "chain_depth_progress_score": 1.0,
+    "current_stage_completion_rate": 1.0,
+    "current_normalized_progress_score": 1.0,
+    "current_chain_depth_progress_score": 1.0,
+    "current_chain_depth": 2,
+    "latched_stage_completion_rate": 1.0,
+    "latched_normalized_progress_score": 1.0,
+    "latched_chain_depth_progress_score": 1.0,
+    "latched_chain_depth": 2,
+    "task_efficiency": 0.9808558558558691,
+    "kinematic_grasp_stability_index": 0.7993713475191182,
+    "mean_kinematic_grasp_stability": 0.12295328961108677,
+    "per_object_best_kinematic_grasp_stability": {
+      "obj_002_master_chef_can_2": 0.33827170088995867,
+      "obj_010_potted_meat_can_5": 0.5576944541582509,
+      "obj_151_milk_box_4": 0.7993713475191182,
+      "obj_171_msg_3": 0.5724663216229549
+    },
+    "grasp_gsi_diagnostics": {
+      "mean_legacy_gsi": 0.2502464057893194,
+      "mean_kinematic_stability_score": 0.008896113578279645,
+      "mean_lift_score": 0.09755067567567567,
+      "mean_hold_score": 0.040864301801801894,
+      "mean_motion_stability_score": 0.0472623147087126,
+      "mean_duration_score": 0.37667980480480967,
+      "mean_anti_slip_score": 0.7233014264264249
+    },
+    "robot_motion_metrics": {
+      "joint_velocity_rms": 0.8037458089327854,
+      "joint_acceleration_rms": 28.326519770139992,
+      "joint_jerk_rms": 2783.4252986004763,
+      "joint_effort_rms": 50.811795863079666
+    },
+    "tool_selection_accuracy": null,
+    "tool_switch_success_rate": null,
+    "tool_switch_total": 0,
+    "tool_switch_successful": 0,
+    "safety_violation_rate": 0.0,
+    "safety_violation_rate_time": 0.0,
+    "safety_violation_rate_event": 0.0,
+    "safety_violation_step_rate": 0.0,
+    "safety_violation_events_per_step": 0.0,
+    "episode_violation_rate": 0.0,
+    "safety_hard_violation": false,
+    "drop_violation": false,
+    "high_speed_violation": false,
+    "excessive_impact_violation": null,
+    "robot_constraint_violation": true,
+    "finger_joint_limit_saturation": false,
+    "impact_metric_available": false,
+    "chain_depth": 2,
+    "robot_constraint_diagnostics": {
+      "joint_limit_hard_counts": {
+        "multi_right_ring_PIP": 3
+      },
+      "joint_limit_max_excess_by_joint": {
+        "A4": 2.384185791015625e-05,
+        "left_index_MCP_FE": 0.0002494305372238159,
+        "left_index_PIP": 3.14940552925691e-05,
+        "left_middle_MCP_FE": 0.00020219385623931885,
+        "left_middle_PIP": 0.0009921108139678836,
+        "left_pinky_CMC": 0.0025183609686791897,
+        "left_pinky_DIP": 3.814697265625e-06,
+        "left_pinky_MCP_FE": 0.00014123320579528809,
+        "left_ring_MCP_FE": 9.7617506980896e-05,
+        "left_ring_PIP": 0.0018860511481761932,
+        "multi_A4": 2.7418136596679688e-05,
+        "multi_right_index_MCP_FE": 0.0002844780683517456,
+        "multi_right_pinky_CMC": 0.002803119132295251,
+        "multi_right_pinky_DIP": 8.96453857421875e-05,
+        "multi_right_pinky_MCP_AA": 0.0011578798294067383,
+        "multi_right_pinky_MCP_FE": 0.00015203654766082764,
+        "multi_right_ring_MCP_AA": 0.001588284969329834,
+        "multi_right_ring_PIP": 0.005992243066430092
+      },
+      "joint_limit_baseline_checks": [
+        {
+          "phase": "post_reset",
+          "checked": true,
+          "hard_violation": false,
+          "hard_limit_source": "runtime.joint_pos_limits",
+          "violating_joints": []
+        },
+        {
+          "phase": "post_home",
+          "checked": true,
+          "hard_violation": false,
+          "hard_limit_source": "runtime.joint_pos_limits",
+          "violating_joints": []
+        }
+      ],
+      "first_joint_limit_hard_event": {
+        "sim_step": 1559,
+        "hard_limit_source": "runtime.joint_pos_limits",
+        "soft_limit_source": "runtime.soft_joint_pos_limits",
+        "shield_applied": false,
+        "violating_joints": [
+          {
+            "joint": "multi_right_ring_PIP",
+            "role": "finger",
+            "qpos": -0.005480898544192314,
+            "hard_excess_rad": 0.005480898544192314,
+            "hard_tolerance_rad": 0.005,
+            "hard_lower": 0.0,
+            "hard_upper": 1.7452999353408813,
+            "operating_lower": 0.0,
+            "operating_upper": 1.7452999353408813,
+            "expanded_target": 0.035230375826358795,
+            "shielded_target": 0.035230375826358795
+          }
+        ],
+        "command_context_available": true,
+        "active_joint_names": [
+          "A1",
+          "A2",
+          "multi_A1",
+          "A3",
+          "multi_A2",
+          "A4",
+          "multi_A3",
+          "A5",
+          "multi_A4",
+          "A6",
+          "multi_A5",
+          "A7",
+          "multi_A6",
+          "multi_A7",
+          "left_index_MCP_FE",
+          "left_middle_MCP_FE",
+          "left_ring_MCP_FE",
+          "left_thumb_CMC_FE",
+          "left_index_MCP_AA",
+          "left_middle_MCP_AA",
+          "left_pinky_MCP_FE",
+          "left_ring_MCP_AA",
+          "left_thumb_CMC_AA",
+          "multi_right_index_MCP_FE",
+          "multi_right_middle_MCP_FE",
+          "multi_right_ring_MCP_FE",
+          "multi_right_thumb_CMC_FE",
+          "left_index_PIP",
+          "left_middle_PIP",
+          "left_pinky_MCP_AA",
+          "left_ring_PIP",
+          "left_thumb_MCP_FE",
+          "multi_right_index_MCP_AA",
+          "multi_right_middle_MCP_AA",
+          "multi_right_pinky_MCP_FE",
+          "multi_right_ring_MCP_AA",
+          "multi_right_thumb_CMC_AA",
+          "left_index_DIP",
+          "left_middle_DIP",
+          "left_pinky_PIP",
+          "left_ring_DIP",
+          "multi_right_index_PIP",
+          "multi_right_middle_PIP",
+          "multi_right_pinky_MCP_AA",
+          "multi_right_ring_PIP",
+          "multi_right_thumb_MCP_FE",
+          "left_pinky_DIP",
+          "left_thumb_IP",
+          "multi_right_index_DIP",
+          "multi_right_middle_DIP",
+          "multi_right_pinky_PIP",
+          "multi_right_ring_DIP",
+          "multi_right_pinky_DIP",
+          "multi_right_thumb_IP"
+        ],
+        "raw_active_action": [
+          -1.422914743423462,
+          -0.8995398879051208,
+          1.821205735206604,
+          -0.2886938750743866,
+          -0.6172451376914978,
+          -1.9773086309432983,
+          -0.33768585324287415,
+          -0.16220323741436005,
+          -1.7181001901626587,
+          -0.7206985354423523,
+          0.892985999584198,
+          0.058129020035266876,
+          -0.780125617980957,
+          -0.036634866148233414,
+          0.008526843041181564,
+          0.09675194323062897,
+          0.11898287385702133,
+          0.434962660074234,
+          0.0935157984495163,
+          0.058674298226833344,
+          -0.17553293704986572,
+          -0.060879454016685486,
+          -0.08313845098018646,
+          0.73160320520401,
+          0.8762094378471375,
+          1.1250849962234497,
+          1.14040207862854,
+          0.06949454545974731,
+          0.21899141371250153,
+          0.21070115268230438,
+          0.11421649158000946,
+          0.40834924578666687,
+          -0.20513318479061127,
+          -0.24831841886043549,
+          0.5325460433959961,
+          -0.35009995102882385,
+          -0.009594591334462166,
+          1.257885456085205,
+          1.1379501819610596,
+          0.7042819857597351,
+          1.2266944646835327,
+          0.6546587944030762,
+          0.7391612529754639,
+          -0.35009998083114624,
+          0.035230375826358795,
+          0.23628133535385132,
+          1.3973000049591064,
+          0.6724116802215576,
+          0.5851250886917114,
+          0.370854914188385,
+          0.6725133061408997,
+          1.2043625116348267,
+          1.396758794784546,
+          0.4788452982902527
+        ],
+        "full_joint_names": [
+          "A1",
+          "A2",
+          "multi_A1",
+          "A3",
+          "multi_A2",
+          "A4",
+          "multi_A3",
+          "A5",
+          "multi_A4",
+          "A6",
+          "multi_A5",
+          "A7",
+          "multi_A6",
+          "multi_A7",
+          "left_index_MCP_FE",
+          "left_middle_MCP_FE",
+          "left_pinky_CMC",
+          "left_ring_MCP_FE",
+          "left_thumb_CMC_FE",
+          "left_index_MCP_AA",
+          "left_middle_MCP_AA",
+          "left_pinky_MCP_FE",
+          "left_ring_MCP_AA",
+          "left_thumb_CMC_AA",
+          "multi_right_index_MCP_FE",
+          "multi_right_middle_MCP_FE",
+          "multi_right_pinky_CMC",
+          "multi_right_ring_MCP_FE",
+          "multi_right_thumb_CMC_FE",
+          "left_index_PIP",
+          "left_middle_PIP",
+          "left_pinky_MCP_AA",
+          "left_ring_PIP",
+          "left_thumb_MCP_FE",
+          "multi_right_index_MCP_AA",
+          "multi_right_middle_MCP_AA",
+          "multi_right_pinky_MCP_FE",
+          "multi_right_ring_MCP_AA",
+          "multi_right_thumb_CMC_AA",
+          "left_index_DIP",
+          "left_middle_DIP",
+          "left_pinky_PIP",
+          "left_ring_DIP",
+          "left_thumb_MCP_AA",
+          "multi_right_index_PIP",
+          "multi_right_middle_PIP",
+          "multi_right_pinky_MCP_AA",
+          "multi_right_ring_PIP",
+          "multi_right_thumb_MCP_FE",
+          "left_pinky_DIP",
+          "left_thumb_IP",
+          "multi_right_index_DIP",
+          "multi_right_middle_DIP",
+          "multi_right_pinky_PIP",
+          "multi_right_ring_DIP",
+          "multi_right_thumb_MCP_AA",
+          "multi_right_pinky_DIP",
+          "multi_right_thumb_IP"
+        ],
+        "expanded_full_target": [
+          -1.422914743423462,
+          -0.8995398879051208,
+          1.821205735206604,
+          -0.2886938750743866,
+          -0.6172451376914978,
+          -1.9773086309432983,
+          -0.33768585324287415,
+          -0.16220323741436005,
+          -1.7181001901626587,
+          -0.7206985354423523,
+          0.892985999584198,
+          0.058129020035266876,
+          -0.780125617980957,
+          -0.036634866148233414,
+          0.008526843041181564,
+          0.09675194323062897,
+          0.0,
+          0.11898287385702133,
+          0.434962660074234,
+          0.0935157984495163,
+          0.058674298226833344,
+          -0.17553293704986572,
+          -0.060879454016685486,
+          -0.08313845098018646,
+          0.73160320520401,
+          0.8762094378471375,
+          0.0,
+          1.1250849962234497,
+          1.14040207862854,
+          0.06949454545974731,
+          0.21899141371250153,
+          0.21070115268230438,
+          0.11421649158000946,
+          0.40834924578666687,
+          -0.20513318479061127,
+          -0.24831841886043549,
+          0.5325460433959961,
+          -0.35009995102882385,
+          -0.009594591334462166,
+          1.257885456085205,
+          1.1379501819610596,
+          0.7042819857597351,
+          1.2266944646835327,
+          0.0,
+          0.6546587944030762,
+          0.7391612529754639,
+          -0.35009998083114624,
+          0.035230375826358795,
+          0.23628133535385132,
+          1.3973000049591064,
+          0.6724116802215576,
+          0.5851250886917114,
+          0.370854914188385,
+          0.6725133061408997,
+          1.2043625116348267,
+          0.0,
+          1.396758794784546,
+          0.4788452982902527
+        ],
+        "shielded_full_target": [
+          -1.422914743423462,
+          -0.8995398879051208,
+          1.821205735206604,
+          -0.2886938750743866,
+          -0.6172451376914978,
+          -1.9773086309432983,
+          -0.33768585324287415,
+          -0.16220323741436005,
+          -1.7181001901626587,
+          -0.7206985354423523,
+          0.892985999584198,
+          0.058129020035266876,
+          -0.780125617980957,
+          -0.036634866148233414,
+          0.008526843041181564,
+          0.09675194323062897,
+          0.0,
+          0.11898287385702133,
+          0.434962660074234,
+          0.0935157984495163,
+          0.058674298226833344,
+          -0.17553293704986572,
+          -0.060879454016685486,
+          -0.08313845098018646,
+          0.73160320520401,
+          0.8762094378471375,
+          0.0,
+          1.1250849962234497,
+          1.14040207862854,
+          0.06949454545974731,
+          0.21899141371250153,
+          0.21070115268230438,
+          0.11421649158000946,
+          0.40834924578666687,
+          -0.20513318479061127,
+          -0.24831841886043549,
+          0.5325460433959961,
+          -0.35009995102882385,
+          -0.009594591334462166,
+          1.257885456085205,
+          1.1379501819610596,
+          0.7042819857597351,
+          1.2266944646835327,
+          0.0,
+          0.6546587944030762,
+          0.7391612529754639,
+          -0.35009998083114624,
+          0.035230375826358795,
+          0.23628133535385132,
+          1.3973000049591064,
+          0.6724116802215576,
+          0.5851250886917114,
+          0.370854914188385,
+          0.6725133061408997,
+          1.2043625116348267,
+          0.0,
+          1.396758794784546,
+          0.4788452982902527
+        ]
+      },
+      "joint_limit_active_steps": 0,
+      "joint_limit_hard_episode_events": 3,
+      "joint_limit_in_core_safety": false,
+      "finger_joint_limit_saturation_steps": 0,
+      "max_joint_limit_excess_rad": 0.005992243066430092,
+      "max_joint_limit_excess_joint": "multi_right_ring_PIP",
+      "joint_role_manifest_available": true,
+      "joint_role_manifest_robot_key": "multi_iiwa7_with_sharpa",
+      "joint_limit_hard_source_available": true,
+      "joint_limit_soft_source": "runtime.soft_joint_pos_limits",
+      "joint_limit_hard_source": "runtime.joint_pos_limits"
+    },
+    "joint_limit_active_steps": 0,
+    "joint_limit_active_step_rate": 0.0,
+    "finger_joint_limit_saturation_steps": 0,
+    "finger_joint_limit_saturation_step_rate": 0.0,
+    "max_joint_limit_excess_rad": 0.005992243066430092,
+    "max_joint_limit_excess_joint": "multi_right_ring_PIP",
+    "stage_completion": {
+      "place_can_1": true,
+      "place_can_2": true,
+      "place_can_3": true,
+      "place_can_4": true
+    },
+    "current_stage_completion": {
+      "place_can_1": true,
+      "place_can_2": true,
+      "place_can_3": true,
+      "place_can_4": true
+    },
+    "stage_first_completion_step": {
+      "place_can_1": 361,
+      "place_can_2": 749,
+      "place_can_3": 1156,
+      "place_can_4": 1646
+    },
+    "violation_counts": {},
+    "policy_query_count": 37,
+    "terminated_reason": "stable_success",
+    "timeseries": null,
+    "evaluation_protocol": "reach_and_stop",
+    "early_stop": true,
+    "max_episode_steps": 2613,
+    "dwell_time_s": 0.5
+  },
+  "devices": {
+    "model_gpu": 3,
+    "sim_gpu": 0
+  },
+  "geometry_status": "available"
+}
