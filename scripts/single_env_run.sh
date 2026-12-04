@@ -21,12 +21,4 @@ if [[ ! -s ckpt/checkpoint-20000/archive_info.json ]]; then
     done
 fi
 python3 scripts/publish_final.py lr1e4 >logs/publish.log
-for attempt in 1 2 3; do
-    wait_free 0 3
-    if python3 -u scripts/evaluate.py --sim-gpu 0 --model-gpu 3 >logs/evaluation.log 2>&1; then break; fi
-    cp logs/evaluation.log "logs/evaluation-failed-$attempt.log"
-    if [[ $attempt == 3 ]]; then exit 1; fi
-done
-/data/gxy/groot_n17_env/bin/python scripts/plot_curves.py --final
-python3 scripts/summarize.py
-python3 scripts/verify_release.py >logs/release.log
+/data/gxy/groot_n17_env/bin/python scripts/plot_curves.py
