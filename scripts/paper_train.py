@@ -58,7 +58,7 @@ def run():
     template=read(MANIFESTS/'task_config.json');profile=template['profile']
     micro=int(os.environ.get('PAPER_MICRO_BATCH','1')); accum=BATCH//(world*micro)
     assert world*micro*accum==BATCH
-    ids=[int(x) for x in os.environ['CUDA_VISIBLE_DEVICES'].split(',')]
+    ids=[int(x) for x in os.environ.get('TRAIN_PHYSICAL_GPUS',os.environ['CUDA_VISIBLE_DEVICES']).split(',')]
     spec=dict(max_steps=STEPS,effective_batch=BATCH,local_batch_size=micro,gradient_accumulation=accum,
               base_model='nvidia/GR00T-N1.7-3B',base_revision='373d34e2723d928870157d07dc216a19a624b5bb',parent_task_steps=0,peak_lr=RATE,warmup_steps=1000,trainable='full backbone and full action head',optimizer='AdamW',
               dtype='FP32 sharded master, BF16 compute',sampling='uniform valid training windows',world_size=world,
