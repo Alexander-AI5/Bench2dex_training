@@ -60,7 +60,7 @@ def run():
     assert world*micro*accum==BATCH
     ids=[int(x) for x in os.environ['CUDA_VISIBLE_DEVICES'].split(',')]
     spec=dict(max_steps=STEPS,effective_batch=BATCH,local_batch_size=micro,gradient_accumulation=accum,
-              peak_lr=RATE,warmup_steps=1000,trainable='full backbone and full action head',optimizer='AdamW',
+              base_model='nvidia/GR00T-N1.7-3B',base_revision='373d34e2723d928870157d07dc216a19a624b5bb',parent_task_steps=0,peak_lr=RATE,warmup_steps=1000,trainable='full backbone and full action head',optimizer='AdamW',
               dtype='FP32 sharded master, BF16 compute',sampling='uniform valid training windows',world_size=world,
               train_manifest_sha256=hashlib.sha256((MANIFESTS/'train.json').read_bytes()).hexdigest())
     runtime=dict(world_size=world,global_batch_size=BATCH,local_batch_size=micro,gpu_ids=ids,gradient_accumulation=accum,
@@ -77,6 +77,7 @@ def run():
         processor=Gr00tN1d7Processor.from_pretrained(stage,model_name=str(alias));processor.eval()
     samples=Windows(read(MANIFESTS/'train.json'),profile)
     model,_=make_model(base,alias,profile['embodiment_id'],full=True)
+    assert all(p.requires_grad for p in model.parameters()), "Frozen parameters in full fine-tune"
     blocks=set(type(layer) for seq in (model.backbone.model.language_model.layers,model.backbone.model.visual.blocks,
                                        model.action_head.model.transformer_blocks) for layer in seq)
     model.backbone.model.config.text_config.use_cache=False
@@ -124,7 +125,7 @@ def run():
                 runtime.update(step=step,seconds_per_step=(time.monotonic()-clock)/(step-start))
                 write_atomic(CKPT/'training-runtime.json',runtime)
                 print(f'step={step} mean_loss={v:.6f} seconds/update={runtime["seconds_per_step"]:.3f}',flush=True)
-        if step%500==0:
+        if step==10 or step%250==0:
             save_resume(model,optimizer,rank,step,previous,spec);previous=step
     with FSDP.state_dict_type(model,StateDictType.FULL_STATE_DICT,FullStateDictConfig(offload_to_cpu=True,rank0_only=True)):
         state=model.state_dict()
