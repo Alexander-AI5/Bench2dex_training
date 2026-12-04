@@ -35,14 +35,14 @@ def save_resume(model, optimizer, rank, step, previous, spec):
     temp.replace(target)
     dist.barrier()
     if rank==0:
-        write_atomic(CKPT/'resume-index.json',dict(step=step))
+        write_atomic(CKPT/'resume-index.json',dict(step=step,world_size=dist.get_world_size()))
         if previous and previous!=step: shutil.rmtree(CKPT/f'resume-{previous:05}')
     dist.barrier()
 
 def run():
     local=int(os.environ['LOCAL_RANK'])
     torch.cuda.set_device(local);dist.init_process_group('nccl',device_id=torch.device('cuda',local))
-    rank=dist.get_rank();world=dist.get_world_size();assert world==4
+    rank=dist.get_rank();world=dist.get_world_size();assert world in (4,7,8)
     if rank==0:
         lock=(CKPT/'.paper.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     if FINAL.is_dir(): return
@@ -56,8 +56,8 @@ def run():
         if not alias.exists(): alias.symlink_to(cosmos)
     dist.barrier()
     template=read(MANIFESTS/'task_config.json');profile=template['profile']
-    micro=int(os.environ.get('PAPER_MICRO_BATCH','1')); accum=BATCH//(world*micro)
-    assert world*micro*accum==BATCH
+    micro=int(os.environ.get('PAPER_MICRO_BATCH','1')); accum=math.ceil(BATCH/(world*micro))
+    assert micro == 1
     ids=[int(x) for x in os.environ.get('TRAIN_PHYSICAL_GPUS',os.environ['CUDA_VISIBLE_DEVICES']).split(',')]
     spec=dict(max_steps=STEPS,effective_batch=BATCH,local_batch_size=micro,gradient_accumulation=accum,
               base_model='nvidia/GR00T-N1.7-3B',base_revision='373d34e2723d928870157d07dc216a19a624b5bb',parent_task_steps=0,peak_lr=RATE,warmup_steps=1000,trainable='full backbone and full action head',optimizer='AdamW',
@@ -91,7 +91,12 @@ def run():
     optimizer=torch.optim.AdamW(model.parameters(),lr=RATE,weight_decay=1e-5,fused=True)
     torch.manual_seed(SEED+rank)
     resume=CKPT/'resume-index.json';previous=read(resume)['step'] if resume.exists() else 0
-    if previous:
+    old_world=read(resume).get("world_size",4) if previous else world
+    if previous and old_world != world:
+        from reshard_resume import restore
+        restore(CKPT/f'resume-{previous:05}',old_world,model,optimizer,spec,previous)
+        torch.manual_seed(SEED+previous*world+rank)
+    elif previous:
         saved=torch.load(CKPT/f'resume-{previous:05}'/f'rank-{rank}.pt',map_location='cpu',weights_only=True,mmap=True)
         assert saved['spec']==spec and saved['step']==previous
         with torch.no_grad():
@@ -105,15 +110,17 @@ def run():
         log=lossfile.open('a',buffering=1)
     start=previous;clock=time.monotonic()
     for step in range(previous+1,STEPS+1):
-        indices=np.random.default_rng([SEED,step]).choice(samples.ends[-1],BATCH,replace=False).reshape(accum,world,micro)
+        draws=np.random.default_rng([SEED,step]).choice(samples.ends[-1],BATCH,replace=False)
+        slots=np.arange(accum*world).reshape(accum,world)[:,rank]
         factor=step/1000 if step<=1000 else 0.5*(1+math.cos(math.pi*(step-1000)/(STEPS-1000)))
         optimizer.param_groups[0]['lr']=RATE*factor
         optimizer.zero_grad(set_to_none=True)
         value=torch.zeros((),device=local)
-        for micro_indices in indices[:,rank]:
+        for slot in slots:
+            micro_indices=[draws[slot % BATCH]]
             batch=processor.collator([processor(samples.sample(int(i))) for i in micro_indices])
             with torch.autocast('cuda',dtype=torch.bfloat16):
-                loss=model(**batch)['loss']/accum
+                loss=model(**batch)['loss'] * (world/BATCH if slot < BATCH else 0.0)
             loss.backward();value+=loss.detach().float()
         model.clip_grad_norm_(1.0)
         dist.all_reduce(value);v=value.item()/world
@@ -125,7 +132,7 @@ def run():
                 runtime.update(step=step,seconds_per_step=(time.monotonic()-clock)/(step-start))
                 write_atomic(CKPT/'training-runtime.json',runtime)
                 print(f'step={step} mean_loss={v:.6f} seconds/update={runtime["seconds_per_step"]:.3f}',flush=True)
-        if step==10 or step%250==0:
+        if step in (10,11) or step%250==0:
             save_resume(model,optimizer,rank,step,previous,spec);previous=step
     with FSDP.state_dict_type(model,StateDictType.FULL_STATE_DICT,FullStateDictConfig(offload_to_cpu=True,rank0_only=True)):
         state=model.state_dict()

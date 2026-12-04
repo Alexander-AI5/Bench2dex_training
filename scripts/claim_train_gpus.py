@@ -11,7 +11,7 @@ import tempfile
 import time
 
 PREFERENCE = (0, 2, 3, 7, 4, 5, 6, 1)
-WORLD = 4
+WORLD = int(os.environ.get("TRAIN_WORLD_SIZE", "7"))
 
 
 def idle_cards():
