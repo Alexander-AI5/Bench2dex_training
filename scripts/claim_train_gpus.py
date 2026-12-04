@@ -40,7 +40,8 @@ def worker(folder, gpu):
     cards = gate.read_text().split(',')
     os.environ.update(RANK=str(cards.index(str(gpu))), LOCAL_RANK='0', WORLD_SIZE=str(WORLD),
                       TRAIN_PHYSICAL_GPUS=','.join(cards))
-    del reservation  # The training process reuses its CUDA allocator cache.
+    del reservation
+    torch.cuda.empty_cache()  # Release the large waiting block before FSDP and NCCL allocate.
     runpy.run_path(str(Path(__file__).with_name('paper_train.py')), run_name='__main__')
     return 0
 
