@@ -15,12 +15,12 @@ if [[ ! -s ckpt/checkpoint-20000/archive_info.json ]]; then
     IFS=, read -ra cards <<< "$ids"
     for attempt in 1 2 3; do
         wait_free "${cards[@]}"
-        if CUDA_VISIBLE_DEVICES="$ids" /data/gxy/groot_n17_env/bin/torchrun --standalone --nproc-per-node="${#cards[@]}" scripts/train.py --sampling right-placement --batch-size 2 --learning-rate 0.00005 --init-checkpoint ../task26-head-retry/ckpt/checkpoint-20000 >logs/train.log 2>&1; then break; fi
+        if CUDA_VISIBLE_DEVICES="$ids" /data/gxy/groot_n17_env/bin/torchrun --standalone --nproc-per-node="${#cards[@]}" scripts/train.py --sampling right-placement --batch-size 2 --learning-rate 0.0001 >logs/train.log 2>&1; then break; fi
         cp logs/train.log "logs/train-failed-$attempt.log"
         if [[ $attempt == 3 ]]; then exit 1; fi
     done
 fi
-python3 scripts/publish_final.py right-placement >logs/publish.log
+python3 scripts/publish_final.py lr1e4 >logs/publish.log
 for attempt in 1 2 3; do
     wait_free 0 3
     if python3 -u scripts/evaluate.py --sim-gpu 0 --model-gpu 3 >logs/evaluation.log 2>&1; then break; fi
