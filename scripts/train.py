@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "manifests"
 RUNTIME_DEFAULT = "/data/gxy/policy_ckpt/_n17_runtime/Isaac-GR00T-N1.7"
 MODEL_ROOT = Path("/data/gxy/policy_ckpt/pretrained")
-STEPS = 20000
+STEPS = 5000
 RATE = 1e-4
 SEED = 42
 
@@ -111,16 +111,14 @@ class ActiveLinear(nn.Module):
         return torch.nn.functional.linear(x, self.W.T, self.b)
 
 
-def make_model(base, cosmos, category, full=False):
+def make_model(base, cosmos, category, device="cuda"):
     import gr00t.model  # Register N1.7.
-    from gr00t.model.modules.embodiment_conditioned_mlp import CategorySpecificLinear
 
     config = AutoConfig.from_pretrained(base, local_files_only=True)
     config.model_name = str(cosmos)
-    config.tune_visual = config.tune_llm = full
-    config.tune_diffusion_model = config.tune_vlln = full
-    if full:
-        config.tune_projector = True
+    config.tune_visual = config.tune_llm = False
+    config.tune_diffusion_model = config.tune_vlln = config.tune_projector = True
+    config.tune_top_llm_layers = 0
     model = AutoModel.from_config(config).to(dtype=torch.bfloat16)
     index = read(base / "model.safetensors.index.json")["weight_map"]
     supplied = set()
@@ -142,24 +140,13 @@ def make_model(base, cosmos, category, full=False):
     model.action_head.beta_dist = torch.distributions.Beta(
         torch.tensor(config.noise_beta_alpha, dtype=torch.float32),
         torch.tensor(config.noise_beta_beta, dtype=torch.float32))
-    if full:
-        model.float().requires_grad_(True).train()
-        return model, {}
     model.requires_grad_(False)
-    originals = {}
-    for name, module in list(model.named_modules()):
-        if isinstance(module, CategorySpecificLinear):
-            parent, child = name.rsplit(".", 1)
-            originals[name] = module
-            setattr(model.get_submodule(parent), child, ActiveLinear(module, category))
-    for module in (*model.action_head.model.transformer_blocks[-3:],
-                   model.action_head.model.proj_out_1, model.action_head.model.proj_out_2):
-        module.float().requires_grad_(True)
-    model.cuda().eval()
-    # Flow matching samples noise and performs state dropout in training mode.
-    # Frozen backbone/DiT retain their evaluation-mode attention/dropout settings.
-    model.action_head.training = True
-    return model, originals
+    model.backbone.eval()
+    model.action_head.float().requires_grad_(True).train()
+    if any(p.requires_grad for p in model.backbone.parameters()):
+        raise RuntimeError("VLM freeze failed")
+    return model.to(device), {}
+
 
 
 def export(model, originals, profile, base, cosmos, stage, ckpt, step, spec):
@@ -243,9 +230,9 @@ def run(args):
                    training_split="30 original demos, two RGB replays each", validation_episode_count=0)
     statistics = MANIFESTS / ("statistics-relative.json" if args.relative_actions else "statistics.json")
     spec = dict(max_steps=STEPS, effective_batch=args.batch_size * world, world_size=world, local_batch_size=args.batch_size, learning_rate=args.learning_rate, seed=SEED,
-                warmup_steps=1000, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
+                warmup_steps=250, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
                 input="four RGB views + qpos + instruction", action_horizon=profile["action_horizon"],
-                trainable="active state/action projections plus final three DiT blocks and output projections",
+                trainable="entire N1.7 action head; frozen visual and language backbone",
                 preprocessing="official deterministic eval RGB transforms", optimizer="AdamW",
                 data_manifest_sha256=hashlib.sha256((MANIFESTS / "train.json").read_bytes()).hexdigest(),
                 stats_sha256=hashlib.sha256(statistics.read_bytes()).hexdigest())
@@ -411,7 +398,7 @@ def run(args):
                     if sampler is not None:
                         write_atomic(ckpt / "sampling-audit.json", sampler.audit(schedule, step))
                     print(f"step={step} mean_loss={value:.5f} seconds/update={elapsed:.3f}", flush=True)
-            if step % 100 == 0 or step == 1:
+            if step % 500 == 0:
                 rank_rng = [None] * world
                 dist.all_gather_object(rank_rng, {"cpu":torch.get_rng_state(), "cuda":torch.cuda.get_rng_state()})
                 if main:
@@ -424,7 +411,7 @@ def run(args):
     dist.destroy_process_group()
     if main:
         export(model, originals, profile, args.base, args.cosmos, stage, ckpt, STEPS, spec)
-        print("Exported checkpoint-20000", flush=True)
+        print("Exported checkpoint-5000", flush=True)
 
 
 if __name__ == "__main__":
@@ -437,5 +424,5 @@ if __name__ == "__main__":
     cli.add_argument("--init-checkpoint", type=Path, help="Inherit trainable weights and start a new optimizer schedule")
     cli.add_argument("--relative-actions", action="store_true", help="Fit joint displacements from the observed state")
     cli.add_argument("--sampling", choices=("uniform", "grasp50", "expert-phases", "right-placement"), default="uniform")
-    cli.add_argument("--batch-size", type=int, default=2)
+    cli.add_argument("--batch-size", type=int, default=16)
     run(cli.parse_args())
