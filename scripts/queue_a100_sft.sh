@@ -15,7 +15,7 @@ done
 touch logs/train.log
 micro=1
 while :; do
-    stage waiting_for_four_shared_gpus
+    stage waiting_for_gpus_4_5_6_7_each_used_below_40GiB
     devices=$(python3 scripts/select_a100.py)
     if [[ -z "$devices" ]]; then sleep 20; continue; fi
     stage "training gpus=$devices microbatch=$micro"

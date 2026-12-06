@@ -5,6 +5,6 @@
   "meta": {"model":"GR00T N1.7","robot":"IIWA7 + Sharpa","task":"26","input":"四路 RGB + 关节状态 + 指令","dataset":"Bench2Dex"},
   "root": "../../../task26-n17-sft",
   "snapshot_file": "monitor-snapshot.json",
-  "training": {"target":20000,"metrics":"ckpt/loss.csv","runtime":"ckpt/training-runtime.json","process_script":"scripts/train.py","log":"logs/train.log","complete_file":"ckpt/checkpoint-20000/archive_info.json"},
+  "training": {"target":20000,"metrics":"ckpt/loss.csv","runtime":"ckpt/training-runtime.json","queue_tmux":"task26-n17-sft-queue","process_script":"scripts/train.py","log":"logs/train.log","complete_file":"ckpt/checkpoint-20000/archive_info.json"},
   "evaluation": {"target":0}
 }
