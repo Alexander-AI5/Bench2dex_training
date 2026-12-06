@@ -5,11 +5,7 @@ output = subprocess.check_output(
     ["nvidia-smi", "--query-gpu=index,memory.free", "--format=csv,noheader,nounits"],
     text=True,
 )
-devices = []
-for row in output.splitlines():
-    index, free_mib = map(int, row.split(","))
-    if free_mib >= 32 * 1024:
-        devices.append((free_mib, index))
-if len(devices) >= 4:
-    selected = sorted(index for _, index in sorted(devices, reverse=True)[:4])
-    print(",".join(map(str, selected)))
+target = (4, 5, 6, 7)
+free_memory = dict(tuple(map(int, row.split(","))) for row in output.splitlines())
+if all(free_memory.get(index, 0) >= 32 * 1024 for index in target):
+    print(",".join(map(str, target)))
