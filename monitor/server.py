@@ -9,6 +9,9 @@ import os
 import re
 import subprocess
 import time
+from collections import deque
+from functools import lru_cache
+from threading import Lock
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -218,6 +221,55 @@ def placement_progress(record, geometry, cfg):
     return {"lscr": rate, "stages": stages, "physics_hz": cfg.get("physics_hz")}
 
 
+_step_times = {}
+_step_times_lock = Lock()
+
+
+def observed_step_time(run_id, step, timestamp):
+    if not step or not timestamp:
+        return None
+    with _step_times_lock:
+        points = _step_times.setdefault(run_id, deque(maxlen=20))
+        if points and (step < points[-1][0] or timestamp < points[-1][1]):
+            points.clear()
+        if not points or step > points[-1][0]:
+            points.append((step, timestamp))
+        if len(points) >= 2:
+            first, last = points[0], points[-1]
+            elapsed = last[1] - first[1]
+            if elapsed > 0:
+                return elapsed / (last[0] - first[0])
+    return None
+
+
+@lru_cache(maxsize=8)
+def trainer_progress(path, mtime_ns, target):
+    """Read Hugging Face Trainer's optimizer steps and its separately logged losses."""
+    current = 0
+    seconds = None
+    losses = {}
+    progress = re.compile(r"(\d+)/" + str(target) + r" \[([^\]]*)\]")
+    loss_value = re.compile(r"[{,]\s*'loss':\s*([-+0-9.eE]+)\s*[,}]")
+    with path.open(errors="replace") as stream:
+        for line in stream:
+            match = progress.search(line)
+            if match:
+                step = int(match[1])
+                if step < current:
+                    losses = {k: v for k, v in losses.items() if k <= step}
+                    seconds = None
+                current = step
+                speed = re.search(r"([0-9.]+)s/it", match[2])
+                if speed:
+                    seconds = float(speed[1])
+            value = loss_value.search(line)
+            if current and value:
+                loss = float(value[1])
+                if math.isfinite(loss):
+                    losses[current] = loss
+    return current, losses, seconds
+
+
 def snapshot(cfg):
     root = cfg["root"]
     tr = cfg["training"]
@@ -233,8 +285,17 @@ def snapshot(cfg):
                 losses[step] = loss
         except (ValueError, KeyError, TypeError):
             continue
+    step = max(losses, default=0)
+    trainer_seconds = None
+    training_procs = procs
+    if tr.get("worker_cwd"):
+        training_procs = processes(Path(tr["worker_cwd"]).resolve())
+    if tr.get("log_format") == "transformers":
+        path = inside(process_root, tr["log"])
+        if path.is_file():
+            step, losses, trainer_seconds = trainer_progress(path, path.stat().st_mtime_ns, tr["target"])
     series = [{"step": step, "loss": losses[step]} for step in sorted(losses)]
-    training = stage_status(root, process_root, tr, procs, max(losses, default=0))
+    training = stage_status(root, process_root, tr, training_procs, step)
     training.update(series=series, loss=series[-1]["loss"] if series else None)
     runtime = inside(root, tr.get("runtime"))
     resources = {}
@@ -249,8 +310,10 @@ def snapshot(cfg):
     training["plot_url"] = existing_url(cfg, tr, "plot_image", ".png", "loss.png")
     if training["status"] == "running":
         timings = re.findall(r"seconds/update=(\d+(?:\.\d+)?)", log_tail(inside(process_root, tr.get("log"))))
-        if timings:
-            training["eta_seconds"] = round((training["target"] - training["current"]) * float(timings[-1]))
+        observed = observed_step_time(cfg["id"], training["current"], modified(inside(root, tr.get("metrics"))))
+        seconds = trainer_seconds or observed or (float(timings[-1]) if timings else None)
+        if seconds:
+            training["eta_seconds"] = round((training["target"] - training["current"]) * seconds)
     trial_rows = {}
     for row in csv_rows(inside(root, ev.get("metrics"))):
         trial = number(row.get(ev.get("attempt_column", "attempt")))
