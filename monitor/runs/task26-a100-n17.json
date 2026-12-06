@@ -1,0 +1,10 @@
+{
+  "id": "task26-a100-n17",
+  "name": "罐头摆盘 · A100 四卡 · GR00T N1.7",
+  "subtitle": "冻结 VLM · 动作头微调 · 全局 batch 64 · 20,000 步",
+  "meta": {"model":"GR00T N1.7","robot":"IIWA7 + Sharpa","task":"26","input":"四路 RGB + 关节状态 + 指令","dataset":"Bench2Dex"},
+  "root": "../../../task26-n17-sft",
+  "snapshot_file": "monitor-snapshot.json",
+  "training": {"target":20000,"metrics":"ckpt/loss.csv","runtime":"ckpt/training-runtime.json","process_script":"scripts/train.py","log":"logs/train.log","complete_file":"ckpt/checkpoint-20000/archive_info.json"},
+  "evaluation": {"target":0}
+}
