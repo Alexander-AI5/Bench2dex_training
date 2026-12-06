@@ -192,7 +192,14 @@ def run(args):
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
         raise ValueError("Learning rate must be finite and positive")
     rank, local_rank = int(os.environ["RANK"]), int(os.environ["LOCAL_RANK"])
+    if args.batch_size % args.micro_batch_size:
+        raise ValueError("Microbatch must divide each rank's batch size")
     torch.cuda.set_device(local_rank)
+    free, total = torch.cuda.mem_get_info(local_rank)
+    budget = free - (1 << 30)
+    if budget <= 0:
+        raise RuntimeError("CUDA out of memory before initialization")
+    torch.cuda.set_per_process_memory_fraction(budget / total, local_rank)
     dist.init_process_group("nccl", device_id=torch.device("cuda", local_rank))
     world = dist.get_world_size()
     if world != len(os.environ["CUDA_VISIBLE_DEVICES"].split(",")):
@@ -216,7 +223,7 @@ def run(args):
     dist.all_gather_object(members, member)
     runtime = dict(world_size=world, local_batch_size=args.batch_size,
                    global_batch_size=world*args.batch_size, gpu_ids=ids, members=members,
-                   device_name=torch.cuda.get_device_name(local_rank), backend=dist.get_backend())
+                   device_name=torch.cuda.get_device_name(local_rank), micro_batch_size=args.micro_batch_size, backend=dist.get_backend())
     if main:
         write_atomic(ckpt / "training-runtime.json", runtime)
         print(f"DDP initialized: {runtime}", flush=True)
@@ -360,8 +367,6 @@ def run(args):
             else:
                 global_indices = schedule[step - 1]
             indices = global_indices.reshape(world, args.batch_size)[rank]
-            features = [processor(samples.sample(int(i))) for i in indices]
-            batch = processor.collator(features)
             warmup = spec["warmup_steps"]
             if step <= warmup:
                 factor = step / warmup
@@ -372,12 +377,18 @@ def run(args):
                 factor = floor + (1 - floor) * cosine
             optimizer.param_groups[0]["lr"] = args.learning_rate * factor
             optimizer.zero_grad(set_to_none=True)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                loss = ddp(**batch)["loss"]
-            loss.backward()
+            chunks = np.split(indices, len(indices) // args.micro_batch_size)
+            reduced = torch.zeros((), device=local_rank, dtype=torch.float32)
+            for i, chunk in enumerate(chunks):
+                batch = processor.collator([processor(samples.sample(int(j))) for j in chunk])
+                sync = nullcontext() if i == len(chunks) - 1 else ddp.no_sync()
+                with sync:
+                    with torch.autocast("cuda", dtype=torch.bfloat16):
+                        loss = ddp(**batch)["loss"] / len(chunks)
+                    loss.backward()
+                reduced += loss.detach().float()
             nn.utils.clip_grad_norm_(params.values(), 1.0, error_if_nonfinite=True)
             optimizer.step()
-            reduced = loss.detach().float()
             dist.all_reduce(reduced)
             value = reduced.item() / world
             if not math.isfinite(value):
@@ -425,4 +436,5 @@ if __name__ == "__main__":
     cli.add_argument("--relative-actions", action="store_true", help="Fit joint displacements from the observed state")
     cli.add_argument("--sampling", choices=("uniform", "grasp50", "expert-phases", "right-placement"), default="uniform")
     cli.add_argument("--batch-size", type=int, default=16)
+    cli.add_argument("--micro-batch-size", type=int, default=4)
     run(cli.parse_args())

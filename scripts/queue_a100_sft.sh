@@ -12,26 +12,19 @@ until [[ -f logs/ready ]]; do
     fi
     sleep 10
 done
-stage waiting_for_four_idle_gpus
+touch logs/train.log
+micro=4
 while :; do
-    devices=$(python3 - <<'PY'
-import subprocess
-def query(flag, fields):
-    return subprocess.check_output(["nvidia-smi", f"--query-{flag}={fields}", "--format=csv,noheader,nounits"], text=True).splitlines()
-busy = set(query("compute-apps", "gpu_uuid"))
-idle = []
-for row in query("gpu", "uuid,index,utilization.gpu,memory.free"):
-    uuid, index, util, free = (x.strip() for x in row.split(","))
-    if uuid not in busy and int(util) == 0 and int(free) > 30000:
-        idle.append(index)
-if len(idle) >= 4:
-    print(",".join(idle[:4]))
-PY
-)
-    [[ -n "$devices" ]] && break
-    sleep 20
+    stage waiting_for_four_shared_gpus
+    devices=$(python3 scripts/select_a100.py)
+    if [[ -z "$devices" ]]; then sleep 20; continue; fi
+    stage "training gpus=$devices microbatch=$micro"
+    start=$(wc -c <logs/train.log)
+    if CUDA_VISIBLE_DEVICES="$devices" MICRO_BATCH_SIZE="$micro" bash scripts/train_a100_sft.sh >>logs/train.log 2>&1; then
+        stage complete
+        exit 0
+    fi
+    if ! tail -c "+$((start+1))" logs/train.log | grep -Ei 'CUDA out of memory|OutOfMemoryError' >/dev/null; then exit 1; fi
+    if (( micro > 1 )); then micro=$((micro/2)); fi
+    sleep 60
 done
-stage "training gpus=$devices"
-export CUDA_VISIBLE_DEVICES="$devices"
-bash scripts/train_a100_sft.sh >>logs/train.log 2>&1
-stage complete
