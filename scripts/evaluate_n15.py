@@ -20,7 +20,8 @@ BENCH = SHARED / "Bench2Dex"
 SIM_ENV = SHARED / "bench2dex_env"
 MODEL_ENV = SHARED / "groot_n15_env"
 ARCHIVE = SHARED / "policy_ckpt"
-CKPT = ROOT / "ckpt/checkpoint-20000"
+STEP = 5000
+CKPT = ROOT / f"ckpt/checkpoint-{STEP}"
 EVAL = ROOT / "ckpt/evaluation"
 TASK = "26_canned_food_tray_line_arrangement"
 SCENE = f"scenes/{TASK}.yaml"
@@ -105,7 +106,7 @@ def run_episode(attempt, anchor, budget, sim_gpu, port, log_dir, *, model_gpu, i
     command = [str(SIM_ENV / "bin/python"), "-u", str(ROOT / "scripts/rollout.py"), "--headless", "--device",
                f"cuda:{sim_gpu}", "--kit_args=--/renderer/multiGpu/enabled=false",
                "--task", SCENE, "--robot-key", ROBOT, "--policy-type", "REMOTE",
-               "--policy-name", "GR00T_n15", "--policy-display-name", "task26-n15/checkpoint-20000",
+               "--policy-name", "GR00T_n15", "--policy-display-name", f"task26-n15/checkpoint-{STEP}",
                "--remote-port", str(port), "--enable-rgb", "--active-dof", "--early-stop",
                "--generalization-profile", "none", "--anchor-hdf5", str(ROOT / anchor["path"]),
                "--seed", "100000000", "--start-episode", str(attempt), "--num-episodes", "1",
@@ -113,6 +114,8 @@ def run_episode(attempt, anchor, budget, sim_gpu, port, log_dir, *, model_gpu, i
     gl = str(SIM_ENV / "glu/usr/lib/x86_64-linux-gnu")
     env = dict(os.environ, OMNI_KIT_ACCEPT_EULA="YES",
                LD_LIBRARY_PATH=os.pathsep.join(filter(None, [gl, os.getenv("LD_LIBRARY_PATH")])))
+    env["TASK26_CHECKPOINT_STEP"] = str(STEP)
+    env["TASK26_LIVE_DIR"] = str(EVAL)
     env.pop("CUDA_VISIBLE_DEVICES", None)  # Isaac Sim uses physical renderer device indices.
     if isolated:
         command[command.index("--device") + 1] = "cuda:0"
@@ -145,7 +148,7 @@ def publish_replay(raw, attempt, row, demo_id):
     latest.write_bytes(frames[-1].read_bytes())
     latest.replace(EVAL / "live.jpg")
     live = dict(attempt=attempt, physics_step=(len(frames) - 1) * 12, demo_id=demo_id,
-                updated_at=datetime.now(timezone.utc).isoformat(), checkpoint_step=20000,
+                updated_at=datetime.now(timezone.utc).isoformat(), checkpoint_step=STEP,
                 status="completed", sim_pid=None)
     atomic_write(EVAL / "live.json", json.dumps(live) + "\n")
     return {"file":movie.name, "camera_frames":len(frames), "fps":5, "sha256":sha256(movie)}
@@ -175,7 +178,7 @@ def export_csv(completed):
         row = record["result"]
         successes += int(row["stable_success"])
         writer.writerow([i, int(row["stable_success"]), successes / i, record["demo_id"],
-                         record["anchor"], row["episode_seed"], 20000, row["steps"],
+                         record["anchor"], row["episode_seed"], STEP, row["steps"],
                          row["policy_query_count"], f"evaluation/attempt-{i:02}.json"])
     if completed:
         atomic_write(ROOT / "ckpt/success.csv", stream.getvalue())
@@ -193,7 +196,7 @@ def main():
 
 
 def run(args):
-    if json.loads((CKPT/"trainer_state.json").read_text())["global_step"] != 20000:
+    if json.loads((CKPT/"trainer_state.json").read_text())["global_step"] != STEP:
         raise ValueError("Expected final N1.5 checkpoint")
     selected = anchors()
     policy_steps, max_steps = rollout_budget()

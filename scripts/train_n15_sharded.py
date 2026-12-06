@@ -10,6 +10,15 @@ from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
 from torch.distributed.fsdp import StateDictType, FullStateDictConfig
 from policy.GR00T_n15.scripts import gr00t_finetune as official
 from gr00t.experiment.trainer import DualBrainTrainer
+from transformers import TrainerCallback
+
+
+class StopAtFiveThousand(TrainerCallback):
+    def on_step_end(self, args, state, control, **kwargs):
+        if state.global_step >= 5000:
+            control.should_save = True
+            control.should_training_stop = True
+        return control
 
 
 def save_model(self, output_dir=None, _internal_call=False):
@@ -33,6 +42,7 @@ class ShardedRunner(official.TrainRunner):
         # Trainer enters accelerator.no_sync explicitly on intermediate batches.
         # Reduce-scatter every microbatch to avoid full gradients on each GPU.
         self.trainer.accelerator.no_sync = lambda model: nullcontext()
+        self.trainer.add_callback(StopAtFiveThousand())
         self.trainer.train(resume_from_checkpoint=self.resume_from_checkpoint)
         self.trainer.save_state()
 

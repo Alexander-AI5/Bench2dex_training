@@ -63,7 +63,7 @@ def main():
             temp.replace(media / "live.jpg")
             status = dict(attempt=attempt, physics_step=index * PHYSICS_STEPS_PER_POLICY_FRAME,
                           updated_at=datetime.now(timezone.utc).isoformat(), demo_id=demo_id,
-                          checkpoint_step=20000, status="running", sim_pid=int(os.getenv("TASK26_SIM_SUPERVISOR_PID", os.getpid())))
+                          checkpoint_step=int(os.environ.get("TASK26_CHECKPOINT_STEP", 20000)), status="running", sim_pid=int(os.getenv("TASK26_SIM_SUPERVISOR_PID", os.getpid())))
             atomic_write(media / "live.json", json.dumps(status) + "\n")
         return observation
 

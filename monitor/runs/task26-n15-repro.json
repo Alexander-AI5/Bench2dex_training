@@ -1,7 +1,7 @@
 {
   "id": "task26-n15-repro",
   "name": "罐头摆盘 · GR00T N1.5 动作头微调",
-  "subtitle": "冻结 VLM · 8 卡单任务微调 · 20,000 步 · 30 次推理",
+  "subtitle": "冻结 VLM · 8 卡单任务微调 · 5,000 步 · 30 次推理",
   "root": "../../../task26-groot",
   "meta": {
     "model": "GR00T N1.5",
@@ -12,7 +12,8 @@
     "protocol": "reach_and_stop"
   },
   "training": {
-    "target": 20000,
+    "target": 5000,
+    "log_target": 20000,
     "metrics": "ckpt/n15-repro/loss.csv",
     "plot_image": "ckpt/n15-repro/loss.png",
     "runtime": "ckpt/n15-repro/training-runtime.json",
@@ -21,7 +22,7 @@
     "process_script": "scripts/train_n15_sharded.py",
     "queue_tmux": "task26-n15-8gpu",
     "log": "logs/train.log",
-    "complete_file": "ckpt/n15-repro/checkpoint-20000/trainer_state.json",
+    "complete_file": "ckpt/n15-repro/checkpoint-5000/trainer_state.json",
     "stale_seconds": 900,
     "log_format": "transformers",
     "worker_cwd": "/data/gxy/Bench2Dex"

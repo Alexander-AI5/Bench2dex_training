@@ -293,7 +293,9 @@ def snapshot(cfg):
     if tr.get("log_format") == "transformers":
         path = inside(process_root, tr["log"])
         if path.is_file():
-            step, losses, trainer_seconds = trainer_progress(path, path.stat().st_mtime_ns, tr["target"])
+            step, losses, trainer_seconds = trainer_progress(path, path.stat().st_mtime_ns, tr.get("log_target", tr["target"]))
+            step = min(step, tr["target"])
+            losses = {k: v for k, v in losses.items() if k <= tr["target"]}
     series = [{"step": step, "loss": losses[step]} for step in sorted(losses)]
     training = stage_status(root, process_root, tr, training_procs, step)
     training.update(series=series, loss=series[-1]["loss"] if series else None)
