@@ -9,5 +9,5 @@ with zipfile.ZipFile(io.BytesIO(b.content)) as z:
  p=Path('scripts/uv'); p.write_bytes(z.read(next(n for n in z.namelist() if n.endswith('/bin/uv') or n.endswith('/scripts/uv')))); p.chmod(0o755)
 PY
 export UV_CACHE_DIR=/data/gxy/task26-n17-sft/.uv-cache UV_HTTP_TIMEOUT=240
-scripts/uv venv --python /usr/bin/python3 .venv
+[[ -x .venv/bin/python ]] || scripts/uv venv --python /usr/bin/python3 .venv
 scripts/uv pip install --python .venv/bin/python --index-strategy unsafe-best-match --index https://download.pytorch.org/whl/cu128 --default-index https://pypi.org/simple -r scripts/g1-requirements.txt
