@@ -27,6 +27,9 @@ from safetensors.torch import load_file, save_model
 import torch
 import torch.distributed as dist
 from torch import nn
+from functools import partial
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP, MixedPrecision, StateDictType, FullStateDictConfig, FullOptimStateDictConfig
+from torch.distributed.fsdp.wrap import transformer_auto_wrap_policy
 from transformers import AutoConfig, AutoModel
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -311,44 +314,39 @@ def run(args):
         processor = Gr00tN1d7Processor.from_pretrained(stage, model_name=str(cosmos_alias))
         processor.eval()
     samples = Windows(rows, profile)
-    model, originals = make_model(args.base, cosmos_alias, profile["embodiment_id"])
-    params = {n:p for n,p in model.named_parameters() if p.requires_grad}
-    print(f"Trainable parameters: {sum(p.numel() for p in params.values()):,}", flush=True)
-    ignored = {n for n,p in model.named_parameters() if not p.requires_grad}
-    # Every frozen weight was just strictly reconstructed from identical verified shards.
-    # Limit DDP initial sync to trainable weights and avoid broadcasting the frozen VLM.
-    torch.nn.parallel.DistributedDataParallel._set_params_and_buffers_to_ignore_for_model(model, ignored)
-    ddp = torch.nn.parallel.DistributedDataParallel(model, device_ids=[local_rank],
-              output_device=local_rank, broadcast_buffers=False, gradient_as_bucket_view=True)
+    model, originals = make_model(args.base, cosmos_alias, profile["embodiment_id"], device="cpu")
+    model.backbone.to(local_rank)
+    head = model.action_head
+    print(f"Trainable action-head parameters: {sum(p.numel() for p in head.parameters() if p.requires_grad):,}", flush=True)
+    # A plain dict lets FSDP attach its pre-backward hooks to the upstream BatchFeature.
+    head.register_forward_hook(lambda module, inputs, output: dict(output))
+    layers = {type(layer) for layer in head.modules()
+              if type(layer).__name__ in {"BasicTransformerBlock", "CategorySpecificLinear"}}
+    model.action_head = FSDP(head, device_id=local_rank, use_orig_params=True,
+        auto_wrap_policy=partial(transformer_auto_wrap_policy, transformer_layer_cls=layers),
+        mixed_precision=MixedPrecision(param_dtype=torch.bfloat16, reduce_dtype=torch.float32),
+        limit_all_gathers=True)
+    head = model.action_head
+    FSDP.set_state_dict_type(head, StateDictType.FULL_STATE_DICT,
+        FullStateDictConfig(offload_to_cpu=True, rank0_only=True),
+        FullOptimStateDictConfig(offload_to_cpu=True, rank0_only=True))
     torch.manual_seed(SEED + rank)
-    optimizer = torch.optim.AdamW(params.values(), lr=args.learning_rate, weight_decay=spec["weight_decay"], fused=True)
+    optimizer = torch.optim.AdamW(head.parameters(), lr=args.learning_rate, weight_decay=spec["weight_decay"], fused=True)
     resume = ckpt / "resume.pt"
     last = 0
     history = []
     if resume.exists():
         saved = torch.load(resume, map_location="cpu", weights_only=True)
-        if saved["spec"] != spec or set(saved["parameters"]) != set(params):
+        if saved["spec"] != spec:
             raise ValueError("Resume settings differ from the saved run")
-        with torch.no_grad():
-            for n, p in params.items():
-                p.copy_(saved["parameters"][n])
-        optimizer.load_state_dict(saved["optimizer"])
+        head.load_state_dict(saved["action_head"])
+        optimizer.load_state_dict(FSDP.optim_state_dict_to_load(head, optimizer, saved["optimizer"]))
         torch.set_rng_state(saved["rank_rng"][rank]["cpu"])
         torch.cuda.set_rng_state(saved["rank_rng"][rank]["cuda"])
         last, history = saved["step"], saved["history"]
         del saved
     elif args.init_checkpoint:
-        saved = torch.load(parent_state, map_location="cpu", weights_only=True, mmap=True)
-        if saved["step"] != archive["checkpoint_step"] or saved["spec"] != parent_spec:
-            raise ValueError("Parent resume and archive metadata disagree")
-        if not set(saved["parameters"]).issubset(params):
-            raise ValueError("Parent has a different trainable parameter set")
-        with torch.no_grad():
-            for name, value in saved["parameters"].items():
-                params[name].copy_(value)
-        if main:
-            print(f"Warm start from {parent} at {parent_steps} updates. New optimizer state.", flush=True)
-        del saved
+        raise ValueError("This run starts from the official base or its own FSDP checkpoint")
     loss_file = ckpt / "loss.csv"
     # On resume discard any rows after the last atomic optimizer checkpoint.
     if main:
@@ -381,24 +379,18 @@ def run(args):
             reduced = torch.zeros((), device=local_rank, dtype=torch.float32)
             for i, chunk in enumerate(chunks):
                 batch = processor.collator([processor(samples.sample(int(j))) for j in chunk])
-                sync = nullcontext() if i == len(chunks) - 1 else ddp.no_sync()
-                with sync:
-                    with torch.autocast("cuda", dtype=torch.bfloat16):
-                        loss = ddp(**batch)["loss"] / len(chunks)
-                    loss.backward()
+                with torch.autocast("cuda", dtype=torch.bfloat16):
+                    loss = model(**batch)["loss"] / len(chunks)
+                loss.backward()
                 reduced += loss.detach().float()
-            nn.utils.clip_grad_norm_(params.values(), 1.0, error_if_nonfinite=True)
+            grad_norm = head.clip_grad_norm_(1.0)
+            if not torch.isfinite(grad_norm):
+                raise FloatingPointError(f"Nonfinite gradient at step {step}")
             optimizer.step()
             dist.all_reduce(reduced)
             value = reduced.item() / world
             if not math.isfinite(value):
                 raise FloatingPointError(f"Nonfinite loss at step {step}")
-            if step == last + 1:
-                probe = torch.stack([p.flatten()[::1024].sum() for p in params.values()])
-                probes = [torch.empty_like(probe) for _ in range(world)]
-                dist.all_gather(probes, probe.detach())
-                if any(not torch.equal(probes[0], item) for item in probes[1:]):
-                    raise RuntimeError("Ranks disagree after their first synchronized optimizer update")
             if main:
                 history.append((step, value))
                 writer.writerow((step, value))
@@ -412,16 +404,22 @@ def run(args):
             if step % 500 == 0:
                 rank_rng = [None] * world
                 dist.all_gather_object(rank_rng, {"cpu":torch.get_rng_state(), "cuda":torch.cuda.get_rng_state()})
+                weights = head.state_dict()
+                opt_state = FSDP.optim_state_dict(head, optimizer)
                 if main:
-                    torch.save({"step":step, "parameters":{n:p.detach().cpu() for n,p in params.items()},
-                                "optimizer":optimizer.state_dict(), "history":history, "spec":spec,
+                    torch.save({"step":step, "action_head":weights,
+                                "optimizer":opt_state, "history":history, "spec":spec,
                                 "rank_rng":rank_rng}, ckpt / ".resume.tmp")
                     (ckpt / ".resume.tmp").replace(resume)
+                del weights, opt_state
                 dist.barrier()
     dist.barrier()
     dist.destroy_process_group()
     if main:
-        export(model, originals, profile, args.base, args.cosmos, stage, ckpt, STEPS, spec)
+        final_model, _ = make_model(args.base, cosmos_alias, profile["embodiment_id"], device="cpu")
+        saved = torch.load(resume, map_location="cpu", mmap=True, weights_only=True)
+        final_model.action_head.load_state_dict(saved["action_head"])
+        export(final_model, originals, profile, args.base, args.cosmos, stage, ckpt, STEPS, spec)
         print(f"Exported checkpoint-{STEPS}", flush=True)
 
 

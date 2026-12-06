@@ -7,5 +7,5 @@ output = subprocess.check_output(
 )
 target = (4, 5, 6, 7)
 free_memory = dict(tuple(map(int, row.split(","))) for row in output.splitlines())
-if all(free_memory.get(index, 0) >= 32 * 1024 for index in target):
+if all(free_memory.get(index, 0) >= 14 * 1024 for index in target):
     print(",".join(map(str, target)))

@@ -13,7 +13,7 @@ until [[ -f logs/ready ]]; do
     sleep 10
 done
 touch logs/train.log
-micro=4
+micro=1
 while :; do
     stage waiting_for_four_shared_gpus
     devices=$(python3 scripts/select_a100.py)
