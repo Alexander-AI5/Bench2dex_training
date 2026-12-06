@@ -1,7 +1,7 @@
 {
   "id": "task26-n15-repro",
-  "name": "罐头摆盘 · GR00T N1.5 复现",
-  "subtitle": "8 卡单任务微调 · 20,000 步 · 30 次推理",
+  "name": "罐头摆盘 · GR00T N1.5 动作头微调",
+  "subtitle": "冻结 VLM · 8 卡单任务微调 · 20,000 步 · 30 次推理",
   "root": "../../../task26-groot",
   "meta": {
     "model": "GR00T N1.5",
