@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ROOT / "manifests"
 RUNTIME_DEFAULT = "/data/gxy/policy_ckpt/_n17_runtime/Isaac-GR00T-N1.7"
 MODEL_ROOT = Path("/data/gxy/policy_ckpt/pretrained")
-STEPS = 20000
+STEPS = 40000
 RATE = 1e-4
 SEED = 42
 
@@ -240,7 +240,7 @@ def run(args):
                    training_split="30 original demos, two RGB replays each", validation_episode_count=0)
     statistics = MANIFESTS / ("statistics-relative.json" if args.relative_actions else "statistics.json")
     spec = dict(max_steps=STEPS, effective_batch=args.batch_size * world, world_size=world, local_batch_size=args.batch_size, learning_rate=args.learning_rate, seed=SEED,
-                warmup_steps=STEPS // 20, minimum_lr_ratio=0.05, weight_decay=1e-5, scheduler="cosine", bf16=True,
+                warmup_steps=2000, minimum_lr_ratio=0.0, weight_decay=1e-5, scheduler="cosine", bf16=True,
                 input="four RGB views + qpos + instruction", action_horizon=profile["action_horizon"],
                 trainable="entire N1.7 action head; frozen visual and language backbone",
                 preprocessing="official deterministic eval RGB transforms", optimizer="AdamW",
@@ -315,6 +315,11 @@ def run(args):
         processor.eval()
     samples = Windows(rows, profile)
     model, originals = make_model(args.base, cosmos_alias, profile["embodiment_id"], device="cpu")
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    total = sum(p.numel() for p in model.parameters())
+    if main:
+        write_atomic(ckpt / "parameters.json", dict(trainable=trainable, total=total,
+                     trainable_vlm=sum(p.numel() for p in model.backbone.parameters() if p.requires_grad)))
     model.backbone.to(local_rank)
     head = model.action_head
     print(f"Trainable action-head parameters: {sum(p.numel() for p in head.parameters() if p.requires_grad):,}", flush=True)
@@ -339,12 +344,12 @@ def run(args):
         FullStateDictConfig(offload_to_cpu=True, rank0_only=True),
         FullOptimStateDictConfig(offload_to_cpu=True, rank0_only=True))
     torch.manual_seed(SEED + rank)
-    optimizer = torch.optim.AdamW(head.parameters(), lr=args.learning_rate, weight_decay=spec["weight_decay"], fused=True)
+    optimizer = torch.optim.AdamW(head.parameters(), lr=args.learning_rate, betas=(0.9, 0.999), eps=1e-8, weight_decay=spec["weight_decay"])
     resume = ckpt / "resume.pt"
     last = 0
     history = []
     if resume.exists():
-        saved = torch.load(resume, map_location="cpu", weights_only=True)
+        saved = torch.load(resume, map_location="cpu", mmap=True, weights_only=True)
         if saved["spec"] != spec:
             raise ValueError("Resume settings differ from the saved run")
         head.load_state_dict(saved["action_head"])
@@ -419,6 +424,10 @@ def run(args):
                                 "optimizer":opt_state, "history":history, "spec":spec,
                                 "rank_rng":rank_rng}, ckpt / ".resume.tmp")
                     (ckpt / ".resume.tmp").replace(resume)
+                    if step == 20000:
+                        milestone = ckpt / "step-20000.pt"
+                        if not milestone.exists():
+                            os.link(resume, milestone)
                 del weights, opt_state
                 dist.barrier()
     dist.barrier()
