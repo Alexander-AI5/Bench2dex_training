@@ -327,6 +327,14 @@ def run(args):
         mixed_precision=MixedPrecision(param_dtype=torch.bfloat16, reduce_dtype=torch.float32),
         limit_all_gathers=True)
     head = model.action_head
+    if args.recompute:
+        from torch.distributed.algorithms._checkpoint.checkpoint_wrapper import (
+            CheckpointImpl, apply_activation_checkpointing, checkpoint_wrapper,
+        )
+        apply_activation_checkpointing(
+            head, checkpoint_wrapper_fn=partial(checkpoint_wrapper, checkpoint_impl=CheckpointImpl.NO_REENTRANT),
+            check_fn=lambda layer: type(layer).__name__ == "BasicTransformerBlock",
+        )
     FSDP.set_state_dict_type(head, StateDictType.FULL_STATE_DICT,
         FullStateDictConfig(offload_to_cpu=True, rank0_only=True),
         FullOptimStateDictConfig(offload_to_cpu=True, rank0_only=True))
@@ -401,7 +409,7 @@ def run(args):
                     if sampler is not None:
                         write_atomic(ckpt / "sampling-audit.json", sampler.audit(schedule, step))
                     print(f"step={step} mean_loss={value:.5f} seconds/update={elapsed:.3f}", flush=True)
-            if step % 500 == 0:
+            if step == 5 or step % 500 == 0:
                 rank_rng = [None] * world
                 dist.all_gather_object(rank_rng, {"cpu":torch.get_rng_state(), "cuda":torch.cuda.get_rng_state()})
                 weights = head.state_dict()
@@ -435,4 +443,5 @@ if __name__ == "__main__":
     cli.add_argument("--sampling", choices=("uniform", "grasp50", "expert-phases", "right-placement"), default="uniform")
     cli.add_argument("--batch-size", type=int, default=16)
     cli.add_argument("--micro-batch-size", type=int, default=4)
+    cli.add_argument("--recompute", action="store_true")
     run(cli.parse_args())
